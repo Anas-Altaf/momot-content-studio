@@ -1,19 +1,24 @@
 # Momot Content Studio
 
-Themes, tools and guides for making Momot's content: reels, long videos, carousels, thumbnails and more.
-Everything is made with code, on one ordinary computer, with free tools.
+Animated videos made entirely with code, on one ordinary computer, with free tools.
+No paid services and no image or video generation models.
+
+| Folder | Holds |
+|---|---|
+| `characters/` | The personas: how each one looks, sounds, moves and behaves. They belong to no single theme |
+| `themes/` | The worlds: places, light, colour, type, music. Each theme lists the personas in its cast |
+| `episodes/` | The videos: one small script file each |
+| `engine/` | The machinery that all of them share |
+| `docs/` | The guides |
 
 | Read | For |
 |---|---|
-| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Making a piece of content, step by step |
-| [docs/THEMES.md](docs/THEMES.md) | What a theme is, how to use one, how to add one |
-| [docs/STACK.md](docs/STACK.md) | The tools, their licences and their speed |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Making a video, and everything a script file can say |
+| [docs/CHARACTERS.md](docs/CHARACTERS.md) | Meeting the cast, choosing a persona, adding one |
+| [docs/THEMES.md](docs/THEMES.md) | What a theme is and how to add one |
+| [docs/STACK.md](docs/STACK.md) | Tools, licences, speed, limits |
 
-## Themes
-
-| Theme | Look | Status |
-|---|---|---|
-| [Canopy](themes/canopy/THEME.md) | 3D host in a warm forest set, with 2D text and graphics | v1.0.0, awaiting Momot's approval |
+![The cast](characters/cast.jpg)
 
 ## Quick start
 
@@ -22,13 +27,5 @@ tools/setup.sh
 ```
 
 ```bash
-.studio/py/bin/python tools/speak.py themes/canopy themes/canopy/sample
-```
-
-```bash
-.studio/py/bin/python themes/canopy/blender/perform.py themes/canopy/sample landscape
-```
-
-```bash
-tools/finish.sh themes/canopy themes/canopy/sample landscape
+tools/make.sh episodes/meet-kai landscape
 ```

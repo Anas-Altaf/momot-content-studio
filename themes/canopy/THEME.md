@@ -1,93 +1,47 @@
 # Canopy
 
-**Warm, playful, smart, curious.** A small bird on a tree stump helps people through big ideas, one branch at a time.
+**Warm, playful, smart, curious.** A storybook world of forest, meadow and treehouse, where small things explain big ones.
 
-Good for: explainers, tips, stories, product and brand introductions, learning content.
+Good for: explainers, how-to, stories, product and brand introductions, learning.
 Not for: breaking news, luxury or corporate-formal work, or sensitive subjects such as health scares and grief.
 
-![Style frame](previews/style-frame.png)
+Cast: Momo, Kai, Lila, Tano and Pip. See [CHARACTERS.md](../../docs/CHARACTERS.md).
 
-## Host: Momo
+## Places
 
-Momo is a motmot, a real bird of the American tropics whose Spanish name is *momot*. Four features make Momo recognisable
-and never change: the **black mask**, the **bright turquoise brows**, the **cinnamon chest with its black spot**, and the
-**two long tail feathers with paddle tips**.
+![Places](previews/places.jpg)
 
-Momo is a curious friend who has just worked something out and wants to share it. Momo is never sarcastic, never talks
-down and never panics. The tail swings gently at all times; real motmots do this too.
-
-![Moods](previews/moods.png)
-
-Top: curious, explain, happy. Bottom: neutral, surprised, thinking.
-
-| Mood | Use it for |
-|---|---|
-| `neutral` | Listening, pauses |
-| `happy` | Greetings, good news, endings |
-| `curious` | Questions, turning to a new idea |
-| `surprised` | A big number, a problem, a twist |
-| `thinking` | Doubt, working something out |
-| `explain` | Pointing at the text or graphic, screen left |
-
-Change mood on a word that matters, about every one to two seconds of speech. Hold still between changes. At most one hop
-in each 10 seconds.
+| Set | Feels like | Moving parts | Use it for |
+|---|---|---|---|
+| `grove` | Golden forest | Swaying trees and leaves, drifting pollen, birdsong | Stories, wonder, endings |
+| `meadow` | Bright open day | Clouds, turning windmill, flowers, butterflies | Openings, energy, nature |
+| `workshop` | Treehouse room | Hanging bulbs, turning globe, dust in the light | How things work, making, learning |
+| `night` | Camp after dark | Flickering fire, fireflies, twinkling stars, crickets | Reflection, advice, calm |
+| `studio` | Clean stage | Slow ring, floating leaves | Diagrams, data, lists |
 
 ## Colour
 
 | Name | Hex | Use |
 |---|---|---|
-| Forest | `#0E3B3A` | Main text |
-| Teal | `#12808A` | Momo's body |
-| Turquoise | `#19C3C0` | Momo's crown, wing tips and tail |
-| Cinnamon | `#D9622B` | Momo's chest; one accent per frame |
-| Marigold | `#FFB627` | Momo's beak; highlights, never text |
-| Sand | `#FFCB70` | Backdrop |
-| Leaf | `#2F8F5B` | Plants, graphics |
-| Bark | `#7A4A2E` | Stump, lines |
-| Cream | `#FFF4DE` | Text on dark backgrounds |
+| Forest | `#0E3B3A` | Text on light, subtitle panel |
+| Teal | `#12808A` | Main brand colour |
+| Turquoise | `#19C3C0` | Highlights |
+| Cinnamon | `#D9622B` | Accent, one per frame |
+| Marigold | `#FFB627` | The spoken word, small highlights |
+| Cream | `#FFF4DE` | Text on dark, clean surfaces |
+| Leaf | `#2F8F5B` | Plants, ticks, leaf wipe |
 
-Dark text on the light backdrop. These are the source colours; lighting makes the 3D look softer.
+## Type and text
 
-## Type
-
-Outfit throughout. The key phrase is large, weight 800, tight spacing. The set-up line is small, weight 600, above it.
-Sentence case, never all capitals. No more than about eight words on screen.
-
-## Voice and language
-
-- **Voice:** Kokoro `af_heart`, American English, speed 0.92. British alternative: `bm_george`.
-- **Tone:** plain, friendly, a little witty. Short sentences and contractions. Say "you" and "let's".
-- **Shape:** hook in the first two seconds, one idea, one picture for it, then one clear next step.
-- **Avoid:** jargon, hype ("game-changing"), slang that dates, more than one idea per video.
-- **Example hook:** "Big ideas can feel tangled."
-- **Example call to action:** "Pick one branch. Start there."
-- If a name is mispronounced, add it to `audio/pronunciation.json`, for example `{ "Zayn": "Zane" }`.
+Outfit throughout, sentence case, never all capitals. Subtitles are one short line at the bottom, with the spoken word in
+marigold. Diagrams use a picture and one or two words. If a sentence must be read, rethink the shot.
 
 ## Sound
 
-Light marimba over a soft pad, 104 beats a minute, C pentatonic, always below the voice. A soft pop when a key phrase
-lands. Every video ends on the same rising four notes: Momo's sign-off. Finished loudness is −14 LUFS.
+Light marimba and soft pad, 104 beats a minute, always under the voice. Each place has its own quiet background. Footsteps,
+wing beats, pops and chimes follow the picture. Every video ends on the same rising four notes. Finished loudness is −14 LUFS.
 
-## Motion
+## Look
 
-- Momo is animated at 12 drawings a second; text and graphics at 24 frames a second.
-- Words rise in with a small bounce as they are spoken, and the group lifts away.
-- The camera pushes in slowly. No shakes, spins or flashes.
-- Graphics grow like plants: branches draw on, leaves pop open.
-
-## Formats
-
-| Format | Size | Momo | Text |
-|---|---|---|---|
-| `landscape` | 1920×1080 | Right | Left |
-| `vertical` | 1080×1920 | Lower half | Above Momo |
-| `square` | 1080×1080 | Centre | Top |
-| `portrait` | 1080×1350 | Lower half | Top |
-
-![Formats](previews/formats.png)
-
-Sample clip: [previews/sample-landscape.mp4](previews/sample-landscape.mp4)
-
-## Still to come
-
-These are not built yet: more sets, props, an intro sting, more 2D graphic types, close-up shots, and a second character.
+Rounded shapes, real materials: cloth, clay, wood, bark. Soft sunlight, gentle background blur in close shots, moving camera.
+No shakes, spins or flashes. The leaf wipe marks a change of place or subject; use it at most every five seconds or so.

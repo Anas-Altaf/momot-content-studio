@@ -1,0 +1,490 @@
+{
+ "theme": "canopy",
+ "title": "From seed to tree",
+ "character": "kai",
+ "lead": 0.5,
+ "tail": 2.0,
+ "captions": true,
+ "text": "Ever wonder how a tiny seed becomes a giant tree? First, it drinks. Water wakes the seed up. A stem pushes up, and climbs towards the light. Then the leaves get to work. They mix sunlight, water and air, to make sugar. That sugar builds more branches, more leaves, more tree. Year after year. And one day, you're standing in a forest. Small starts grow big!",
+ "shots": [
+  {
+   "at": 0,
+   "set": "meadow",
+   "view": "wide",
+   "move": "push"
+  },
+  {
+   "at": "tiny",
+   "set": "meadow",
+   "view": "medium",
+   "move": "drift",
+   "shift": 0.35
+  },
+  {
+   "at": "First-0.25",
+   "set": "workshop",
+   "view": "two",
+   "on": "sprout",
+   "move": "push",
+   "cut": "leaves"
+  },
+  {
+   "at": "stem",
+   "set": "workshop",
+   "view": "prop",
+   "on": "sprout",
+   "move": "crane"
+  },
+  {
+   "at": "climbs+0.35",
+   "set": "workshop",
+   "view": "two",
+   "on": "sprout",
+   "move": "orbit",
+   "amount": 0.6
+  },
+  {
+   "at": "Then-0.2",
+   "set": "studio",
+   "view": "full",
+   "move": "push",
+   "cut": "leaves",
+   "shift": 1.55
+  },
+  {
+   "at": "That-0.15",
+   "set": "studio",
+   "view": "two",
+   "on": "bars",
+   "move": "orbit",
+   "amount": 0.7
+  },
+  {
+   "at": "Year-0.1",
+   "set": "studio",
+   "view": "two",
+   "on": "clock",
+   "move": "push"
+  },
+  {
+   "at": "And#3-0.25",
+   "set": "grove",
+   "view": "wide",
+   "move": "pull",
+   "cut": "leaves"
+  },
+  {
+   "at": "standing",
+   "set": "grove",
+   "view": "low",
+   "move": "orbit",
+   "amount": 1.1
+  },
+  {
+   "at": "Small-0.15",
+   "set": "grove",
+   "view": "medium",
+   "move": "push"
+  }
+ ],
+ "host": [
+  {
+   "at": 0,
+   "to": [
+    -4.6,
+    1.4
+   ]
+  },
+  {
+   "at": 0.05,
+   "to": [
+    -0.7,
+    0
+   ],
+   "dur": 1.9
+  },
+  {
+   "at": "First-0.25",
+   "cut": true,
+   "to": "left",
+   "scale": 0.92
+  },
+  {
+   "at": "climbs+0.2",
+   "to": [
+    -1.15,
+    -0.1
+   ]
+  },
+  {
+   "at": "Then-0.2",
+   "cut": true,
+   "to": [
+    -0.2,
+    0
+   ],
+   "scale": 0.95
+  },
+  {
+   "at": "That-0.15",
+   "cut": true,
+   "to": "left",
+   "scale": 0.9
+  },
+  {
+   "at": "more#2",
+   "to": [
+    -1.2,
+    0.1
+   ]
+  },
+  {
+   "at": "Year-0.1",
+   "cut": true,
+   "to": "right",
+   "scale": 0.85
+  },
+  {
+   "at": "And#3-0.25",
+   "cut": true,
+   "to": [
+    3.4,
+    3.2
+   ],
+   "scale": 0.8
+  },
+  {
+   "at": "And#3-0.2",
+   "to": [
+    0.2,
+    0.2
+   ],
+   "dur": 2.4,
+   "scale": 1.0
+  }
+ ],
+ "acts": [
+  {
+   "at": 0,
+   "mood": "happy"
+  },
+  {
+   "at": "wonder",
+   "mood": "curious"
+  },
+  {
+   "at": "tiny",
+   "mood": "neutral",
+   "set": {
+    "handL": [
+     -0.15,
+     -0.1,
+     0.75
+    ],
+    "handR": [
+     -0.15,
+     -0.1,
+     0.75
+    ],
+    "gripL": "fist",
+    "gripR": "fist",
+    "squint": 0.5,
+    "smile": 0.5
+   }
+  },
+  {
+   "at": "giant",
+   "mood": "surprised",
+   "set": {
+    "handL": [
+     0.8,
+     0.45,
+     0.3
+    ],
+    "handR": [
+     0.8,
+     0.45,
+     0.3
+    ],
+    "smile": 0.8,
+    "look": [
+     0,
+     0.8
+    ]
+   }
+  },
+  {
+   "at": "First-0.25",
+   "mood": "explain",
+   "aim": "sprout"
+  },
+  {
+   "at": "wakes",
+   "mood": "happy",
+   "aim": "sprout",
+   "point": false
+  },
+  {
+   "at": "pushes",
+   "mood": "surprised",
+   "aim": "sprout",
+   "point": false
+  },
+  {
+   "at": "climbs+0.3",
+   "mood": "happy",
+   "aim": "sprout",
+   "hop": true,
+   "point": false
+  },
+  {
+   "at": "Then-0.2",
+   "mood": "proud"
+  },
+  {
+   "at": "mix",
+   "mood": "present",
+   "set": {
+    "handL": [
+     0.3,
+     -0.55,
+     0.4
+    ],
+    "handR": [
+     0.95,
+     0.15,
+     0.3
+    ],
+    "look": [
+     0.8,
+     0.2
+    ],
+    "yaw": 14
+   }
+  },
+  {
+   "at": "sugar",
+   "mood": "happy",
+   "set": {
+    "handR": [
+     0.9,
+     0.3,
+     0.3
+    ]
+   }
+  },
+  {
+   "at": "That-0.15",
+   "mood": "explain",
+   "aim": "bars"
+  },
+  {
+   "at": "leaves#2",
+   "mood": "happy",
+   "aim": "bars",
+   "grip": "open"
+  },
+  {
+   "at": "more#3",
+   "mood": "cheer"
+  },
+  {
+   "at": "Year-0.1",
+   "mood": "thinking",
+   "aim": "clock",
+   "point": false
+  },
+  {
+   "at": "year#2",
+   "mood": "present",
+   "aim": "clock",
+   "grip": "open"
+  },
+  {
+   "at": "And#3-0.25",
+   "mood": "neutral"
+  },
+  {
+   "at": "standing",
+   "mood": "surprised",
+   "set": {
+    "look": [
+     -0.2,
+     1.1
+    ],
+    "nod": -13,
+    "smile": 0.9,
+    "handL": [
+     0.7,
+     0.15,
+     0.35
+    ],
+    "handR": [
+     0.7,
+     0.15,
+     0.35
+    ]
+   }
+  },
+  {
+   "at": "Small-0.15",
+   "mood": "explain",
+   "set": {
+    "handL": [
+     0.1,
+     -0.1,
+     0.7
+    ],
+    "gripL": "fist"
+   }
+  },
+  {
+   "at": "big",
+   "mood": "cheer",
+   "hop": true
+  },
+  {
+   "at": "end-1.0",
+   "mood": "wave"
+  }
+ ],
+ "props": [
+  {
+   "id": "sprout",
+   "kind": "sprout",
+   "at": "First-0.24",
+   "cutIn": true,
+   "until": "Then-0.2",
+   "where": [
+    1.35,
+    0.1
+   ],
+   "scale": 1.05,
+   "play": [
+    [
+     "wakes",
+     0
+    ],
+    [
+     "up",
+     0.1
+    ],
+    [
+     "stem",
+     0.16
+    ],
+    [
+     "light",
+     0.8
+    ],
+    [
+     "Then-0.5",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bars",
+   "kind": "bars",
+   "at": "That-0.1",
+   "cutIn": true,
+   "until": "Year-0.1",
+   "where": [
+    1.25,
+    0.2
+   ],
+   "scale": 1.05,
+   "options": {
+    "values": [
+     0.3,
+     0.52,
+     0.76,
+     1
+    ],
+    "colors": [
+     "leafLight",
+     "leaf",
+     "turquoise",
+     "marigold"
+    ]
+   },
+   "play": [
+    [
+     "sugar#2",
+     0
+    ],
+    [
+     "tree#2+0.4",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "clock",
+   "kind": "clock",
+   "at": "Year-0.05",
+   "cutIn": true,
+   "until": "And#3-0.25",
+   "where": [
+    -1.25,
+    0.2
+   ],
+   "scale": 1.0,
+   "options": {
+    "hours": 9
+   },
+   "play": [
+    [
+     "Year",
+     0
+    ],
+    [
+     "And#3-0.25",
+     1
+    ]
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "type": "flow",
+   "at": "mix-0.1",
+   "until": "That-0.2",
+   "side": "right",
+   "items": [
+    [
+     "sun",
+     "Sunlight",
+     "sunlight"
+    ],
+    [
+     "drop",
+     "Water",
+     "water#2"
+    ],
+    [
+     "wind",
+     "Air",
+     "air"
+    ],
+    [
+     "cube",
+     "Sugar",
+     "sugar"
+    ]
+   ],
+   "joins": [
+    "+",
+    "+",
+    "="
+   ]
+  },
+  {
+   "type": "label",
+   "at": "sugar#2+0.3",
+   "until": "Year-0.15",
+   "on": "bars",
+   "text": "More tree, every season"
+  }
+ ]
+}

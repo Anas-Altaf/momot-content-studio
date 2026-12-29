@@ -10,4 +10,8 @@ motion-*/
 host-*.mp4
 music.wav
 _*
-themes/*/sample/*.mp4
+check-*.png
+sfx.wav
+plan-*.json
+pings-*.json
+episodes/*/*.mp4

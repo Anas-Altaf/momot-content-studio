@@ -11,7 +11,8 @@ Python 3.13, Node 22 and ffmpeg.
 | Voice | Kokoro 82M | Apache 2.0 |
 | Word timings | Whisper base.en through faster-whisper | MIT |
 | Lip sync | Rhubarb (`rhubarb-lip-sync-wasm`) | MIT |
-| Music and effects | Our own Python code | Ours |
+| Characters, sets, props | Our own Python code | Ours |
+| Music, ambience, effects | Our own Python code | Ours |
 | Font | Outfit | SIL Open Font Licence |
 | Assembly, mixing, export | ffmpeg | LGPL/GPL |
 
@@ -21,18 +22,23 @@ Measured on 4 processor cores with no graphics card.
 
 | Task | Time |
 |---|---|
-| Install everything | 25 seconds |
-| Voice, timings and lip sync for a 5-second script | 13 seconds |
-| One small still of the host | 2 to 5 seconds |
+| Install everything | About half a minute |
+| Voice, timings and lip sync for a 20-second script | About 20 seconds |
+| One small check frame | 1 to 3 seconds |
+| One finished frame (720p, enlarged to 1080p) | 3 to 5 seconds |
+| **One minute of finished video** | **About an hour and a half to two hours** |
+| Changing only subtitles, diagrams or sound | About a minute |
 
-Animation is rendered at 720p, 12 drawings a second, then enlarged to 1080p. Text is drawn at full size. For sharper 3D
-use `perform.py --scale 1`; expect roughly twice the render time.
+Animation runs at a full 24 frames a second. Text and diagrams are drawn at 1080p. For sharper 3D, set `renderScale` to 1 in
+`theme.json`; expect a little over twice the render time. For a quick draft, set `characterStep` to 2.
 
 ## Limits
 
-- No realistic people or live action. Film it, or use free stock footage, and edit it here.
-- Kokoro cannot copy a real person's voice.
+- The look is stylised animation. It cannot make photo-real people or live action; film those, or use free stock footage.
+- Kokoro cannot copy a real person's voice. It has no child voices: Kai and Lila are adult voices, raised in pitch.
+- One persona speaks per video. Two on screen together is not built yet.
 
-## Sources that are safe to add
+## Links
 
-Poly Haven (CC0 3D assets and textures), Pixabay (free licence; check each item), Google Fonts (mostly OFL).
+- Voices to choose from: <https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md>
+- Safe free sources: Poly Haven (CC0 3D assets), Pixabay (free licence; check each item), Google Fonts (mostly OFL)

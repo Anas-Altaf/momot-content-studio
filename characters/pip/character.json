@@ -1,0 +1,32 @@
+{
+  "name": "Pip",
+  "kind": "small robot",
+  "age": "version 3",
+  "role": "The helper. Turns numbers and steps into pictures.",
+  "traits": [
+    "precise",
+    "cheerful",
+    "literal"
+  ],
+  "speaks": "Neat, short statements. Counts things.",
+  "never": [
+    "cold"
+  ],
+  "catchphrase": "Beep! Got it.",
+  "voice": {
+    "id": "af_kore",
+    "lang": "en-us",
+    "speed": 0.92,
+    "pitch": 1.1,
+    "effect": "robot"
+  },
+  "scale": 1.18,
+  "speed": 2.2,
+  "energy": 0.9,
+  "travel": "hovers",
+  "best_for": [
+    "data",
+    "step by step",
+    "software"
+  ]
+}

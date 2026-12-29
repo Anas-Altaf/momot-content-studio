@@ -13,6 +13,7 @@ P2=$!
 H=https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main
 get() { [ -s ".studio/kokoro/$2" ] || { curl -fsSL -o ".studio/kokoro/$2.part" "$H/$1" && mv ".studio/kokoro/$2.part" ".studio/kokoro/$2"; }; }
 get onnx/model.onnx model.onnx
-for v in af_heart bm_george; do get "voices/$v.bin" "$v.bin"; done
+# every voice a persona uses
+for v in $(python3 -c "import json,glob;print(*sorted({json.load(open(f))['voice']['id'] for f in glob.glob('characters/*/character.json')}))"); do get "voices/$v.bin" "$v.bin"; done
 wait $P1; wait $P2
 echo "Studio stack ready in .studio/"

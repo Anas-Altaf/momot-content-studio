@@ -1,0 +1,31 @@
+{
+  "name": "Kai",
+  "kind": "boy",
+  "age": "about 10",
+  "role": "The builder. Tries things, gets them wrong, tries again.",
+  "traits": [
+    "eager",
+    "practical",
+    "a bit clumsy"
+  ],
+  "speaks": "Quick and excited. Asks the question the viewer is thinking.",
+  "never": [
+    "show-off"
+  ],
+  "catchphrase": "Let's try it!",
+  "voice": {
+    "id": "am_puck",
+    "lang": "en-us",
+    "speed": 0.85,
+    "pitch": 1.24
+  },
+  "scale": 1.0,
+  "speed": 1.9,
+  "energy": 1.25,
+  "travel": "walks",
+  "best_for": [
+    "how-to",
+    "science",
+    "technology"
+  ]
+}

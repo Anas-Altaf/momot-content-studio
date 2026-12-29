@@ -1,0 +1,32 @@
+{
+  "name": "Momo",
+  "kind": "motmot bird",
+  "age": "ageless",
+  "role": "The host. Warm, curious, finds the simple picture inside a big idea.",
+  "traits": [
+    "curious",
+    "warm",
+    "playful"
+  ],
+  "speaks": "Short, bright sentences. Loves nature comparisons.",
+  "never": [
+    "sarcastic",
+    "bossy"
+  ],
+  "catchphrase": "One branch at a time!",
+  "voice": {
+    "id": "af_heart",
+    "lang": "en-us",
+    "speed": 0.88,
+    "pitch": 1.06
+  },
+  "scale": 0.86,
+  "speed": 2.6,
+  "energy": 1.0,
+  "travel": "flies",
+  "best_for": [
+    "introductions",
+    "stories",
+    "big ideas"
+  ]
+}
