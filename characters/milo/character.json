@@ -1,0 +1,34 @@
+{
+  "name": "Milo",
+  "kind": "boy",
+  "age": "about 10",
+  "look": "film",
+  "role": "The curious one. Asks the question everyone is thinking, then goes and finds out.",
+  "traits": [
+    "curious",
+    "warm",
+    "a little cheeky"
+  ],
+  "speaks": "Friendly and quick. Talks to the viewer like a friend.",
+  "never": [
+    "show-off",
+    "mean"
+  ],
+  "catchphrase": "Let's find out!",
+  "voice": {
+    "id": "am_puck",
+    "lang": "en-us",
+    "speed": 0.86,
+    "pitch": 1.22
+  },
+  "scale": 1.0,
+  "speed": 1.8,
+  "energy": 1.1,
+  "travel": "walks",
+  "best_for": [
+    "explainers",
+    "science",
+    "how-to"
+  ],
+  "credit": "Built on the Ellie rig (CC-BY) Blender Foundation, studio.blender.org"
+}

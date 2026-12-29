@@ -51,7 +51,7 @@ offset (`"seed-0.2"`), or the end (`"end-1"`). Words keep everything in step whe
 | `set` | A place from the theme |
 | `view` | `wide` `full` `medium` `close` `low` `high` `side` `two` (persona and prop) `prop` |
 | `move` | `drift` `push` `pull` `orbit` `pan` `crane`, with `amount` from 0 to about 1.5 |
-| `cut` | Leave out for a straight cut, or `leaves` for the leaf wipe |
+| `cut` | Leave out for a straight cut, or `leaves` for the leaf wipe (Canopy only) |
 | `on` | The prop to frame, for `two` and `prop` |
 | `shift` `rise` `zoom` | Small framing changes. `shift` 1.5 leaves room for a diagram on the right |
 
@@ -84,6 +84,19 @@ Props explain by changing. `play` lists moments and progress from 0 to 1.
 | `blocks` | Building on foundations | `count` |
 
 `until` removes it, `scale` and `where` place it, and `cutIn: true` has it already there when a shot begins.
+
+### art (2D illustrations in the scene)
+
+Put an SVG in `episodes/<name>/art/`, give the parts an `id`, and pin it to a spot:
+
+```json
+"art": [ { "id": "soil", "file": "soil.svg", "at": "water", "until": "leaf", "where": "right", "height": 2.8,
+           "steps": [ { "show": "root", "how": "draw", "at": "root" }, { "show": ["l1", "l2"], "how": "pop", "at": "leaves" } ] } ]
+```
+
+`how`: `draw` a line, `grow` from the base, `pop`, `fade`, `rise`, `fall`, `fly` in, `hide`, and the continuous `sway`, `spin`,
+`pulse`, `float`. Characters can `aim` at an art `id`, and shots can frame it with `on`. Example:
+`episodes/a-giant-in-a-seed`.
 
 ### graphics
 

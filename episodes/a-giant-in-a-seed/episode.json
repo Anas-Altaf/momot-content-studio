@@ -1,0 +1,650 @@
+{
+ "theme": "everyday",
+ "character": "milo",
+ "title": "There's a giant in this seed",
+ "lead": 0.55,
+ "tail": 1.8,
+ "captions": true,
+ "seed": 4,
+ "text": "This tiny seed is hiding a giant. Give it water, and it wakes up. First, a root dives down. Then a shoot climbs up, looking for light. And every leaf is a little kitchen. Sunlight, water, and air go in. Sugar comes out. That sugar builds branches, bark, and even more leaves. Give it a few years, and you get this. So, what will you plant today?",
+ "shots": [
+  {
+   "at": 0,
+   "set": "park",
+   "view": "full",
+   "move": "push",
+   "shift": 1.05
+  },
+  {
+   "at": "hiding-0.15",
+   "set": "park",
+   "view": "two",
+   "on": "seed",
+   "move": "orbit",
+   "amount": 0.5
+  },
+  {
+   "at": "Give-0.2",
+   "set": "garden",
+   "view": "two",
+   "on": "soil",
+   "move": "push",
+   "zoom": 1.06,
+   "rise": -0.16
+  },
+  {
+   "at": "Then-0.15",
+   "set": "garden",
+   "view": "two",
+   "on": "soil",
+   "move": "orbit",
+   "amount": 0.4,
+   "zoom": 0.98,
+   "shift": 0.1,
+   "rise": -0.12
+  },
+  {
+   "at": "every-0.35",
+   "set": "lawn",
+   "view": "two",
+   "on": "kitchen",
+   "move": "push",
+   "zoom": 1.05,
+   "rise": -0.1
+  },
+  {
+   "at": "Sugar-0.1",
+   "set": "lawn",
+   "view": "two",
+   "on": "kitchen",
+   "move": "drift",
+   "zoom": 0.96,
+   "shift": 0.1,
+   "rise": -0.06
+  },
+  {
+   "at": "That-0.2",
+   "set": "garden",
+   "view": "two",
+   "on": "tree",
+   "move": "pull",
+   "zoom": 1.08
+  },
+  {
+   "at": "Give#2-0.15",
+   "set": "park",
+   "view": "medium",
+   "move": "push"
+  },
+  {
+   "at": "get-0.1",
+   "set": "park",
+   "view": "wide",
+   "move": "crane",
+   "amount": 1.0,
+   "zoom": 1.05,
+   "rise": 0.7
+  },
+  {
+   "at": "So-0.15",
+   "set": "lawn",
+   "view": "medium",
+   "move": "push",
+   "shift": 0.0
+  }
+ ],
+ "host": [
+  {
+   "at": 0,
+   "to": [
+    -3.4,
+    1.2
+   ]
+  },
+  {
+   "at": 0.05,
+   "to": [
+    -0.75,
+    0
+   ],
+   "dur": 1.7
+  },
+  {
+   "at": "Give-0.2",
+   "cut": true,
+   "to": [
+    -1.75,
+    0.2
+   ]
+  },
+  {
+   "at": "First",
+   "to": [
+    -1.45,
+    0.1
+   ]
+  },
+  {
+   "at": "every-0.35",
+   "cut": true,
+   "to": [
+    1.65,
+    0
+   ]
+  },
+  {
+   "at": "That-0.2",
+   "cut": true,
+   "to": [
+    -1.7,
+    0
+   ]
+  },
+  {
+   "at": "even",
+   "to": [
+    -1.95,
+    0.2
+   ]
+  },
+  {
+   "at": "Give#2-0.15",
+   "cut": true,
+   "to": [
+    0,
+    0
+   ]
+  },
+  {
+   "at": "get-0.1",
+   "cut": true,
+   "to": [
+    -1.6,
+    2.2
+   ]
+  },
+  {
+   "at": "get",
+   "to": [
+    -0.6,
+    1.2
+   ],
+   "dur": 1.6
+  },
+  {
+   "at": "So-0.15",
+   "cut": true,
+   "to": [
+    0,
+    0
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "at": 0,
+   "mood": "happy"
+  },
+  {
+   "at": "tiny-0.1",
+   "mood": "explain",
+   "aim": "seed",
+   "grip": "open",
+   "set": {
+    "smile": 0.6
+   }
+  },
+  {
+   "at": "giant",
+   "mood": "surprised",
+   "aim": "seed",
+   "point": false,
+   "set": {
+    "smile": 0.8,
+    "handL": [
+     0.6,
+     0.35,
+     0.4
+    ],
+    "handR": [
+     0.7,
+     0.45,
+     0.4
+    ]
+   }
+  },
+  {
+   "at": "Give-0.2",
+   "mood": "explain",
+   "aim": "soil",
+   "grip": "open"
+  },
+  {
+   "at": "wakes",
+   "mood": "happy",
+   "aim": "soil",
+   "point": false,
+   "hop": true
+  },
+  {
+   "at": "root",
+   "mood": "explain",
+   "aim": "soil"
+  },
+  {
+   "at": "Then",
+   "mood": "curious",
+   "aim": "soil",
+   "point": false
+  },
+  {
+   "at": "climbs",
+   "mood": "cheer",
+   "aim": "soil",
+   "point": false,
+   "set": {
+    "open": 0,
+    "handL": [
+     0.3,
+     0.35,
+     0.5
+    ],
+    "handR": [
+     0.3,
+     0.35,
+     0.5
+    ]
+   }
+  },
+  {
+   "at": "light",
+   "mood": "happy",
+   "aim": "soil",
+   "point": false
+  },
+  {
+   "at": "every-0.35",
+   "mood": "present",
+   "aim": "kitchen",
+   "grip": "open"
+  },
+  {
+   "at": "kitchen",
+   "mood": "happy",
+   "set": {
+    "tilt": 6
+   }
+  },
+  {
+   "at": "Sunlight",
+   "mood": "explain",
+   "aim": "kitchen"
+  },
+  {
+   "at": "air",
+   "mood": "curious",
+   "aim": "kitchen",
+   "point": false
+  },
+  {
+   "at": "Sugar",
+   "mood": "surprised",
+   "aim": "kitchen",
+   "point": false,
+   "set": {
+    "smile": 0.9
+   }
+  },
+  {
+   "at": "That-0.2",
+   "mood": "explain",
+   "aim": "tree",
+   "grip": "open"
+  },
+  {
+   "at": "bark",
+   "mood": "happy",
+   "aim": "tree",
+   "point": false
+  },
+  {
+   "at": "leaves",
+   "mood": "surprised",
+   "aim": "tree",
+   "point": false,
+   "set": {
+    "smile": 0.9
+   }
+  },
+  {
+   "at": "Give#2-0.15",
+   "mood": "thinking"
+  },
+  {
+   "at": "years",
+   "mood": "explain"
+  },
+  {
+   "at": "get-0.1",
+   "mood": "present",
+   "set": {
+    "handL": [
+     0.85,
+     0.4,
+     0.1
+    ],
+    "handR": [
+     0.85,
+     0.4,
+     0.1
+    ],
+    "look": [
+     0,
+     0.9
+    ],
+    "nod": -9,
+    "smile": 1
+   }
+  },
+  {
+   "at": "So-0.15",
+   "mood": "curious"
+  },
+  {
+   "at": "you#2",
+   "mood": "explain",
+   "set": {
+    "handL": [
+     0.25,
+     -0.05,
+     0.9
+    ],
+    "gripL": "point"
+   }
+  },
+  {
+   "at": "today",
+   "mood": "happy",
+   "hop": true
+  },
+  {
+   "at": "end-1.3",
+   "mood": "wave"
+  }
+ ],
+ "art": [
+  {
+   "id": "seed",
+   "file": "seed.svg",
+   "at": "tiny-0.15",
+   "until": "Give-0.2",
+   "where": [
+    1.45,
+    0.2
+   ],
+   "height": 3.05,
+   "focus": 0.25,
+   "cutOut": true,
+   "steps": [
+    {
+     "show": "ghost",
+     "how": "fade",
+     "at": 0,
+     "dur": 0.01,
+     "to": 0
+    },
+    {
+     "show": "seed",
+     "how": "pulse",
+     "at": "seed+0.2",
+     "dur": 0.7
+    },
+    {
+     "show": "sketch",
+     "how": "draw",
+     "at": "hiding+0.1",
+     "dur": 1.1,
+     "each": 0.1
+    }
+   ]
+  },
+  {
+   "id": "soil",
+   "file": "soil.svg",
+   "at": "Give-0.2",
+   "until": "every-0.35",
+   "where": [
+    1.35,
+    0.1
+   ],
+   "height": 2.85,
+   "focus": 0.35,
+   "enter": "none",
+   "cutOut": true,
+   "steps": [
+    {
+     "show": "sun",
+     "how": "rise",
+     "at": "looking-0.1",
+     "by": 120,
+     "dur": 1.0
+    },
+    {
+     "show": "sunrays",
+     "how": "spin",
+     "at": "looking",
+     "dur": 14
+    },
+    {
+     "show": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "how": "fall",
+     "at": "water-0.1",
+     "gap": 0.16,
+     "by": 330
+    },
+    {
+     "show": "glow",
+     "how": "pop",
+     "at": "wakes-0.1"
+    },
+    {
+     "show": "glow",
+     "how": "hide",
+     "at": "First"
+    },
+    {
+     "show": "seed",
+     "how": "pulse",
+     "at": "wakes",
+     "dur": 0.45,
+     "by": 1.12
+    },
+    {
+     "show": "root",
+     "how": "draw",
+     "at": "root",
+     "dur": 1.0,
+     "each": 0.14
+    },
+    {
+     "show": "shoot",
+     "how": "draw",
+     "at": "shoot",
+     "dur": 1.1,
+     "each": 0.02
+    },
+    {
+     "show": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+     ],
+     "how": "pop",
+     "at": "climbs+0.35",
+     "gap": 0.22,
+     "origin": "50% 100%"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "file": "kitchen.svg",
+   "at": "every-0.35",
+   "until": "That-0.2",
+   "where": [
+    -1.35,
+    0.1
+   ],
+   "height": 3.15,
+   "enter": "none",
+   "cutOut": true,
+   "steps": [
+    {
+     "show": "stem",
+     "how": "draw",
+     "at": "every-0.3",
+     "dur": 0.5
+    },
+    {
+     "show": "leaf",
+     "how": "pop",
+     "at": "every-0.05",
+     "origin": "50% 100%"
+    },
+    {
+     "show": "face",
+     "how": "pop",
+     "at": "leaf+0.25"
+    },
+    {
+     "show": "hat",
+     "how": "fall",
+     "at": "kitchen-0.15",
+     "by": 200,
+     "splash": false
+    },
+    {
+     "show": "sun",
+     "how": "pop",
+     "at": "Sunlight-0.1"
+    },
+    {
+     "show": "sunrays",
+     "how": "spin",
+     "at": "Sunlight",
+     "dur": 14
+    },
+    {
+     "show": "beam",
+     "how": "draw",
+     "at": "Sunlight+0.25",
+     "dur": 0.4
+    },
+    {
+     "show": [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     "how": "fly",
+     "at": "water#2-0.1",
+     "y": 0,
+     "gap": 0.28,
+     "dur": 0.9,
+     "vanish": true
+    },
+    {
+     "show": "air",
+     "how": "draw",
+     "at": "air-0.1",
+     "dur": 0.6,
+     "each": 0.12
+    },
+    {
+     "show": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "how": "pop",
+     "at": "Sugar",
+     "gap": 0.2
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "file": "tree.svg",
+   "at": "That-0.2",
+   "until": "Give#2-0.15",
+   "where": [
+    1.25,
+    0.2
+   ],
+   "height": 3.5,
+   "enter": "none",
+   "cutOut": true,
+   "steps": [
+    {
+     "show": "trunk",
+     "how": "grow",
+     "at": "sugar#2-0.2",
+     "dur": 0.9
+    },
+    {
+     "show": "limbs",
+     "how": "draw",
+     "at": "branches-0.15",
+     "dur": 0.7,
+     "each": 0.1
+    },
+    {
+     "show": "bark",
+     "how": "draw",
+     "at": "bark-0.05",
+     "dur": 0.5,
+     "each": 0.08
+    },
+    {
+     "show": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "how": "pop",
+     "at": "even-0.05",
+     "gap": 0.12,
+     "ping": false
+    },
+    {
+     "show": "fruit",
+     "how": "fade",
+     "at": "leaves+0.45",
+     "dur": 0.35
+    }
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "type": "counter",
+   "at": "few-0.1",
+   "until": "get-0.1",
+   "side": "right",
+   "from": 1,
+   "to": 20,
+   "time": 1.0,
+   "text": "years later"
+  }
+ ]
+}

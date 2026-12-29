@@ -1,0 +1,33 @@
+{
+  "name": "Orbi",
+  "kind": "small robot",
+  "age": "just switched on",
+  "look": "film",
+  "role": "The helper. Counts, compares and keeps everyone on track.",
+  "traits": [
+    "precise",
+    "cheerful",
+    "literal"
+  ],
+  "speaks": "Neat, short sentences.",
+  "never": [
+    "cold"
+  ],
+  "catchphrase": "Calculating... done!",
+  "voice": {
+    "id": "af_kore",
+    "lang": "en-us",
+    "speed": 0.96,
+    "pitch": 1.12,
+    "effect": "robot"
+  },
+  "scale": 1.12,
+  "speed": 2.2,
+  "energy": 0.9,
+  "travel": "hovers",
+  "best_for": [
+    "numbers",
+    "steps",
+    "technology"
+  ]
+}

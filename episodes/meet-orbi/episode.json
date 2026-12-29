@@ -1,0 +1,136 @@
+{
+ "theme": "everyday",
+ "title": "Meet Orbi",
+ "character": "orbi",
+ "lead": 0.7,
+ "tail": 1.4,
+ "captions": true,
+ "text": "Hello, I'm Orbi. I count things. Three ideas, two minutes, one simple answer. Done!",
+ "shots": [
+  {
+   "at": 0,
+   "set": "hall",
+   "view": "full",
+   "move": "push"
+  },
+  {
+   "at": "Three-0.15",
+   "set": "home",
+   "view": "two",
+   "move": "drift",
+   "shift": 1.5
+  },
+  {
+   "at": "Done-0.15",
+   "set": "park",
+   "view": "medium",
+   "move": "push"
+  }
+ ],
+ "host": [
+  {
+   "at": 0,
+   "to": [
+    4.2,
+    2.2
+   ]
+  },
+  {
+   "at": 0.05,
+   "to": [
+    0,
+    0
+   ],
+   "dur": 1.5
+  },
+  {
+   "at": "Three-0.15",
+   "cut": true,
+   "to": [
+    -0.1,
+    0
+   ]
+  },
+  {
+   "at": "Done-0.15",
+   "cut": true,
+   "to": [
+    0,
+    0
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "at": 0,
+   "mood": "happy"
+  },
+  {
+   "at": "Hello",
+   "mood": "wave"
+  },
+  {
+   "at": "count",
+   "mood": "explain"
+  },
+  {
+   "at": "Three-0.15",
+   "mood": "present",
+   "set": {
+    "handL": [
+     0.3,
+     -0.7,
+     0.3
+    ],
+    "handR": [
+     0.9,
+     0.1,
+     0.4
+    ],
+    "look": [
+     0.5,
+     0.1
+    ],
+    "yaw": 14
+   }
+  },
+  {
+   "at": "simple",
+   "mood": "happy",
+   "set": {
+    "handR": [
+     0.8,
+     0.2,
+     0.5
+    ]
+   }
+  },
+  {
+   "at": "Done-0.15",
+   "mood": "cheer",
+   "hop": true
+  }
+ ],
+ "graphics": [
+  {
+   "type": "checklist",
+   "at": "Three-0.1",
+   "until": "Done-0.15",
+   "side": "right",
+   "items": [
+    [
+     "3 ideas",
+     "Three"
+    ],
+    [
+     "2 minutes",
+     "two"
+    ],
+    [
+     "1 answer",
+     "one"
+    ]
+   ]
+  }
+ ]
+}

@@ -44,7 +44,7 @@ def chirp():
     return np.concatenate(out)
 def cricket(): t = tt(.17); return np.sin(2 * np.pi * 4350 * t) * np.clip(np.sin(2 * np.pi * 26 * t), 0, 1) * np.sin(np.pi * t / .17)
 for a, e, s in P["sets"]:
-    d = e - a + .3; a = max(0, a - .15)
+    s = {"outdoor": "meadow", "indoor": "workshop", "night": "evening"}.get(P.get("sounds", {}).get(s, ""), s); d = e - a + .3; a = max(0, a - .15)
     if s in ("grove", "meadow"):
         X.add(a, env(wind(d, .022 if s == "grove" else .030), .25, .25)); t = a + rng.uniform(.1, .6)
         while t < e - .4: X.add(t, chirp(), rng.uniform(.012, .028), rng.uniform(-.8, .8)); t += rng.uniform(.6, 1.9)
@@ -53,6 +53,9 @@ for a, e, s in P["sets"]:
         while t < e - .2: X.add(t, cricket(), .013, -.6); X.add(t + .31, cricket(), .008, .6); t += .78
         t = a
         while t < e: c = band(rng.normal(size=int(SR * .02)), 900, 6000) * np.exp(-np.arange(int(SR * .02)) / SR * 260); X.add(t, c / (abs(c).max() + 1e-9), rng.uniform(.006, .035), .45); t += rng.exponential(.11)
+    elif s == "evening":
+        X.add(a, env(wind(d, .014), .25, .25)); t = a
+        while t < e - .2: X.add(t, cricket(), .008, -.5); t += .92
     elif s == "workshop": X.add(a, env(wind(d, .007), .2, .2))
 
 # ---------- effects

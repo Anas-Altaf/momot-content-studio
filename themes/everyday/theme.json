@@ -1,0 +1,89 @@
+{
+  "name": "Everyday",
+  "slug": "everyday",
+  "version": "1.0.0",
+  "look": "film",
+  "mood": [
+    "real",
+    "warm",
+    "smart",
+    "modern"
+  ],
+  "color": {
+    "forest": "12302E",
+    "teal": "0F7F86",
+    "turquoise": "1FC2BD",
+    "cinnamon": "E0672F",
+    "marigold": "FFB627",
+    "cream": "FFF8EC",
+    "leaf": "3C9A52",
+    "leafDeep": "1F6B43",
+    "leafLight": "86C45A",
+    "bark": "7B4E30",
+    "ink": "16201F",
+    "sky": "4FB3E8",
+    "mouth": "5A1420",
+    "tongue": "E8747A"
+  },
+  "font": {
+    "display": "Outfit",
+    "displayWeight": 800,
+    "body": "Outfit",
+    "bodyWeight": 500
+  },
+  "audio": {
+    "loudnessLUFS": -14,
+    "truePeakDB": -1.5,
+    "bpm": 100
+  },
+  "motion": {
+    "fps": 24,
+    "characterStep": 1
+  },
+  "exposure": 0.0,
+  "renderScale": 0.6667,
+  "cast": [
+    "milo",
+    "ivy",
+    "orbi"
+  ],
+  "sets": [
+    "park",
+    "lawn",
+    "garden",
+    "cafe",
+    "home",
+    "hall",
+    "square"
+  ],
+  "formats": {
+    "landscape": {
+      "size": [
+        1920,
+        1080
+      ],
+      "squeeze": 1
+    },
+    "vertical": {
+      "size": [
+        1080,
+        1920
+      ],
+      "squeeze": 0.58
+    },
+    "square": {
+      "size": [
+        1080,
+        1080
+      ],
+      "squeeze": 0.8
+    },
+    "portrait": {
+      "size": [
+        1080,
+        1350
+      ],
+      "squeeze": 0.7
+    }
+  }
+}

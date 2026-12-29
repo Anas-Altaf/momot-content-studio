@@ -6,7 +6,8 @@ the logo covered. Characters are separate; see [CHARACTERS.md](CHARACTERS.md).
 | File | Holds |
 |---|---|
 | `theme.json` | Every value the engine reads: colours, fonts, music, loudness, cast, sets, formats |
-| `sets.py` | The places, each with its own sky, light and moving parts |
+| `sets.py` | Built places (storybook themes), each with its own sky, light and moving parts |
+| `places.json` | Real photographed places (themes with `"look": "film"`) |
 | `pronunciation.json` | Words the voice gets wrong, with a spelling that sounds right |
 | `THEME.md` | The guide for people: mood, dos and don'ts, when to use each place |
 
@@ -14,7 +15,8 @@ the logo covered. Characters are separate; see [CHARACTERS.md](CHARACTERS.md).
 
 | Theme | World | Status |
 |---|---|---|
-| [Canopy](../themes/canopy/THEME.md) | Storybook nature and a treehouse workshop | v2.0.0, awaiting Momot's approval |
+| [Canopy](../themes/canopy/THEME.md) | Storybook 3D: nature and a treehouse workshop | v2.0.0 |
+| [Everyday](../themes/everyday/THEME.md) | Film-quality characters in real photographed places | v1.0.0, awaiting Momot's approval |
 
 ## Adding a theme
 

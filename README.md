@@ -17,6 +17,7 @@ No paid services and no image or video generation models.
 | [docs/CHARACTERS.md](docs/CHARACTERS.md) | Meeting the cast, choosing a persona, adding one |
 | [docs/THEMES.md](docs/THEMES.md) | What a theme is and how to add one |
 | [docs/STACK.md](docs/STACK.md) | Tools, licences, speed, limits |
+| [CREDITS.md](CREDITS.md) | **The credit line some videos must carry** |
 
 ![The cast](characters/cast.jpg)
 

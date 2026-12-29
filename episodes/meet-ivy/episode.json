@@ -1,0 +1,126 @@
+{
+ "theme": "everyday",
+ "title": "Meet Ivy",
+ "character": "ivy",
+ "lead": 0.7,
+ "tail": 1.3,
+ "captions": true,
+ "text": "Hi, I'm Ivy. Every place has a story, and every story starts with a question. Picture this!",
+ "shots": [
+  {
+   "at": 0,
+   "set": "cafe",
+   "view": "full",
+   "move": "push"
+  },
+  {
+   "at": "Every-0.15",
+   "set": "square",
+   "view": "wide",
+   "move": "push",
+   "zoom": 0.86
+  },
+  {
+   "at": "every#2-0.12",
+   "set": "home",
+   "view": "medium",
+   "move": "orbit",
+   "amount": 0.6
+  },
+  {
+   "at": "Picture-0.12",
+   "set": "lawn",
+   "view": "close",
+   "move": "push"
+  }
+ ],
+ "host": [
+  {
+   "at": 0,
+   "to": [
+    2.6,
+    0.6
+   ]
+  },
+  {
+   "at": 0.05,
+   "to": [
+    0.1,
+    0
+   ],
+   "dur": 1.5
+  },
+  {
+   "at": "Every-0.15",
+   "cut": true,
+   "to": [
+    -2.0,
+    0.6
+   ]
+  },
+  {
+   "at": "Every",
+   "to": [
+    0.2,
+    0
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "every#2-0.12",
+   "cut": true,
+   "to": [
+    0,
+    0
+   ]
+  },
+  {
+   "at": "Picture-0.12",
+   "cut": true,
+   "to": [
+    0,
+    0
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "at": 0,
+   "mood": "happy"
+  },
+  {
+   "at": "Hi",
+   "mood": "wave"
+  },
+  {
+   "at": "Every-0.15",
+   "mood": "present"
+  },
+  {
+   "at": "story",
+   "mood": "happy"
+  },
+  {
+   "at": "every#2-0.12",
+   "mood": "explain"
+  },
+  {
+   "at": "question",
+   "mood": "curious"
+  },
+  {
+   "at": "Picture-0.12",
+   "mood": "happy",
+   "set": {
+    "smile": 1
+   }
+  },
+  {
+   "at": "this",
+   "mood": "cheer",
+   "set": {
+    "open": 0
+   }
+  }
+ ]
+}

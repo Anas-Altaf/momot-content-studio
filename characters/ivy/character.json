@@ -1,0 +1,35 @@
+{
+  "name": "Ivy",
+  "kind": "girl",
+  "age": "about 10",
+  "look": "film",
+  "role": "The storyteller. Sees how things connect and makes them simple.",
+  "traits": [
+    "bright",
+    "thoughtful",
+    "confident"
+  ],
+  "speaks": "Clear and expressive. Paints a picture with words.",
+  "never": [
+    "timid",
+    "bossy"
+  ],
+  "catchphrase": "Picture this!",
+  "voice": {
+    "id": "af_bella",
+    "lang": "en-us",
+    "speed": 0.95,
+    "pitch": 1.12
+  },
+  "scale": 0.98,
+  "speed": 1.7,
+  "energy": 1.0,
+  "travel": "walks",
+  "best_for": [
+    "stories",
+    "people",
+    "places",
+    "brands"
+  ],
+  "credit": "Built on the Ellie rig (CC-BY) Blender Foundation, studio.blender.org"
+}

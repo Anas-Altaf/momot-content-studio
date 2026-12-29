@@ -9,6 +9,10 @@ Python 3.13, Node 22 and ffmpeg.
 | 2D text and graphics | HyperFrames 0.10.81 | Apache 2.0 |
 | 2D animation library | GSAP 3.15.0, loaded from a CDN when rendering | GSAP standard licence, free for commercial use |
 | Voice | Kokoro 82M | Apache 2.0 |
+| Film character base | Ellie rig, Blender Studio | CC-BY: [credit required](../CREDITS.md) |
+| Real places, light, fabrics | Poly Haven photographs and scans | CC0 |
+| Compositing | OpenCV | Apache 2.0 |
+| Sculpting maths | SciPy, scikit-image | BSD |
 | Word timings | Whisper base.en through faster-whisper | MIT |
 | Lip sync | Rhubarb (`rhubarb-lip-sync-wasm`) | MIT |
 | Characters, sets, props | Our own Python code | Ours |
@@ -25,7 +29,8 @@ Measured on 4 processor cores with no graphics card.
 | Install everything | About half a minute |
 | Voice, timings and lip sync for a 20-second script | About 20 seconds |
 | One small check frame | 1 to 3 seconds |
-| One finished frame (720p, enlarged to 1080p) | 3 to 5 seconds |
+| One finished Canopy frame (720p, enlarged to 1080p) | 3 to 5 seconds |
+| One finished Everyday frame (characters 720p, place 1080p) | About 10 to 15 seconds |
 | **One minute of finished video** | **About an hour and a half to two hours** |
 | Changing only subtitles, diagrams or sound | About a minute |
 
@@ -34,7 +39,7 @@ Animation runs at a full 24 frames a second. Text and diagrams are drawn at 1080
 
 ## Limits
 
-- The look is stylised animation. It cannot make photo-real people or live action; film those, or use free stock footage.
+- Characters are stylised, even in real places. For real people, film them or use free stock footage.
 - Kokoro cannot copy a real person's voice. It has no child voices: Kai and Lila are adult voices, raised in pitch.
 - One persona speaks per video. Two on screen together is not built yet.
 

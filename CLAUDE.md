@@ -11,5 +11,7 @@
 - Follow `docs/WORKFLOW.md`. Look at check frames before a full render, and at the finished file before delivering it.
 - Default language is English in the persona's own voice.
 - Check the licence of anything added (font, sound, model, footage) and record it in `docs/STACK.md`.
+- Videos with Milo or Ivy must carry the credit line in `CREDITS.md`.
+- Two styles exist: Canopy (storybook) and Everyday (film-quality people in real places). Never mix their casts.
 - Content types are not built as skills yet. Momot will say when.
 - Rendered frames and working files are ignored by git. Files over 100 MB cannot be pushed to GitHub.
