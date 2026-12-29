@@ -1,11 +1,13 @@
 # Themes
 
 A theme is a world: its places, light, colours, type, music and pace. Content made in one theme should be recognisable with
-the logo covered. Characters are separate; see [CHARACTERS.md](CHARACTERS.md).
+the logo covered. Characters are separate; see [CHARACTERS.md](CHARACTERS.md). **Signal is the exception:** it holds a way of deciding
+instead of a look, so its `theme.json` has no colours, fonts or places.
 
 | File | Holds |
 |---|---|
 | `theme.json` | Every value the engine reads: colours, fonts, music, loudness, cast, sets, formats |
+| `narrators` in `theme.json` | Voices without a character, kept in `narrators/<name>/` (Signal) |
 | `sets.py` | Built places (storybook themes), each with its own sky, light and moving parts |
 | `places.json` | Real photographed places (themes with `"look": "film"`) |
 | `pronunciation.json` | Words the voice gets wrong, with a spelling that sounds right |
@@ -17,6 +19,7 @@ the logo covered. Characters are separate; see [CHARACTERS.md](CHARACTERS.md).
 |---|---|---|
 | [Canopy](../themes/canopy/THEME.md) | Storybook 3D: nature and a treehouse workshop | v2.0.0 |
 | [Everyday](../themes/everyday/THEME.md) | Film-quality characters in real photographed places | v1.0.0, awaiting Momot's approval |
+| [Signal](../themes/signal/THEME.md) | Motion graphics that explain. No characters; every film invents its own look | v1.0.0, awaiting Momot's approval |
 
 ## Adding a theme
 

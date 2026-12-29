@@ -1,0 +1,197 @@
+{
+ "theme": "signal",
+ "narrator": "mara",
+ "title": "Why websites crash when they go viral",
+ "text": "Your little website just went viral. On a normal day, a few people ask for a page, and one server hands it over. Now a hundred thousand ask at once. A server can only do so many things at a time. So the rest wait. The line grows. The memory fills. And then, everything stops. Big sites survive with three tricks. One. A load balancer stands at the door, and shares the crowd between many servers. Two. A cache. The answer everybody wants is made once, kept close, and handed out in an instant. Three. Autoscaling. When it gets hot, more servers switch on. When it's quiet, they go back to sleep. Same crowd. No crash. The secret was never one stronger machine. It's never letting one machine stand alone.",
+ "pauses": [
+  [
+   "stops.",
+   1.1
+  ],
+  [
+   "crash.",
+   0.6
+  ]
+ ],
+ "lead": 0.7,
+ "tail": 1.8,
+ "fonts": [
+  "@fontsource-variable/anybody/standard.css",
+  "@fontsource-variable/schibsted-grotesk"
+ ],
+ "music": {
+  "bpm": 104,
+  "chords": [
+   "Dm9",
+   "Bbmaj7",
+   "Fmaj7",
+   "C6"
+  ],
+  "bars": 1,
+  "room": 0.35,
+  "pump": 0.4,
+  "energy": [
+   [
+    0,
+    0.35
+   ],
+   [
+    "viral",
+    0.5
+   ],
+   [
+    "day",
+    0.4
+   ],
+   [
+    "hundred",
+    0.5
+   ],
+   [
+    "wait",
+    0.75
+   ],
+   [
+    "fills",
+    1
+   ],
+   [
+    "stops+0.2",
+    1
+   ],
+   [
+    "stops+0.27",
+    0
+   ],
+   [
+    "Big-0.1",
+    0
+   ],
+   [
+    "Big",
+    0.4
+   ],
+   [
+    "One",
+    0.5
+   ],
+   [
+    "shares",
+    0.7
+   ],
+   [
+    "Two",
+    0.6
+   ],
+   [
+    "Three",
+    0.6
+   ],
+   [
+    "hot",
+    0.8
+   ],
+   [
+    "quiet",
+    0.55
+   ],
+   [
+    "Same",
+    0.9
+   ],
+   [
+    "secret-0.2",
+    0.9
+   ],
+   [
+    "secret",
+    0.3
+   ],
+   [
+    "never#2",
+    0.45
+   ],
+   [
+    "alone",
+    0.75
+   ],
+   [
+    "end-1.2",
+    0.6
+   ],
+   [
+    "end",
+    0.4
+   ]
+  ],
+  "layers": [
+   {
+    "play": "pad",
+    "level": 0.42,
+    "octave": 3
+   },
+   {
+    "play": "synth",
+    "level": 0.16,
+    "steps": "x.x.x.x.x.x.x.x.",
+    "notes": [
+     0,
+     2,
+     4,
+     2,
+     1,
+     3,
+     2,
+     4
+    ],
+    "octave": 4,
+    "spread": 0.45,
+    "from": 0.38
+   },
+   {
+    "play": "keys",
+    "level": 0.22,
+    "steps": "X.....x...x.....",
+    "notes": "chord",
+    "octave": 4,
+    "from": 0.3
+   },
+   {
+    "play": "bass",
+    "level": 0.5,
+    "steps": "X..x..x...x.x...",
+    "octave": 1,
+    "from": 0.45,
+    "hold": 1.8
+   },
+   {
+    "play": "kick",
+    "level": 0.6,
+    "steps": "X.......X.x.....",
+    "from": 0.5
+   },
+   {
+    "play": "hat",
+    "level": 0.22,
+    "steps": "..x...x...x...xx",
+    "from": 0.5,
+    "pan": 0.25
+   },
+   {
+    "play": "clap",
+    "level": 0.24,
+    "steps": "....X.......X...",
+    "from": 0.65
+   },
+   {
+    "play": "synth",
+    "level": 0.13,
+    "steps": "x.xxx.x.xx.xx.xx",
+    "notes": "wander",
+    "octave": 5,
+    "spread": 0.7,
+    "from": 0.74
+   }
+  ]
+ }
+}

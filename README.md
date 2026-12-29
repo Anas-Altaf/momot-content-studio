@@ -11,10 +11,12 @@ persona, writes the story, draws the objects, directs, renders, checks and deliv
 
 ![Canopy cast](themes/canopy/previews/cast.jpg)
 
+![Two Signal films, two different worlds](themes/signal/previews/films.jpg)
+
 | Read | For |
 |---|---|
 | [docs/CRAFT.md](docs/CRAFT.md) | **From a title to a finished video.** Start here |
-| [themes/canopy](themes/canopy/THEME.md) · [themes/everyday](themes/everyday/THEME.md) | The two worlds and how to use each |
+| [themes/canopy](themes/canopy/THEME.md) · [themes/everyday](themes/everyday/THEME.md) · [themes/signal](themes/signal/THEME.md) | Two worlds with characters, and one way of explaining without any |
 | [docs/CHARACTERS.md](docs/CHARACTERS.md) | The cast, and how to add to it |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Reference: every setting of the script file, and the commands |
 | [docs/THEMES.md](docs/THEMES.md) | What a theme holds and how to make a new one |
@@ -24,6 +26,7 @@ persona, writes the story, draws the objects, directs, renders, checks and deliv
 | Folder | Holds |
 |---|---|
 | `characters/` | How each persona looks, sounds, moves and behaves |
+| `narrators/` | Voices for films without a character |
 | `themes/` | The worlds: places, light, colour, type, music |
 | `episodes/` | The videos made so far: script, art and voice |
 | `engine/` | The workshop every video shares |

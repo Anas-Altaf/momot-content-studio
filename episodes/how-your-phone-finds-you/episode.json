@@ -1,0 +1,202 @@
+{
+ "theme": "signal",
+ "narrator": "ellis",
+ "title": "How your phone knows where you are",
+ "text": "Your phone has no idea where it is. So it asks the sky. About thirty satellites circle the Earth, twenty thousand kilometres up. Each one repeats two simple things. Where I am. And what time it is. Your phone hears it a fraction of a second late. And that delay is a distance. One satellite, and you are somewhere on this circle. Two circles cross in two places. A third leaves only one. And a fourth corrects the cheap little clock inside your phone. But here is the strange part. Up there, time runs faster than it does down here. Only by thirty eight millionths of a second a day. Ignore it, and by tomorrow, your map is ten kilometres wrong. So every time you find your way to a coffee, you are using Einstein.",
+ "pauses": [
+  [
+   "sky.",
+   0.5
+  ],
+  [
+   "distance.",
+   0.4
+  ],
+  [
+   "one.",
+   0.5
+  ],
+  [
+   "wrong.",
+   0.5
+  ]
+ ],
+ "lead": 0.7,
+ "tail": 2.0,
+ "fonts": [
+  "@fontsource-variable/newsreader",
+  "@fontsource-variable/newsreader/wght-italic.css",
+  "@fontsource-variable/familjen-grotesk",
+  "@fontsource-variable/caveat"
+ ],
+ "libs": [
+  "d3-array",
+  "d3-geo",
+  "topojson-client"
+ ],
+ "data": {
+  "land": "world-atlas/land-110m.json",
+  "land50": "world-atlas/countries-50m.json"
+ },
+ "music": {
+  "bpm": 76,
+  "chords": [
+   "Gmaj9",
+   "Em9",
+   "Cmaj9",
+   "D6"
+  ],
+  "bars": 1,
+  "room": 0.5,
+  "roomSize": 3.0,
+  "pump": 0,
+  "swing": 0.08,
+  "energy": [
+   [
+    0,
+    0.3
+   ],
+   [
+    "sky",
+    0.45
+   ],
+   [
+    "thirty",
+    0.6
+   ],
+   [
+    "Each",
+    0.5
+   ],
+   [
+    "delay",
+    0.55
+   ],
+   [
+    "One",
+    0.6
+   ],
+   [
+    "third",
+    0.75
+   ],
+   [
+    "fourth",
+    0.7
+   ],
+   [
+    "But-0.1",
+    0.7
+   ],
+   [
+    "But",
+    0.2
+   ],
+   [
+    "Up",
+    0.25
+   ],
+   [
+    "faster",
+    0.4
+   ],
+   [
+    "day",
+    0.35
+   ],
+   [
+    "Ignore",
+    0.45
+   ],
+   [
+    "wrong",
+    0.5
+   ],
+   [
+    "wrong+0.45",
+    0
+   ],
+   [
+    "So#2-0.1",
+    0
+   ],
+   [
+    "So#2",
+    0.6
+   ],
+   [
+    "coffee",
+    0.8
+   ],
+   [
+    "end-1.5",
+    0.7
+   ],
+   [
+    "end",
+    0.5
+   ]
+  ],
+  "layers": [
+   {
+    "play": "strings",
+    "level": 0.26,
+    "octave": 3,
+    "from": 0.4
+   },
+   {
+    "play": "pad",
+    "level": 0.3,
+    "octave": 3
+   },
+   {
+    "play": "pluck",
+    "level": 0.3,
+    "steps": "x..x..x...x.x...",
+    "notes": "arp",
+    "octave": 4,
+    "spread": 0.4,
+    "from": 0.28
+   },
+   {
+    "play": "marimba",
+    "level": 0.24,
+    "steps": "..x...x..x....x.",
+    "notes": "wander",
+    "octave": 5,
+    "spread": 0.55,
+    "from": 0.5
+   },
+   {
+    "play": "bass",
+    "level": 0.36,
+    "steps": "X.........x.....",
+    "octave": 2,
+    "from": 0.44,
+    "hold": 6
+   },
+   {
+    "play": "bell",
+    "level": 0.1,
+    "steps": "X...............x...............",
+    "notes": "top",
+    "octave": 5,
+    "from": 0.22
+   },
+   {
+    "play": "shaker",
+    "level": 0.1,
+    "steps": "x.x.x.xxx.x.x.x.",
+    "from": 0.62,
+    "pan": 0.3
+   },
+   {
+    "play": "rim",
+    "level": 0.1,
+    "steps": "....x.......x..x",
+    "from": 0.68,
+    "pan": -0.25
+   }
+  ]
+ }
+}

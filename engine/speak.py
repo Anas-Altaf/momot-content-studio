@@ -6,10 +6,11 @@ from faster_whisper import WhisperModel
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ep = pathlib.Path(sys.argv[1]).resolve(); E = json.loads((ep / "episode.json").read_text()); theme = ROOT / "themes" / E["theme"]
-V = {"speed": 1, "seed": 7, **json.loads((ROOT / "characters" / E["character"] / "character.json").read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
+who = ROOT / "characters" / E["character"] if "character" in E else ROOT / "narrators" / E["narrator"]       # a persona, or only a voice
+V = {"speed": 1, "seed": 7, **json.loads(next(who.glob("*.json")).read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
 for word, say in json.loads((theme / "pronunciation.json").read_text()).items():
     spoken = re.sub(rf"\b{re.escape(word)}\b", say, spoken)
-who = ROOT / "characters" / E["character"]; (ep / "_say.txt").write_text(spoken)
+(ep / "_say.txt").write_text(spoken)
 subprocess.run([ROOT / ".studio/voice/bin/python", ROOT / "engine/voice.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"])], check=True, stderr=subprocess.DEVNULL)
 # never shift the pitch: it is what makes a voice sound unnatural. A small change of pace is safe.
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "_raw.wav", "-af", f"atempo={V['speed']}", "-ac", "1", ep / "voice.wav"], check=True); (ep / "_raw.wav").unlink(); (ep / "_say.txt").unlink(); audio, sr = sf.read(ep / "voice.wav")
@@ -34,8 +35,10 @@ while i < len(words):                                    # spread unmatched word
 for ref, sec in E.get("pauses", []):                       # silence after a word, so a picture can speak: [["this.", 1.2]]
     i = words.index(ref); x = times[i][1]; y = times[i + 1][0] if i + 1 < len(words) else end; w = np.abs(audio[int(x * sr):int(y * sr)]); q = int(.02 * sr); cut = int(x * sr) + (int(np.argmin(np.convolve(w, np.ones(q), "same"))) if len(w) > q else 0)
     audio = np.concatenate([audio[:cut], np.zeros(int(sec * sr)), audio[cut:]]); times = [t if k <= i else (t[0] + sec, t[1] + sec) for k, t in enumerate(times)]; end += sec; sf.write(ep / "voice.wav", audio, sr); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
-subprocess.run(["node", ROOT / "engine/lipsync.mjs", pcm, text, ep / "_m.json"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-mouth = json.loads((ep / "_m.json").read_text()); (ep / "_m.json").unlink(); pcm.unlink()
+mouth = []
+if "character" in E:                                       # only a face needs lip sync
+    subprocess.run(["node", ROOT / "engine/lipsync.mjs", pcm, text, ep / "_m.json"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); mouth = json.loads((ep / "_m.json").read_text()); (ep / "_m.json").unlink()
+pcm.unlink()
 json.dump({"duration": round(end, 3), "words": [{"w": w, "s": round(float(t[0]), 3), "e": round(float(t[1]), 3)} for w, t in zip(words, times)], "mouth": mouth}, open(ep / "speech.json", "w"), indent=1)
 print(f"speech {end:.2f}s, {matched}/{len(words)} words matched, {len(mouth)} mouth cues")
 if matched < .8 * len(words): sys.exit("Too few words matched: listen to voice.wav and check pronunciation.json")

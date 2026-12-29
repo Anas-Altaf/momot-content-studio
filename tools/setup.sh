@@ -12,7 +12,7 @@ command -v node >/dev/null || { echo "Node 22 is needed. Please install it first
 .studio/py/bin/pip install -q -r tools/requirements.txt &
 P1=$!
 [ -f .studio/node/package.json ] || (cd .studio/node && npm init -y >/dev/null)
-(cd .studio/node && npm i --silent hyperframes@0.10.81 rhubarb-lip-sync-wasm@0.1.8) &
+(cd .studio/node && npm i --silent hyperframes@0.10.81 rhubarb-lip-sync-wasm@0.1.8 gsap@3.15.0) &
 P2=$!
 # the voices: a speech model in a Python of its own, because it needs other versions than the 3D tools
 [ -x .studio/voice/bin/python ] || "$PY" -m venv .studio/voice

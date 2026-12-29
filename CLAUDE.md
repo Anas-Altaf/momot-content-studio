@@ -17,10 +17,14 @@ cast, a voice and a standard. They never hold the video. Read, in this order:
 - **Show, don't write.** Subtitles support the voice; they are never the main event.
 - **Characters and themes are separate.** Looks, voice and behaviour live in `characters/<name>/`. Places, colours and music
   live in `themes/<name>/`.
-- One persona speaks per video unless Momot asks otherwise. Stay true to its `character.json`, above all `never`.
+- One persona speaks per video unless Momot asks otherwise. Stay true to its `character.json`, above all `never`. Signal uses
+  a voice from `narrators/` instead.
 - **Never change a voice's pitch or add effects to it.** That is what makes a voice sound wrong.
 - **People have real bodies.** Natural proportions, clothes that fold, hands with purpose. Never tubes for limbs.
-- Two styles exist: Canopy (storybook) and Everyday (real places). Never mix their casts.
+- Three themes exist: Canopy (storybook), Everyday (real places) and Signal (motion graphics, no characters). Never mix the casts,
+  and never put a character in Signal.
+- **Signal has no look of its own.** Invent it from the topic every time and write the reasons in `direction.md`. Never reuse a
+  palette, scene or layout from another Signal film.
 - Look at check frames before a full render, and at the **whole** finished file before anyone else sees it.
 - Default language is English.
 - Check the licence of anything added and record it in `docs/STACK.md`. Videos with Kai, Lila, Milo or Ivy must carry the

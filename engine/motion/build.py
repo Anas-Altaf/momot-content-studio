@@ -1,0 +1,26 @@
+"""Puts a film together: your film.html, the word timings, fonts, libraries and the kit, in one page that can be drawn at any moment.
+usage: build.py <episode_dir> <format>      writes motion-<format>/index.html
+
+episode.json may ask for: "fonts": ["@fontsource-variable/anybody/standard.css"], "libs": ["d3-geo"], "data": {"land": "world-atlas/land-110m.json"}.
+Fonts and libraries come from npm once and are then used offline. Only free licences: fonts from Fontsource are open source."""
+import json, pathlib, re, shutil, subprocess, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]; NODE = ROOT / ".studio/node"; NM = NODE / "node_modules"; ep, fmt = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]
+E, S = json.loads((ep / "episode.json").read_text()), json.loads((ep / "speech.json").read_text()); T = json.loads((ROOT / "themes" / E["theme"] / "theme.json").read_text()); w, h = T["formats"][fmt]["size"]; lead = E.get("lead", .5); dur = round(lead + S["duration"] + E.get("tail", 1.5), 3)
+def pkg(x): p = x.split("/"); return "/".join(p[:2]) if x[0] == "@" else p[0]
+need = {"gsap"} | {pkg(x) for x in E.get("fonts", []) + E.get("libs", []) + list(E.get("data", {}).values())}; miss = [p for p in sorted(need) if not (NM / p).exists()]
+if miss: print("getting", *miss); subprocess.run(["npm", "i", "--silent", "--no-audit", "--no-fund", *miss], cwd=NODE, check=True)
+M = ep / f"motion-{fmt}"; shutil.rmtree(M, ignore_errors=True); (M / "lib").mkdir(parents=True); head = []
+def script(src, name): shutil.copy(src, M / "lib" / name); head.append(f'<script src="lib/{name}"></script>')
+for g in ("gsap", "MorphSVGPlugin", "DrawSVGPlugin", "MotionPathPlugin", "SplitText", "CustomEase"): script(NM / f"gsap/dist/{g}.min.js", f"{g}.js")
+for x in E.get("libs", []):
+    if "/" in x.split("@")[-1] and x.endswith(".js"): f = NM / x
+    else: d = NM / x; J = json.loads((d / "package.json").read_text()); f = d / (J.get("jsdelivr") or J.get("unpkg") or J["main"])
+    script(f, re.sub(r"\W", "-", x) + ".js")
+for x in E.get("fonts", []):
+    p, _, css = x.partition(pkg(x) + "/"); css = css or "index.css"; d = M / "fonts" / pkg(x).split("/")[-1]; d.mkdir(parents=True, exist_ok=True); src = (NM / pkg(x) / css).read_text(); keep = "\n".join(b for b in re.findall(r"(?:/\*.*?\*/\s*)?@font-face\s*{.*?}", src, re.S) if not re.search(r"cyrillic|greek|vietnamese|hebrew|arabic|devanagari|thai", b) or E.get("allScripts"))
+    for u in set(re.findall(r"url\(\.?/?([^)]+?\.woff2)\)", keep)): (d / u).parent.mkdir(parents=True, exist_ok=True); shutil.copy(NM / pkg(x) / u, d / u)
+    (d / pathlib.Path(css).name).write_text(keep); head.append(f'<link rel="stylesheet" href="fonts/{d.name}/{pathlib.Path(css).name}">')
+data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(w=w, h=h, fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
+if (ep / "assets").exists(): shutil.copytree(ep / "assets", M / "assets")
+(M / "index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8">{"".join(head)}<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;position:relative}}#subs{{position:absolute;inset:0;pointer-events:none}}#subs p{{position:absolute;visibility:hidden}}</style></head><body>{(ep / "film.html").read_text()}</body></html>')
+print(f"film page ready: {dur}s, {w}x{h}")

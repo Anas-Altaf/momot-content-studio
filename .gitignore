@@ -17,3 +17,5 @@ plan-*.json
 pings-*.json
 episodes/*/*.mp4
 work/
+cues-*.json
+look-*.jpg

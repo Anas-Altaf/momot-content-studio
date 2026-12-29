@@ -253,7 +253,7 @@
     1.35,
     0.1
    ],
-   "height": 3.0,
+   "height": 2.84,
    "focus": 0.5,
    "cutOut": true,
    "steps": [
@@ -342,7 +342,7 @@
     -1.35,
     0.1
    ],
-   "height": 3.0,
+   "height": 2.84,
    "focus": 0.5,
    "enter": "none",
    "cutOut": true,
@@ -410,7 +410,7 @@
     1.35,
     0.1
    ],
-   "height": 3.0,
+   "height": 2.84,
    "focus": 0.5,
    "enter": "none",
    "cutOut": true,

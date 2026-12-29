@@ -1,0 +1,162 @@
+<!-- Why websites crash when they go viral. The look comes from one idea: temperature. See direction.md -->
+<style>
+body { background: #0A1A1C; font-family: "Schibsted Grotesk Variable"; }
+#subs p { left: 50%; bottom: 46px; transform: translateX(-50%); white-space: nowrap; font-size: 42px; font-weight: 550; letter-spacing: -.01em; color: #F6F0E0; text-shadow: 0 0 18px #0A1A1C, 0 0 6px #0A1A1C, 0 0 40px #0A1A1C; }
+</style>
+<script>
+const { at, clamp, mix, smooth, go, spring, mixc, ramp, tone } = S, DISPLAY = '"Anybody Variable"', TEXT = '"Schibsted Grotesk Variable"';
+// ---------- colour by role. Cool is calm, hot is overloaded, grey is dead
+const GROUND = "#081517", FLOOR = "#113539", SLATE = "#356A6D", MINT = "#8FF0CF", PAPER = "#F6F0E0", AMBER = "#FFB547", EMBER = "#FF5530", DEAD = "#3B4547", HEAT = [MINT, "#D9F0A0", AMBER, EMBER];
+const c = S.canvas("body", 1), I = S.iso(64), p = I.p, cam = S.camera(...p(10, 0, 3.6), 2.1);
+
+// ---------- moments, all tied to words
+const T = { normal: at("normal") - .5, ask: at("ask"), hands: at("hands"), flood: at("hundred") - .1, only: at("only"), wait: at("wait"), line: at("line"), mem: at("memory"), stop: at("stops") + .28, big: at("Big") - .1, tricks: at("tricks"), one: at("One") - .1, lb: at("balancer"), shares: at("shares"), two: at("Two") - .1, once: at("once#2"), kept: at("kept"), handed: at("handed"), three: at("Three") - .1, auto: at("Autoscaling"), hot: at("hot"), quiet: at("quiet"), sleep: at("sleep"), same: at("sleep") + .42, nocrash: at("No"), secret: at("secret") - .3, stronger: at("stronger"), never: at("never#2"), alone: at("alone") };
+
+// ---------- camera: one world, one journey
+const go_ = (x, y, z, zoom, t, d, e) => { const q = p(x, y, z); cam.to({ x: q[0], y: q[1], z: zoom }, t, d, e); };
+cam.x = p(10.4, 1, 4.6)[0]; cam.y = p(10.4, 1, 4.6)[1]; cam.z = 2.5;
+go_(10.4, 1, 4.3, 2.15, 0, T.normal, "sine.out");
+go_(4.4, .4, 1.0, 1.24, T.normal, 1.7, "power3.inOut");
+go_(5.2, .4, 1.1, 1.36, T.normal + 1.8, T.flood - T.normal - 2, "sine.inOut");
+go_(-3.5, 0, .6, .60, T.flood, 1.9, "power3.inOut");
+go_(8.4, .8, 1.2, 1.42, T.only - .3, 1.7, "power3.inOut");
+go_(3.2, 1, .2, .86, T.wait, 2.2, "power2.inOut");
+go_(9.6, 1.2, 2.3, 1.5, T.mem - .35, 1.4, "power3.inOut");
+go_(9.7, 1.2, 2.5, 1.62, T.mem + 1.1, T.stop - T.mem - 1.1, "power1.in");
+cam.shake(T.stop, 22, .7);
+go_(9.8, 1, 2.7, 1.5, T.stop + .15, T.big - T.stop + .2, "sine.out");
+go_(7.6, 0, .2, .98, T.big, 1.9, "power3.inOut");
+go_(7.4, 1.0, .4, 1.34, T.one, 1.4, "power3.inOut");
+go_(9.4, .6, .5, 1.02, T.shares, 2.2, "power2.inOut");
+go_(2.9, 1.0, .8, 1.62, T.two, 1.5, "power3.inOut");
+go_(2.2, .8, .5, 1.36, T.handed, 1.5, "power2.inOut");
+go_(11.8, 1.1, .4, .98, T.three, 1.7, "power3.inOut");
+go_(12.0, 1.1, .3, .90, T.hot, T.same - T.hot, "sine.inOut");
+go_(2.0, 0, 1, .55, T.same, 2.0, "power3.inOut");
+go_(13, 0, 2.5, 1.22, T.secret, 1.7, "power3.inOut");
+go_(14.6, 0, 2.6, 1.10, T.never, 2.0, "power2.inOut");
+go_(14.6, .2, 2.9, 1.24, T.never + 2.0, S.dur - T.never - 2.0, "sine.out");
+
+// ---------- state
+const st = { dead: 0, dim: 0 };
+S.tl.to(st, { dead: 1, duration: .22, ease: "power2.out" }, T.stop).to(st, { dim: 1, duration: 1, ease: "power2.out" }, T.stop + .1).to(st, { dead: 0, dim: 0, duration: 1.1, ease: "power2.inOut" }, T.big);
+const ph = (t, a, b = 1e9, i = .5, o = .5) => smooth((t - a) / i) * (1 - smooth((t - b) / o));                                                     // a part of the story is on stage
+
+// ---------- the crowd: hundreds of phones that light up in a wave
+const rp = S.rnd(4), phones = []; for (let gx = 0; gx < 26; gx++) for (let gy = -13; gy <= 13; gy++) { const x = -7.2 - gx * 1.55 + (rp() - .5) * .5, y = gy * 1.5 + (gx % 2) * .75 + (rp() - .5) * .5; phones.push({ x, y, d: Math.hypot((x + 7) * .8, y), k: rp(), hue: rp() }); }
+phones.sort((a, b) => a.x + a.y - b.x - b.y); const few = [{ x: -3.3, y: -3 }, { x: -4.2, y: 0 }, { x: -3.3, y: 3 }];
+const SCREENS = ["#F6E7C8", "#CFF5E6", "#FBD6B8", "#DDEFF2"];
+function phone(x, y, on, k, a = 1, big = 1) { const w = .5 * big, d = .92 * big, z = .1; if (a < .02) return; c.globalAlpha = a; I.box(c, x - w / 2, y - d / 2, 0, w, d, z, { top: "#1B3C40", left: "#122B2E", right: "#0D2225" }, { soft: 2.5 });
+  const m = .05 * big; I.poly(c, [p(x - w / 2 + m, y - d / 2 + m, z), p(x + w / 2 - m, y - d / 2 + m, z), p(x + w / 2 - m, y + d / 2 - m, z), p(x - w / 2 + m, y + d / 2 - m, z)]); c.fillStyle = mixc("#0F2629", mixc(SCREENS[Math.floor(k * 4)], "#69787A", st.dead), on); c.fill(); if (on > .3) { const q = p(x, y, .1); S.glow(c, q[0], q[1], 46 * big, SCREENS[Math.floor(k * 4)], .20 * on * (1 - st.dead) * a); } c.globalAlpha = 1; }
+
+// ---------- requests and pages
+function bead(x, y, z, col, r = .115, a = 1) { const q = p(x, y, z + r), R = r * I.s; if (a < .02) return; const f = p(x, y, 0); S.glow(c, f[0], f[1], R * 3.6, col, .34 * a * (1 - st.dead)); c.globalAlpha = a; c.fillStyle = st.dead > .02 ? mixc(col, "#5E696B", st.dead) : col; c.beginPath(); c.arc(q[0], q[1], R, 0, 7); c.fill(); c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.arc(q[0] - R * .3, q[1] - R * .32, R * .32, 0, 7); c.fill(); c.globalAlpha = 1; }
+function sheet(x, y, z, k = 1, a = 1) { if (a < .02) return; const f = p(x, y, 0); S.glow(c, f[0], f[1], 40 * k, MINT, .3 * a * (1 - st.dead)); c.globalAlpha = a; I.on(c, "left", x - .26 * k, y, z + .72 * k, () => { const s = I.s * k; c.fillStyle = PAPER; c.beginPath(); c.roundRect(0, 0, .52 * s, .66 * s, .06 * s); c.fill(); c.fillStyle = "#F3DDB4"; c.beginPath(); c.roundRect(.06 * s, .07 * s, .40 * s, .27 * s, .03 * s); c.fill(); for (let i = 0; i < 3; i++) { c.fillStyle = i % 2 ? "#D98B3C" : "#C0702A"; c.beginPath(); c.roundRect(.13 * s, (.255 - i * .055) * s, .26 * s, .05 * s, .025 * s); c.fill(); } c.fillStyle = "#FFE48A"; c.fillRect(.22 * s, .105 * s, .08 * s, .04 * s); c.fillStyle = "#9DB4AE"; c.fillRect(.07 * s, .40 * s, .38 * s, .05 * s); c.fillRect(.07 * s, .50 * s, .26 * s, .05 * s); }); c.globalAlpha = 1; }
+
+// ---------- a server: four shelves, each can work on one thing at a time
+function server(x, y, { heat = 0, on = 1, work = [0, 0, 0, 0], k = 1, t = 0, spin = 0, lit = 1 } = {}) { if (on < .015) return; const dead = st.dead, w = 2 * k, d = 2 * k, H = .62 * k, gap = .13 * k, X = x - w / 2, Y = y - d / 2, up = on, body = mixc(mixc(ramp([SLATE, "#8F7A48", "#C4692A", "#B8371C"], heat), DEAD, dead), GROUND, (1 - lit) * .55), hot = mixc(ramp(HEAT, heat), "#6F7B7D", dead);
+  I.shadow(c, X, Y, w, d, "#020808", .55 * up, .55); const f = p(x, y); S.glow(c, f[0], f[1] + 20, 300 * k, ramp(HEAT, heat), (.10 + .42 * heat) * up * (1 - dead) * lit);
+  c.save(); const tall = 4 * (H + gap) + .3; if (up < .995) { c.beginPath(); const A = p(X - 3, Y + d), B = p(X + w, Y + d), C = p(X + w, Y - 3); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.lineTo(C[0], C[1]); c.lineTo(C[0], C[1] - 2000); c.lineTo(A[0], A[1] - 2000); c.closePath(); c.clip(); }
+  for (let i = 0; i < 4; i++) { const z = i * (H + gap) + .08 - (1 - up) * tall, busy = work[i]; if (z + H < -.05) continue; const jig = heat > .75 && !dead ? Math.sin(t * 50 + i * 2) * .018 * (heat - .75) * 4 : 0; I.box(c, X + jig, Y, z, w, d, H, { top: tone(body, .09), left: tone(body, .0), right: tone(body, -.09) }, { soft: 5, edge: tone(hot, 0, .55 * lit * (1 - dead * .8)), edgeWidth: 1.6 });
+    I.on(c, "left", X + jig, Y + d, z + H, () => { const s = I.s * k; c.fillStyle = tone(body, -.13); c.beginPath(); c.roundRect(.18 * s, .17 * s, 1.18 * s, .28 * s, .07 * s); c.fill(); if (busy > 0) { c.fillStyle = hot; c.globalAlpha = lit; c.beginPath(); c.roundRect(.18 * s, .17 * s, Math.max(.14, 1.18 * busy) * s, .28 * s, .07 * s); c.fill(); c.globalAlpha = 1; } for (let j = 0; j < 2; j++) { const blink = dead > .5 ? 0 : heat > .8 ? (Math.sin(t * 22 + i + j * 2) > 0 ? 1 : .25) : (.55 + .45 * Math.sin(t * 5 + i * 1.7 + j * 2.4)); c.fillStyle = mixc("#17302F", hot, blink * lit); c.beginPath(); c.arc((1.56 + j * .22) * s, .31 * s, .06 * s, 0, 7); c.fill(); } });
+    I.on(c, "right", X + w + jig, Y + d, z + H, () => { const s = I.s * k; c.strokeStyle = tone(body, -.17); c.lineWidth = .05 * s; c.lineCap = "round"; for (let j = 0; j < 7; j++) { c.beginPath(); c.moveTo((.3 + j * .23) * s, .16 * s); c.lineTo((.3 + j * .23) * s, .46 * s); c.stroke(); } }); }
+  const zt = 4 * (H + gap) - gap + .09 - (1 - up) * tall; if (zt > 0) I.on(c, "floor", x, y, zt, () => { const s = I.s * k; c.fillStyle = tone(body, -.10); c.beginPath(); c.arc(0, 0, .72 * s, 0, 7); c.fill(); c.strokeStyle = tone(hot, 0, .8 * lit); c.lineWidth = .045 * s; c.stroke(); c.rotate(spin); c.fillStyle = tone(body, .12); for (let j = 0; j < 5; j++) { c.rotate(Math.PI * .4); c.beginPath(); c.moveTo(.1 * s, 0); c.quadraticCurveTo(.42 * s, -.26 * s, .62 * s, -.05 * s); c.quadraticCurveTo(.4 * s, .06 * s, .1 * s, 0); c.fill(); } c.beginPath(); c.arc(0, 0, .13 * s, 0, 7); c.fill(); }); c.restore(); }
+
+// ---------- the little website: Grandma's pancakes, standing on its server
+function site(x, y, z, views, alive, a = 1) { if (a < .01) return; c.globalAlpha = a; const q = p(x, y, z + 1); S.glow(c, q[0], q[1], 380, "#FFD9A0", .22 * a * alive);
+  I.box(c, x - 1.95, y - .16, z, 3.9, .16, 2.7, { top: mixc("#7E8687", "#D8CFBA", alive), left: mixc("#A9B0B0", "#E8E0CC", alive), right: mixc("#5D6566", "#A79E8A", alive) }, { soft: 6 });
+  I.on(c, "left", x - 1.95, y, z + 2.7, () => { const s = I.s, g = v => mixc("#A9B0B0", v, alive); c.fillStyle = g(PAPER); c.beginPath(); c.roundRect(0, 0, 3.9 * s, 2.7 * s, 5); c.fill(); c.fillStyle = g("#E9DFC8"); c.beginPath(); c.roundRect(0, 0, 3.9 * s, .34 * s, [5, 5, 0, 0]); c.fill(); [EMBER, AMBER, "#5FC9A6"].forEach((k, i) => { c.fillStyle = g(k); c.beginPath(); c.arc((.2 + i * .19) * s, .17 * s, .055 * s, 0, 7); c.fill(); });
+    if (alive > .5) { S.text(c, "Grandma’s", .26 * s, .86 * s, { font: DISPLAY, size: .36 * s, weight: 850, col: "#3A2417", track: -.02 }); S.text(c, "Pancakes", .26 * s, 1.22 * s, { font: DISPLAY, size: .36 * s, weight: 850, col: "#3A2417", track: -.02 }); c.fillStyle = "#CDBFA2"; [1.5, 1.4, .9].forEach((w, i) => { c.beginPath(); c.roundRect(.27 * s, (1.52 + i * .16) * s, w * s, .07 * s, 3); c.fill(); });
+      const X = 3.06 * s, Y = 1.92 * s; c.fillStyle = "#DCE9E4"; c.beginPath(); c.ellipse(X, Y + .24 * s, .74 * s, .13 * s, 0, 0, 7); c.fill(); for (let i = 0; i < 5; i++) { const yy = Y + (.17 - i * .155) * s, w = (.58 - (i % 2) * .035) * s; c.fillStyle = "#B8692C"; c.beginPath(); c.roundRect(X - w, yy - .045 * s, w * 2, .14 * s, .07 * s); c.fill(); c.fillStyle = "#EDB062"; c.beginPath(); c.roundRect(X - w, yy - .075 * s, w * 2, .11 * s, .055 * s); c.fill(); }
+      c.fillStyle = "#8C3F12"; c.beginPath(); c.ellipse(X, Y - .55 * s, .46 * s, .065 * s, 0, 0, 7); c.fill(); c.beginPath(); c.roundRect(X + .2 * s, Y - .56 * s, .13 * s, .42 * s, .06 * s); c.fill(); c.beginPath(); c.roundRect(X - .36 * s, Y - .56 * s, .11 * s, .27 * s, .05 * s); c.fill(); c.fillStyle = "#FFE48A"; c.beginPath(); c.roundRect(X - .15 * s, Y - .73 * s, .3 * s, .17 * s, .03 * s); c.fill();
+      c.fillStyle = "#3A2417"; c.beginPath(); c.roundRect(.26 * s, 2.1 * s, 2.05 * s, .39 * s, .195 * s); c.fill(); c.fillStyle = MINT; c.beginPath(); c.arc(.47 * s, 2.295 * s, .06 * s, 0, 7); c.fill(); S.text(c, S.fmt_n(views) + " visitors", .62 * s, 2.375 * s, { font: TEXT, size: .225 * s, weight: 700, col: PAPER });
+    } else { c.strokeStyle = "#2B3334"; c.lineWidth = .1 * s; c.lineCap = "round"; const X = 1.95 * s, Y = 1.32 * s; for (const d of [-.42, .42]) { c.beginPath(); c.moveTo(X + (d - .1) * s, Y - .1 * s); c.lineTo(X + (d + .1) * s, Y + .1 * s); c.moveTo(X + (d + .1) * s, Y - .1 * s); c.lineTo(X + (d - .1) * s, Y + .1 * s); c.stroke(); } c.beginPath(); c.arc(X, Y + .62 * s, .24 * s, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); S.text(c, "not responding", X, 2.42 * s, { font: TEXT, size: .22 * s, weight: 800, col: "#2B3334", align: "center" }); } }); c.globalAlpha = 1; }
+
+// ---------- islands: everything stands on something
+function island(x0, y0, x1, y1, a, light, heat) { if (a < .01) return; const top = mixc(mixc(mixc(FLOOR, "#1E6463", light), "#4A2A20", heat * .8), "#151D1F", st.dead * .9), A = p(x0, y1), B = p(x1, y1), C_ = p(x1, y0), D = p(x0, y0), h = .55 * I.s; c.globalAlpha = a; c.lineJoin = "round"; c.lineWidth = 10;
+  const f = (q, col) => { I.poly(c, q); c.fillStyle = c.strokeStyle = col; c.fill(); c.stroke(); }; const dn = q => [q[0], q[1] + h]; f([A, B, dn(B), dn(A)], tone(top, -.10)); f([B, C_, dn(C_), dn(B)], tone(top, -.14)); f([A, B, C_, D], top); c.beginPath(); c.moveTo(A[0], A[1] + 2); c.lineTo(B[0], B[1] + 2); c.lineTo(C_[0], C_[1] + 2); c.strokeStyle = mixc(mixc("#4C9B95", MINT, light * .6), mixc(EMBER, "#59686A", st.dead), Math.max(heat, st.dead)); c.lineWidth = 2.5; c.stroke();
+  c.save(); I.poly(c, [A, B, C_, D]); c.clip(); c.fillStyle = tone(top, .10); for (let x = Math.ceil(x0); x < x1; x++) for (let y = Math.ceil(y0); y < y1; y++) { const q = p(x, y), v = cam.view(q[0], q[1]); if (v[0] > -9 && v[0] < 1929 && v[1] > -9 && v[1] < 1089) { c.beginPath(); c.ellipse(q[0], q[1], 2.6, 1.4, 0, 0, 7); c.fill(); } } c.restore(); c.globalAlpha = 1; }
+
+// ---------- grooves in the floor that show the way
+function groove(pts, w = .5, a = 1, col = "#0B272A") { if (a < .02) return; c.globalAlpha = a; c.lineJoin = c.lineCap = "round"; const L = () => { c.beginPath(); pts.forEach((q, i) => { const v = p(...q); i ? c.lineTo(...v) : c.moveTo(...v); }); }; c.save(); c.translate(0, 2.5); L(); c.strokeStyle = mixc("#3F8582", "#3A4749", st.dead); c.lineWidth = w * I.s * .82; c.stroke(); c.restore(); L(); c.strokeStyle = col; c.lineWidth = w * I.s * .8; c.stroke(); c.globalAlpha = 1; }
+function floorText(s, x, y, { size = 1, a = 1, col = PAPER, weight = 850, track = 0, stretch = "expanded", align = "left" } = {}) { if (a < .01) return; I.on(c, "floor", x, y, 0, () => S.text(c, s, 0, 0, { font: DISPLAY, size: size * I.s, weight, col, track, stretch, a, align })); }
+/** An outline waiting to be filled: where the next trick will stand. */
+function socket(x, y, w, d, n, k, a) { if (a < .01) return; c.globalAlpha = a; c.setLineDash([10, 9]); c.strokeStyle = mixc(SLATE, MINT, k); c.lineWidth = 3; I.poly(c, [p(x - w / 2, y - d / 2), p(x + w / 2, y - d / 2), p(x + w / 2, y + d / 2), p(x - w / 2, y + d / 2)]); c.stroke(); c.setLineDash([]); const q = p(x, y); S.glow(c, q[0], q[1], 170, MINT, .28 * k * a); c.globalAlpha = 1; floorText(String(n), x - .36, y + .42, { size: 1.15, a: a * (.35 + .65 * k), col: mixc(SLATE, MINT, k) }); }
+
+// ---------- 1. a normal day
+const day = S.births(T.normal + .4, T.flood - .2, () => 1.5, 3).map((b, i) => ({ ...b, ph: few[i % 3] }));
+function normal(t) { const v = ph(t, T.normal, T.flood + .5, .8, .6); if (v < .01) return; const A = 8.8; few.forEach(q => { groove([[q.x + .3, q.y], [q.x + 2, q.y], [0, 0], [A, 0]], .42, v); groove([[A, 1], [.4, 1], [q.x + 2.4, q.y + .55], [q.x + .3, q.y + .55]], .3, v * .8); }); few.forEach((q, i) => phone(q.x, q.y, .9, i / 3 + .1, v, 1.5));
+  for (const b of day) { const e = t - b.t, tr = b.tr ||= S.track([[b.ph.x + .4, b.ph.y], [b.ph.x + 2, b.ph.y], [0, 0], [A, 0]]), bk = b.bk ||= S.track([[A, 1], [.4, 1], [b.ph.x + 2.4, b.ph.y + .55], [b.ph.x + .5, b.ph.y + .55]]), d = tr.len / 9; if (e < 0) continue; if (e < d) { const q = tr.at(e / d); bead(q[0], q[1], 0, PAPER, .15, v); } else if (e > d + .45 && e < d + .45 + bk.len / 9) { const q = bk.at((e - d - .45) / (bk.len / 9)); sheet(q[0], q[1], 0, .82, v); } } }
+
+// ---------- 2. the flood: a real queue. The server takes a few each second; everybody else really waits
+const TAKE = 5, crowdRate = t => t < T.flood ? 0 : 95 * smooth((t - T.flood) / 1.6), rush = S.births(T.flood, T.stop, crowdRate, 11); rush.forEach(b => b.ph = phones[Math.floor(b.k * phones.length)]);
+const slot = (() => { const L = []; for (let r = 0; L.length < 1600; r++) { const n = Math.min(27, 3 + Math.floor(r * .55)); for (let j = 0; j < n; j++) L.push([8.55 - r * .36, (j - (n - 1) / 2) * .40]); } return L; })();
+function flood(t, v) { const s = Math.min(t, T.stop), gone = Math.floor(TAKE * Math.max(0, s - T.flood - 1.2)), L = []; for (const b of rush) { if (b.t > s) break; const r = b.i - gone; if (r < 0) continue; const [X, Y] = slot[Math.min(r, 1599)], d = Math.hypot(X - b.ph.x, Y - b.ph.y) / 12, e = (s - b.t) / d, k = e < 1 ? smooth(e) * .35 + e * .65 : 1, push = e >= 1 ? Math.sin(s * 7 + b.k * 9) * .035 : 0, wait = clamp((s - b.t - d) / 4.5); L.push([mix(b.ph.x, X, k) + (b.k - .5) * .12 * k + push, mix(b.ph.y, Y, k) + (b.k2 - .5) * .12 * k, wait]); } L.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, w] of L) bead(x, y, 0, ramp([PAPER, AMBER, EMBER], w), .118, v); return L.length; }
+
+// ---------- 3 to 5. the same crowd, shared
+const B = { x: 6, y: 0 }, C = { x: 2.6, y: 0 }, ROW = [0, -3, 3, -6, 6], ROW2 = [-1.5, 1.5, -4.5, 4.5];
+const rateB = t => t < T.big + .5 ? 0 : t < T.three ? 46 : t < T.hot ? 40 : t < T.quiet - .2 ? 40 + 70 * smooth((t - T.hot + .4) / 1.2) : t < T.same ? 110 - 92 * smooth((t - T.quiet + .2) / 1) : t < T.secret ? 130 : 0;
+const flow = S.births(T.big, S.dur, rateB, 21); const hitRate = t => t < T.once ? 0 : t < T.three ? .86 : .55;
+const awake = t => t < T.shares ? 1 : t < T.three + .3 ? 5 : t < T.hot ? 3 : t < T.quiet ? 9 : t < T.same ? 3 : 9;                                            // how many servers are switched on
+const spots = [...ROW.map(y => [13, y]), ...ROW2.map(y => [17, y])];
+for (const b of flow) { b.ph = phones[Math.floor(b.k * phones.length * .999)]; const E = [-2 + b.k2, (b.k2 - .5) * 1.0]; let tt = Math.hypot(b.ph.x - E[0], b.ph.y - E[1]) / 13 + b.t; b.hit = tt + .35 > T.once && b.k2 * 7919 % 1 < hitRate(tt + .4); const pt = [[b.ph.x, b.ph.y], E];
+  if (b.hit) { pt.push([C.x - .35, (b.k2 - .5) * .7]); b.track = S.track(pt); const bk = [[C.x - .35, 1.5], [-2.6, 1.7], [b.ph.x + .5, b.ph.y + .4]]; b.back = S.track(bk); } else { pt.push([B.x, 0]); const n = awake(tt + .8), k = b.i % n; b.to = k; const q = spots[k]; if (k > 4) pt.push([10.8, q[1] * .9], [14.6, q[1]], [q[0] - 1.1, q[1]]); else pt.push([10.6, q[1]], [q[0] - 1.05, q[1]]); b.track = S.track(pt); } b.T = b.track.len / 13; b.arr = b.t + b.T; }
+const arrivals = spots.map((_, k) => flow.filter(b => !b.hit && b.to === k).map(b => b.arr));
+const load = (k, t) => { const A = arrivals[k]; let n = 0; for (const a of A) if (a > t - .8 && a <= t) n++; return n; };
+function shared(t) { const L = []; for (const b of flow) { if (b.t > t) break; const e = t - b.t; if (e < b.T) { const q = b.track.at(e / b.T); L.push([q[0], q[1], 0]); } else if (b.hit) { const d = b.back.len / 15, g = (e - b.T) / d; if (g < 1) { const q = b.back.at(g); L.push([q[0], q[1], 1, 1 - smooth((g - .8) / .2)]); } } } L.sort((a, b) => a[0] + a[1] - b[0] - b[1]); return L; }
+
+// ---------- the pieces that solve it
+function disk(x, y, z, r, h, top, side) { const [X, Y] = p(x, y, z + h), R = r * I.s * 1.2247, q = R * .5; const [, Y0] = p(x, y, z); c.fillStyle = side; c.beginPath(); c.ellipse(X, Y0, R, q, 0, 0, Math.PI); c.lineTo(X - R, Y); c.ellipse(X, Y, R, q, 0, Math.PI, 0, true); c.closePath(); c.fill(); c.fillStyle = top; c.beginPath(); c.ellipse(X, Y, R, q, 0, 0, 7); c.fill(); return [X, Y, R]; }
+function balancer(t, k, spin) { if (k < .01) return; const z = -(1 - k) * .9, q = p(B.x, B.y); c.save(); if (k < .99) { c.beginPath(); c.rect(q[0] - 400, q[1] - 600, 800, 600 + 46 * k); c.clip(); } S.glow(c, q[0], q[1], 260, MINT, .30 * k); I.shadow(c, B.x - .9, B.y - .9, 1.8, 1.8, "#020808", .5 * k, .45); disk(B.x, B.y, z, 1.12, .34, tone(SLATE, .06), tone(SLATE, -.10)); disk(B.x, B.y, z + .34, .86, .16, tone(SLATE, .16), tone(SLATE, -.02));
+  I.on(c, "floor", B.x, B.y, z + .5, () => { const s = I.s; c.rotate(spin); c.fillStyle = MINT; for (let j = 0; j < 3; j++) { c.rotate(Math.PI * 2 / 3); c.beginPath(); c.moveTo(.12 * s, -.07 * s); c.lineTo(.52 * s, -.07 * s); c.lineTo(.52 * s, -.2 * s); c.lineTo(.78 * s, 0); c.lineTo(.52 * s, .2 * s); c.lineTo(.52 * s, .07 * s); c.lineTo(.12 * s, .07 * s); c.closePath(); c.fill(); } }); c.restore(); }
+function cache(t, k, made, pulse) { if (k < .01) return; const q = p(C.x, C.y); S.glow(c, q[0], q[1], 250, "#FFE3B0", .30 * k * made); I.shadow(c, C.x - .55, C.y - .75, 1.1, 1.5, "#020808", .5 * k, .4); c.save(); if (k < .99) { c.beginPath(); const F = p(C.x + .55, C.y + .75); c.rect(F[0] - 500, F[1] - 900, 1000, 900); c.clip(); } I.box(c, C.x - .55, C.y - .75, -(1 - k) * .8, 1.1, 1.5, .55, tone(SLATE, .05), { soft: 5, edge: tone(MINT, 0, .6) }); c.restore(); if (made > .01) { const h = .55 + (1 - made) * 1.6 + .05 * pulse; sheet(C.x + .05, C.y + .12, h, 2.05 * (1 + .06 * pulse), Math.min(1, made * 1.5)); } }
+
+// ---------- one frame
+let fan = 0; const speed = t => 3 + 16 * hot(t); const hot = t => t < T.flood ? .05 : t < T.stop ? smooth((t - T.flood - .8) / (T.stop - T.flood - 1.6)) : 0;
+S.frame(t => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = GROUND; c.fillRect(0, 0, 1920, 1080); c.save(); cam.apply(c, t);
+  const h1 = hot(t), dead = st.dead, live = t >= T.big, warm = h1 * (1 - dead) * (live ? 0 : 1);
+  // the ground: islands, and light that takes the temperature of the system
+  for (const [x, y, r, k] of [[9, 0, 1500, .55], [-16, 0, 1900, .5 * ph(t, T.flood)]]) { const q = p(x, y); c.save(); c.translate(q[0], q[1]); c.scale(1, .6); S.glow(c, 0, 0, r, "#1A5052", k * (1 - st.dim * .7), "source-over"); if (warm > .02) S.glow(c, 0, 0, r * .8, "#A8341A", .45 * warm); c.restore(); }
+  const calm = live ? S.go(t, T.big + .2, T.one + .6) : 0, open = live ? S.go(t, T.big, T.big + 1.5, "power3.inOut") : 0; island(-48, -24, -5.9, 24, ph(t, T.flood - .3, T.secret + .3, .8, 1), calm * .5, live ? 0 : h1 * .8); island(mix(-5.2, mix(-5.2, 9.2, S.go(t, T.secret, T.secret + 1.2)), 1), mix(-4.9, -8.6, open), mix(12.6, 20, open), mix(5.2, mix(8.6, 11.4, S.go(t, T.three - .2, T.three + .9) * (1 - S.go(t, T.secret, T.secret + 1.2))), open), 1, calm, live ? 0 : h1);
+  { const q = p(live ? 12 : 9, 0); c.save(); c.translate(q[0], q[1]); c.scale(1, .55); S.glow(c, 0, 0, 900, warm > .3 ? "#C4431F" : "#3FA39B", (.30 + .15 * calm) * (1 - st.dim * .85) * (warm > .3 ? warm : 1)); c.restore(); }
+
+  // crowd
+  const crowd = ph(t, T.flood - .1, T.secret + .2, .6, 1); if (crowd > .01) for (const q of phones) { const on = smooth((t - T.flood - q.d * .055) / .35), fog = clamp(1.45 + q.x / 36), s = cam.view(...p(q.x, q.y)); if (on > 0 && s[0] > -60 && s[0] < 1980 && s[1] > -60 && s[1] < 1140) phone(q.x, q.y, .85 * (.75 + .25 * Math.sin(t * 2 + q.k * 20)), q.hue, on * fog * crowd); }
+  normal(t);
+
+  // the first server and its website
+  const isOld = !live, lone = t >= T.secret - .1;
+  if (isOld) { groove([[-3.4, 0], [8.8, 0]], 1.5, ph(t, T.flood + .3, T.big, .8, .8)); const mem = t < T.flood ? .12 : clamp(.12 + .88 * Math.pow((Math.min(t, T.stop) - T.flood) / (T.stop - T.flood), 1.7)); if (t > T.flood) flood(t, 1);
+    const w = [0, 1, 2, 3].map(i => t < T.flood ? (() => { for (const b of day) { const a = b.t + (b.tr?.len || 14) / 9; if (b.i % 4 === i && t > a && t < a + .45) return (t - a) / .45; } return 0; })() : ((Math.min(t, T.stop) * 1.25 + i * .27) % 1));
+    fan = Math.min(t, T.stop) * 4 + (t > T.flood ? (Math.min(t, T.stop) - T.flood) ** 2 * 1.4 : 0); server(10, 0, { heat: h1, work: w, t, spin: fan });
+    site(10, 1.0, 3.12, t < T.normal ? Math.round(12 + 104206 * Math.pow(S.go(t, at("just") - .1, at("viral") + .75, "power2.in"), 1.4)) : t < T.flood ? Math.round(mix(104218, 12, S.go(t, T.normal, T.normal + .7, "power2.out"))) + day.filter(b => b.t + 1.6 < t).length : Math.round(16 + 194000 * Math.pow(clamp((Math.min(t, T.stop) - T.flood) / (T.stop - T.flood)), 1.6)), t > T.stop + .05 ? 0 : 1);
+    const mv = ph(t, T.only + .4); if (mv > .01) { const X = 8.9, Y = 2.35, hgt = 2.9; I.shadow(c, X, Y, .62, .62, "#020808", .5 * mv, .3); c.globalAlpha = mv; const lv = hgt * mem, col = mixc(ramp(HEAT, mem), "#5E696B", dead); S.glow(c, ...p(X + .3, Y + .3, lv), 120, ramp(HEAT, mem), .4 * mv * (1 - dead)); I.box(c, X, Y, 0, .62, .62, lv, { top: tone(col, .06), left: tone(col, -.02), right: tone(col, -.13) }, { soft: 2 }); c.strokeStyle = "rgba(246,240,224,.55)"; c.lineWidth = 2; const E = [[X, Y + .62], [X + .62, Y + .62], [X + .62, Y]]; E.forEach(e => { c.beginPath(); c.moveTo(...p(...e, 0)); c.lineTo(...p(...e, hgt)); c.stroke(); }); I.poly(c, [p(X, Y, hgt), p(X + .62, Y, hgt), p(X + .62, Y + .62, hgt), p(X, Y + .62, hgt)]); c.stroke(); for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(...p(X, Y + .62, hgt * i / 5)); c.lineTo(...p(X + .2, Y + .62, hgt * i / 5)); c.stroke(); } c.globalAlpha = 1; floorText("memory", X - 1.0, Y + 1.5, { size: .52, a: mv * .95, weight: 700, stretch: "normal", col: mixc(PAPER, "#7A8587", dead) }); } }
+  else { const cS = ph(t, T.one, T.secret, .9, .9), three = ph(t, T.big + .4, T.three + .3, .6, .5);
+    // grooves
+    const N = awake(t), gv = ph(t, T.big + .3, T.secret, .8, .8); groove([[-3.6, 0], [5.2, 0]], 1.5, gv); const share = ph(t, T.shares - .1, T.secret, .7, .7), ups = spots.map((q, k) => k === 0 ? 1 : (() => { let u = 0; const s = [[T.shares, T.three + .3, k < 5], [T.three + .3, T.hot, k < 3], [T.hot, T.quiet, true], [T.quiet, T.same, k < 3], [T.same, T.secret, true], [T.never, 1e9, true]]; for (const [a, b, y] of s) { const d = (k % 5) * .09 + (k > 4 ? .22 : 0); if (t >= a + d) u = y ? Math.max(u * (1 - smooth((t - a - d) / .5)), clamp(spring(t - a - d, .55, .12))) : u * (1 - smooth((t - a - d) / .6)); if (b === T.secret && t >= b) u *= 1 - smooth((t - b - d * .5) / .5); } return clamp(u); })());
+    groove([[6, 0], [11.9, 0]], .5, gv); for (let k = 1; k < 9; k++) { const q = spots[k]; groove(k > 4 ? [[6, 0], [10.8, q[1] * .9], [14.6, q[1]], [15.9, q[1]]] : [[6, 0], [10.6, q[1]], [11.9, q[1]]], .42, share * smooth(ups[k] * 1.4 - .3)); }
+    if (t > T.once - .6) groove([[2.2, 1.5], [-2.6, 1.7], [-5.2, 1.9]], .75, ph(t, T.handed - .5, T.secret, .6, .6), "#0E2A2B");
+    // where the three tricks will stand
+    const sk = n => S.go(t, T.tricks - .5 + n * .22, T.tricks - .1 + n * .22); socket(B.x, B.y, 2.6, 2.6, 1, sk(0), three * (1 - smooth((t - T.one) / .4))); socket(C.x, C.y, 1.9, 2.3, 2, sk(1), three * (1 - smooth((t - T.two) / .4))); socket(17, 0, 2.6, 6.4, 3, sk(2), three * (1 - smooth((t - T.three) / .4)));
+    // labels painted on the floor
+    const lab = (a, b, n, w, x, y, z) => { const v = ph(t, a, b, .45, .5), dx = (1 - S.go(t, a, a + .7, "power3.out")) * -1.2; floorText(n, x + dx, y, { size: z, a: v, col: MINT, weight: 900 }); floorText(w, x + z * 1.15 + dx, y, { size: z, a: v, weight: 850 }); }; lab(T.lb - .15, T.two + .3, "1", "load balancer", -2.3, 3.15, .90); lab(at("cache") - .15, T.three + .3, "2", "cache", 0, 4.1, 1.15); lab(T.auto - .1, T.same + .3, "3", "autoscaling", 2.6, 8.45, 1.08);
+    // things that move and things that stand, from back to front
+    const giant = lone ? 1 + 1.15 * S.go(t, T.stronger - .35, T.stronger + .45, "back.out(1.6)") * (1 - S.go(t, T.never - .15, T.never + .5, "power3.inOut")) : 1, L = shared(t), draw = []; let pulse = 0; for (const b of flow) if (b.hit && t - b.arr >= 0 && t - b.arr < .12) pulse = Math.max(pulse, 1 - (t - b.arr) / .12);
+    const fl = 1 - smooth((t - T.secret + .15) / .5); if (fl > .01) for (const q of L) draw.push([q[0] + q[1], () => q[2] ? sheet(q[0], q[1], 0, .70, q[3] * fl) : bead(q[0], q[1], 0, PAPER, .125, fl)]);
+    draw.push([B.x + B.y + .6, () => balancer(t, clamp(spring(t - T.one - .25, .6, .22)) * (1 - S.go(t, T.secret - .1, T.secret + .6)), t * 5)]); draw.push([C.x + .4, () => cache(t, clamp(spring(t - T.two - .15, .6, .2)) * (1 - S.go(t, T.secret - .1, T.secret + .6)), S.go(t, T.once - .15, T.kept + .25, "bounce.out"), t < T.three ? pulse : pulse * .5)]);
+    spots.forEach((q, k) => { const n = Math.min(4, load(k, t)), busy = lone ? .35 : n / 4, ht = t < T.shares + .4 && k === 0 ? clamp(.55 * smooth((t - T.big - 1.6) / 1.5)) : t > T.hot - .9 && t < T.hot + .9 && k < 3 ? .72 * S.go(t, T.hot - .8, T.hot) * (1 - S.go(t, T.hot + .35, T.hot + .9)) : lone && k === 0 ? .74 * S.go(t, T.stronger - .3, T.stronger + .4) * (1 - S.go(t, T.never, T.never + .7)) : .04; draw.push([q[0] + q[1], () => server(q[0], q[1], { heat: ht, on: ups[k], k: k === 0 ? giant : 1, t, spin: t * (4 + busy * 5) + k, work: [0, 1, 2, 3].map(i => i < Math.max(1, n) ? (t * 1.6 + i * .31 + k * .17) % 1 : 0), lit: lone && k === 0 ? 1 : 1 })]); });
+    const home = t < T.secret ? S.go(t, T.same + .9, T.same + 1.7, "back.out(1.4)") * (1 - S.go(t, T.secret - .2, T.secret + .3)) : S.go(t, T.alone - .1, T.alone + .8, "back.out(1.5)"); if (home > .01) draw.push([t < T.secret ? 13.01 + 6 : 30, () => site(t < T.secret ? 13 : 15, .9, 3.2 + (1 - home) * 1.2 + (t < T.secret ? 0 : .5), 104218 + Math.floor(Math.max(0, t - T.flood) * 9731), 1, clamp(home * 1.4))]);
+    draw.sort((a, b) => a[0] - b[0]).forEach(d => d[1]()); }
+  // the overload flash
+  c.restore(); if (warm > .5) { c.fillStyle = tone(EMBER, 0, .10 * (warm - .5) * 2 * (.7 + .3 * Math.sin(t * 13))); c.fillRect(0, 0, 1920, 1080); }
+  if (st.dim > .01) { c.fillStyle = tone("#05090A", 0, .20 * st.dim); c.fillRect(0, 0, 1920, 1080); }
+  const g = c.createRadialGradient(960, 520, 500, 960, 540, 1180); g.addColorStop(0, "rgba(4,12,13,0)"); g.addColorStop(1, "rgba(4,12,13,.42)"); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });
+S.grain(.10); S.subtitles();
+// ---------- sound: every effect belongs to something that happens on screen
+S.cue("flow", at("just"), { d: 1.7, k: .8, p: 1.3, v: .16 }); S.cue("chime", at("viral") + .72, { v: .12 }); S.cue("zoom", T.normal - .05, { d: 1.5, v: .16 });
+day.slice(0, 7).forEach((b, i) => { S.cue("blip", b.t, { p: .8, v: .09, pan: -.5 }); S.cue("pop", b.t + 1.95, { p: .9, v: .10, pan: .3 }); });
+S.cue("zoom", T.flood - .1, { d: 1.8, p: .8, v: .26 }); S.cue("flow", T.flood + .1, { d: T.stop - T.flood - .1, k: 1, v: .20, pan: -.2 }); S.cue("heat", T.wait, { d: T.stop - T.wait, v: .30 }); S.cue("alarm", T.mem + .5, { d: T.stop - T.mem - .5, v: .07 }); S.cue("riser", T.stop - 1.6, { d: 1.6, v: .20 }); S.cue("thud", T.stop, { v: .75, p: .8 }); S.cue("powerdown", T.stop + .03, { d: 1.6, v: .34 });
+S.cue("powerup", T.big - .05, { d: 1.2, v: .22 }); [0, 1, 2].forEach(i => S.cue("tick", T.tricks - .45 + i * .22, { p: .8 + i * .12, v: .16, wet: .8 })); S.cue("whoosh", T.one - .1, { d: .6, v: .12 }); S.cue("land", T.one + .55, { v: .34 }); [1, 2, 3, 4].forEach(k => S.cue("powerup", T.shares + k * .09, { d: .5, p: 1 + k * .12, v: .12, pan: -.3 + k * .18 })); S.cue("flow", T.shares, { d: T.two - T.shares, k: .35, v: .09 });
+S.cue("whoosh", T.two, { d: .7, v: .12 }); S.cue("land", T.two + .45, { p: 1.2, v: .30 }); S.cue("pop", T.kept + .1, { p: .7, v: .26 }); S.cue("flow", T.handed - .2, { d: T.three - T.handed, k: .6, p: 1.5, v: .12, pan: -.3 }); S.cue("whoosh", T.three - .05, { d: .8, v: .12 }); S.cue("heat", T.hot - .9, { d: 1.1, v: .10 }); for (let k = 0; k < 6; k++) S.cue("powerup", T.hot + .1 + k * .12, { d: .55, p: 1 + k * .10, v: .13, pan: -.4 + k * .16 }); for (let k = 0; k < 5; k++) S.cue("powerdown", T.quiet + .1 + k * .1, { d: .7, p: 1.7 - k * .1, v: .08, pan: .4 - k * .16 });
+S.cue("zoom", T.same - .1, { d: 1.9, p: .9, v: .22 }); S.cue("flow", T.same + .4, { d: T.secret - T.same - .4, k: .9, p: 1.1, v: .13 }); S.cue("chime", T.nocrash + .1, { v: .13 }); S.cue("powerup", T.stronger - .35, { d: .9, p: .6, v: .28 }); S.cue("whoosh", T.never - .1, { d: .6, v: .14 }); for (let k = 0; k < 8; k++) S.cue("land", T.never + .25 + k * .09, { p: 1 + (k % 4) * .12, v: .17, pan: -.5 + k * .14 }); S.cue("pop", T.alone, { p: .8, v: .24 }); S.cue("chime", T.alone + .35, { v: .18 });
+</script>

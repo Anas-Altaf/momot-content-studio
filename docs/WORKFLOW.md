@@ -130,6 +130,64 @@ Put an SVG in `episodes/<name>/art/`, give the parts an `id`, and pin it to a sp
 All take `at`, `until` and `side` (`left`, `right`, `center`, `top`). Icons: `sun` `drop` `wind` `cube` `leaf` `tree` `bulb`
 `coin` `clock` `gear` `heart` `star` `check` `cross` `person` `chart` `globe` `lock` `book` `flag` `chat` `phone`.
 
+## Films without characters (Signal)
+
+How to think is in [Signal's guide](../themes/signal/THEME.md). An episode holds:
+
+| File | Holds |
+|---|---|
+| `direction.md` | The invented look, with reasons and sources. Write it before drawing |
+| `episode.json` | Words, narrator, fonts, libraries, music |
+| `film.html` | The film: a `<style>`, any markup, and a `<script>` |
+| `assets/` | Optional files, reached as `assets/...` |
+
+```json
+{ "theme": "signal", "narrator": "ellis", "title": "...", "text": "The spoken words.", "lead": 0.7, "tail": 1.8,
+  "pauses": [["stops.", 1.1]],
+  "fonts": ["@fontsource-variable/newsreader", "@fontsource-variable/anybody/standard.css"],
+  "libs": ["d3-array", "d3-geo"], "data": { "land": "world-atlas/land-110m.json" },
+  "music": { "bpm": 92, "chords": ["Dm9", "Bbmaj7", "Fmaj7", "C6"], "energy": [[0, 0.3], ["breaks", 0], ["Now", 0.6]],
+             "layers": [ { "play": "pad", "level": 0.4 }, { "play": "pluck", "steps": "x..x..x.", "notes": "arp", "from": 0.4 } ] } }
+```
+
+Fonts and libraries are npm packages, fetched the first time they are used. In CSS and canvas a variable font is called
+`"Newsreader Variable"`. Library data arrives in `S.data.land`.
+
+| Do | Command |
+|---|---|
+| Record the narrator | `tools/make.sh episodes/<name> landscape voice` |
+| See moments on one sheet | `tools/look.sh episodes/<name> 0.5,2,4.5,7` |
+| Draft with sound | `tools/make.sh episodes/<name> landscape draft` |
+| Final film | `tools/make.sh episodes/<name> landscape render` |
+| Only the sound or export again | `tools/make.sh episodes/<name> landscape finish` |
+
+### The kit
+
+`film.html` runs after the kit has loaded. It must draw the same picture for the same time: no timers, no `Math.random`, no
+transitions in CSS. Everything is in `engine/motion/kit.js`, with comments.
+
+| Tool | Does |
+|---|---|
+| `S.at("word")` `S.after("word")` | The second a word starts or ends. Also `"word#2"`, `"word+0.3"`, `"end-1"` |
+| `S.tl` | The GSAP timeline: `S.tl.to(thing, { x: 5, duration: 1 }, S.at("word"))`. `thing` may be a plain object |
+| `S.frame(t => ...)` | Draw one frame |
+| `S.canvas()` `S.svg()` | A surface the size of the film (`S.W`, `S.H`; `S.tall` for vertical) |
+| `S.go(t, a, b, ease)` `S.spring(seconds, time, bounce)` | Progress between two moments; a natural overshoot |
+| `S.mix` `S.clamp` `S.smooth` `S.drift` `S.rnd(seed)` | Numbers. `rnd` gives chance that repeats exactly |
+| `S.mixc` `S.ramp` `S.tone` | Colours mixed the way eyes see them: between two, along several, lighter or darker |
+| `S.camera(x, y, zoom)` | `.to({ x, y, z }, when, seconds)`, `.cut`, `.shake`, `.apply(ctx)`, `.view(x, y)` |
+| `S.track(path)` `S.births(from, to, rate)` | A route with even pace; the moments when many things set off |
+| `S.iso(size)` | Isometric blocks, shadows and flat drawing on any side |
+| `S.glow` `S.grain` `S.text` `S.split` `S.draw` | Soft light, film grain, tracked canvas text, words to stagger, lines that draw themselves |
+| `S.subtitles()` | Subtitles in `#subs p`, which you style. The spoken word has the class `now` |
+| `S.cue(kind, when, { d, p, v, pan })` | A sound: length, pitch, volume, left or right |
+
+**Sounds:** `tick` `tock` `click` `pop` `blip` `type` `ping` `chime` `whoosh` `zoom` `riser` `drop` `thud` `land` `powerup`
+`powerdown` `alarm` `heat` `hum` `flow` `paper` `scribble` `water`.
+**Instruments:** `pad` `strings` `keys` `pluck` `marimba` `bell` `synth` `bass` `kick` `snare` `clap` `hat` `openhat` `shaker` `rim`
+`clock`. A layer plays when `energy` reaches its `from`. All settings are at the top of `engine/score.py`; add an instrument or a
+sound there when a film needs one.
+
 ## Platform rules
 
 - Label realistic AI video or audio on YouTube, Instagram, Facebook and TikTok. Clearly animated content is generally

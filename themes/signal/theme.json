@@ -1,0 +1,15 @@
+{
+  "name": "Signal",
+  "version": "1.0.0",
+  "look": "motion",
+  "idea": "No character and no fixed look. Each film invents its world from what the topic means.",
+  "narrators": ["mara", "ellis"],
+  "audio": { "loudnessLUFS": -14, "truePeakDB": -1.5 },
+  "motion": { "fps": 30 },
+  "formats": {
+    "landscape": { "size": [1920, 1080] },
+    "vertical": { "size": [1080, 1920] },
+    "square": { "size": [1080, 1080] },
+    "portrait": { "size": [1080, 1350] }
+  }
+}
