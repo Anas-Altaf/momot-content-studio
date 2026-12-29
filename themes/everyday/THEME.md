@@ -28,6 +28,8 @@ Only these three appear here. Milo and Ivy need the credit line in [CREDITS.md](
 
 Each one is a real 360-degree photograph, and its own light falls on the characters.
 
+![Places](previews/places.jpg)
+
 | Place | What | It says |
 |---|---|---|
 | `park` | Autumn park, golden leaves | Wonder, a story begins |
@@ -41,7 +43,7 @@ Each one is a real 360-degree photograph, and its own light falls on the charact
 
 If the idea needs another place, add it: choose an HDRI at polyhaven.com, add a line to `places.json`, and look at a check frame.
 `yaw` turns the camera, `radius` is the distance to the walls (about 11 for a room, 60 outdoors), `wind` moves leaves, `motes`
-adds dust in the light, `leaves` adds falling leaves. Use two to four places in a short video, never one per sentence.
+adds dust in the light, `leaves` adds falling leaves, `sunMax` keeps the sun low enough for shadows to start at the feet. Use two to four places in a short video, never one per sentence.
 
 ## 2D objects
 
