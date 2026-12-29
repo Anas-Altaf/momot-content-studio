@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Installs the free, local studio stack into .studio/ (not committed). Safe to run again.
+# Needs: Linux x86_64, Python 3.13, Node 22, ffmpeg.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p .studio/kokoro .studio/node
+[ -x .studio/py/bin/python ] || python3 -m venv .studio/py
+.studio/py/bin/pip install -q -r tools/requirements.txt &
+P1=$!
+[ -f .studio/node/package.json ] || (cd .studio/node && npm init -y >/dev/null)
+(cd .studio/node && npm i --silent hyperframes@0.10.81 rhubarb-lip-sync-wasm@0.1.8) &
+P2=$!
+H=https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main
+get() { [ -s ".studio/kokoro/$2" ] || { curl -fsSL -o ".studio/kokoro/$2.part" "$H/$1" && mv ".studio/kokoro/$2.part" ".studio/kokoro/$2"; }; }
+get onnx/model.onnx model.onnx
+for v in af_heart bm_george; do get "voices/$v.bin" "$v.bin"; done
+wait $P1; wait $P2
+echo "Studio stack ready in .studio/"

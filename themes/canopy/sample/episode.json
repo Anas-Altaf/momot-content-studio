@@ -1,0 +1,17 @@
+{
+  "title": "Meet Momo",
+  "text": "Hi, I'm Momo! Big ideas can feel tangled. So let's take them one branch at a time.",
+  "lead": 0.35,
+  "tail": 1.7,
+  "beats": [
+    { "at": 0, "mood": "happy", "set": { "wingL": 105 } },
+    { "word": "Momo", "mood": "happy", "hop": true },
+    { "word": "Big", "mood": "surprised", "set": { "wingL": 60, "wingR": 60 } },
+    { "word": "feel", "mood": "thinking" },
+    { "word": "So", "mood": "curious" },
+    { "word": "one", "mood": "explain" },
+    { "at": 6.25, "mood": "happy", "set": { "open": 0.25 } }
+  ],
+  "captions": ["Hi,|I'm Momo!", "Big ideas can|feel tangled.", "So let's take them|one branch at a time."],
+  "graphic": { "type": "branch", "word": "branch", "labels": ["Look", "Think", "Do"] }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Canopy",
+  "slug": "canopy",
+  "version": "1.0.0",
+  "mood": ["warm", "playful", "smart", "curious"],
+  "color": {
+    "forest": "0E3B3A", "teal": "12808A", "turquoise": "19C3C0", "brow": "7CF0E4",
+    "cinnamon": "D9622B", "marigold": "FFB627", "cream": "FFF4DE", "sand": "FFCB70",
+    "leaf": "2F8F5B", "leafDeep": "1C6B4C", "leafLight": "7DBB62", "bark": "7A4A2E", "ink": "141B22", "mouth": "5A1420", "tongue": "F07A7F"
+  },
+  "font": { "display": "Outfit", "displayWeight": 800, "body": "Outfit", "bodyWeight": 500, "mono": "JetBrains Mono" },
+  "voice": { "engine": "kokoro", "id": "af_heart", "lang": "en-us", "speed": 0.92, "alternate": { "id": "bm_george", "lang": "en-gb" } },
+  "audio": { "loudnessLUFS": -14, "truePeakDB": -1.5, "bpm": 104, "key": "C major pentatonic" },
+  "motion": { "fps": 24, "characterStep": 2, "wordIn": 0.3, "wordOut": 0.14, "easeIn": "back.out(1.8)", "easeOut": "power2.in", "shotSecondsMin": 2.5, "shotSecondsMax": 6 },
+  "formats": {
+    "landscape": { "size": [1920, 1080], "host": [1.35, 0, 0], "camera": [0, -10.4, 2.0], "lens": 50 },
+    "vertical":  { "size": [1080, 1920], "host": [-0.4, 0, 0], "camera": [0, -12.0, 2.9], "lens": 41 },
+    "square":    { "size": [1080, 1080], "host": [-0.25, 0, 0], "camera": [0, -11.4, 3.15], "lens": 60 },
+    "portrait":  { "size": [1080, 1350], "host": [-0.35, 0, 0], "camera": [0, -12.0, 3.05], "lens": 43 }
+  }
+}

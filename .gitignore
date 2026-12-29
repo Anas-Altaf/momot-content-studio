@@ -1,0 +1,13 @@
+.studio/
+node_modules/
+__pycache__/
+work/
+*.log
+.DS_Store
+# rebuilt by the tools
+frames-*/
+motion-*/
+host-*.mp4
+music.wav
+_*
+themes/*/sample/*.mp4
