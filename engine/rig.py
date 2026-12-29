@@ -20,7 +20,7 @@ MOODS = {
     "wave":      dict(smile=1, squint=.3, brow=.5, tilt=5, handL=(.55, .72, .2), handR=(.22, -.9, .1)),
     "curious":   dict(smile=.2, tilt=11, brow=.6, browTilt=3, wideEye=.3, look=(-.4, .25), handL=(.3, -.75, .35), lean=5),
     "surprised": dict(smile=.1, wideEye=1, brow=1.2, lean=-5, squash=.03, handL=(.62, -.22, .55), handR=(.62, -.22, .55)),
-    "thinking":  dict(smile=-.1, tilt=-8, nod=-5, look=(.7, .9), brow=.3, browTilt=-3, handL=(-.42, .10, .62), gripL="fist", handR=(-.55, -.55, .45)),
+    "thinking":  dict(smile=-.1, tilt=-8, nod=-5, look=(.7, .9), brow=.3, browTilt=-3, handL=(-.30, .06, .66), gripL="fist", handR=(-.12, -.62, .52)),
     "explain":   dict(smile=.35, brow=.4, yaw=-8, handL=(.72, -.12, .5), handR=(.35, -.55, .5)),
     "present":   dict(smile=.6, brow=.4, handL=(.95, .06, .25), handR=(.3, -.7, .4)),
     "proud":     dict(smile=.9, squint=.35, nod=-4, lean=-4, handL=(.18, -.62, .02), handR=(.18, -.62, .02), gripL="fist", gripR="fist"),

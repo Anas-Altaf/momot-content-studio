@@ -141,9 +141,12 @@ every picture**:
 - [ ] Does anything cover a face, a hand, the object or the subtitle?
 - [ ] Is the object big enough, fully in frame and touching the ground?
 - [ ] Do the eyes look at what is being talked about?
-- [ ] Do hands or clothes pass through anything?
+- [ ] Do the feet stand on the ground, with the shadow starting at the shoes? Zoom in.
+- [ ] Do hands or clothes pass through anything? Look at the shoulders when an arm crosses the body.
 - [ ] Is there one clear thing to look at?
 - [ ] Would a stranger guess the title from three of these frames?
+
+A film is only as good as its worst frame. If one is wrong, find the cause and fix it for every film, not just for that frame.
 
 Then make a draft video (`tools/make.sh episodes/<name> landscape draft`) and check the rhythm. Change the script or storyboard
 now; it costs minutes. After the full render it costs hours.

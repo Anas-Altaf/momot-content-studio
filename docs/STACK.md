@@ -27,12 +27,12 @@ Measured on 4 processor cores with no graphics card.
 
 | Task | Time |
 |---|---|
-| Install everything | About half a minute |
-| Voice, timings and lip sync for a 20-second script | About 20 seconds |
-| One small check frame | 1 to 3 seconds |
-| One finished Canopy frame (720p, enlarged to 1080p) | 3 to 5 seconds |
-| One finished Everyday frame (characters 720p, place 1080p) | About 10 to 15 seconds |
-| **One minute of finished video** | **About an hour and a half to two hours** |
+| Install everything (about 7 GB) | Depends on your internet speed |
+| Voice, timings and lip sync for a 20-second script | 2 to 3 minutes |
+| One small check frame | 3 to 8 seconds, plus about 10 to start |
+| One finished Canopy frame (720p, enlarged to 1080p) | 6 to 9 seconds |
+| One finished Everyday frame (characters 720p, place 1080p) | 6 to 9 seconds |
+| **One minute of finished video** | **About two and a half to three and a half hours** |
 | Changing only subtitles, diagrams or sound | About a minute |
 
 Animation runs at a full 24 frames a second. Text and diagrams are drawn at 1080p. For sharper 3D, set `renderScale` to 1 in

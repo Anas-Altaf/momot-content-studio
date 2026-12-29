@@ -11,8 +11,8 @@ can appear in many themes and stay recognisably the same.
 | Persona | Who | Moves | Voice | Best for |
 |---|---|---|---|---|
 | **Momo** | Motmot bird, the host. Warm, curious, playful | Flies and hops | Warm, playful, American | Introductions, stories, big ideas |
-| **Kai** | Slim boy, about 10, the builder. Eager, practical, a bit clumsy | Walks fast, jumps | Friendly teenager, American | How-to, science, technology |
-| **Lila** | Girl, about 9, the explorer. Observant, brave, thoughtful | Walks | Soft, kind, American | Nature, places, discovery |
+| **Kai** | Slim boy, about 13, the builder. Eager, practical, a bit clumsy | Walks fast, jumps | Friendly teenager, American | How-to, science, technology |
+| **Lila** | Girl, about 13, the explorer. Observant, brave, thoughtful | Walks | Soft, kind, American | Nature, places, discovery |
 | **Tano** | Old tortoise with round glasses. Patient, dry humour | Walks slowly | Gentle grandfather, British | History, money, habits, advice |
 | **Pip** | Small floating robot. Precise, cheerful, literal | Hovers | Quick, tidy, gently funny | Data, step by step, software |
 

@@ -113,7 +113,7 @@ def perform(t, eye):
     l = host.to_local(eye); ang = math.degrees(math.atan2(l.x, -l.y)); cam = p.pop("_cam"); y = clamp(ang * .62, -50, 50); p["yaw"] += y * cam; gl = [g for g in glances if g[0] <= t][-1:] or [(0, 0, 0)]
     p["look"] = (clamp(p["look"][0] + (ang - y) / 26 * cam + gl[0][1], -1.2, 1.2), clamp(p["look"][1] + gl[0][2], -1, 1)); ts = t - lead; a, b, c = mouth(ts - .035), mouth(ts), mouth(ts + .035); talk = 0
     if 0 <= ts < S["duration"]: p["open"], p["wide"] = (a[0] + 2 * b[0] + c[0]) / 4, (a[1] + 2 * b[1] + c[1]) / 4; talk = p["open"]
-    p["blink"] = max(p["blink"], max(clamp(1 - abs(t - x) / .085) for x in blinks) ** .7); k = max([sin(pi * clamp((t - x + .10) / .42)) for x in beats if -.1 < t - x + .1 < .45] or [0]) * life
+    p["blink"] = max(p["blink"], max(clamp(1 - abs(t - x) / .085) for x in blinks) ** .7); p["look"] = (p["look"][0], p["look"][1] * (1 - 1.1 * min(1, 2 * p["blink"]))) if p["look"][1] > 0 else p["look"]; k = max([sin(pi * clamp((t - x + .10) / .42)) for x in beats if -.1 < t - x + .1 < .45] or [0]) * life
     p["tilt"] += 1.8 * sin(t * 1.3 + 1) + 1.2 * sin(t * 2.7); p["yaw"] += 2.6 * sin(t * .8); p["nod"] += -2.6 * k + 1.0 * sin(t * 1.9) - 1.5 * talk; p["brow"] += .28 * k; p["sway"] += .022 * sin(t * .75); p["lean"] += .8 * sin(t * .6 + 2) + 1.2 * k
     hands = (1 - .7 * am); p["handL"] = tuple(v + e * hands for v, e in zip(p["handL"], (.05 * k * sin(t * 3), .10 * k + .012 * sin(t * 1.7), .07 * k))); p["handR"] = tuple(v + e * hands for v, e in zip(p["handR"], (.05 * k, .08 * k + .012 * sin(t * 1.5 + 1), .06 * k * sin(t * 4 + 1))))
     for x in acts:
@@ -183,7 +183,7 @@ def plan():
     A_["steps"] = steps; A_["pops"] = [round(h["a"], 2) for h in things.values() if not h["pin"]]; A_["sounds"] = {n: SPEC[n].get("sound", "indoor") for n in places} if FILM else {}; A_["cuts"] = [[round(s["t"], 3), s.get("cut", "cut")] for s in shots[1:]]; A_["sets"] = [[round(s["t"], 3), round(s["end"], 3), s["set"]] for s in shots]; A_["hops"] = [round(a["t"] + .1, 2) for a in acts if a.get("hop")]; A_["dur"] = round(dur, 3); A_["lead"] = lead
     A_["wings"] = [[round(l[0], 2), round(l[1], 2)] for l in legs if l[7] == "fly"]; (ep / f"plan-{A.fmt}.json").write_text(json.dumps(A_))
 
-sc_ = bpy.context.scene; r = sc_.render; c = sc_.cycles; big = A.scale or (.36 if A.check else T.get("renderScale", .6667)); r.engine = "CYCLES"; c.samples = A.samples; c.use_denoising = True; c.denoising_quality = "FAST"; c.denoising_prefilter = "FAST"; c.use_light_tree = False; c.use_adaptive_sampling = False
+sc_ = bpy.context.scene; r = sc_.render; c = sc_.cycles; big = A.scale or (.36 if A.check else T.get("renderScale", .6667)); r.engine = "CYCLES"; c.samples = A.samples; c.use_denoising = True; c.denoising_quality = "FAST"; c.denoising_prefilter = "ACCURATE"; c.use_light_tree = False; c.use_adaptive_sampling = False
 c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True; sc_.cycles_curves.shape = "RIBBONS"; r.resolution_x = round(W * big / 2) * 2; r.resolution_y = round(H * big / 2) * 2; r.image_settings.compression = 20
 sc_.view_settings.view_transform = "AgX"; sc_.view_settings.look = "AgX - Medium High Contrast" if FILM else "AgX - Punchy"; sc_.view_settings.exposure = T.get("exposure", .4)
 if FILM: r.film_transparent = True; r.image_settings.color_mode = "RGBA"; c.max_bounces = 4; c.diffuse_bounces = 2; c.samples = 5 if A.draft else A.samples
@@ -199,8 +199,18 @@ def dust(im, t, n, seed=3):
     q = np.random.default_rng(seed); h, w = im.shape[:2]; k = h / 1080; lay = np.zeros((h // 2, w // 2), np.float32)
     for x, y, r, s, p, a in q.random((n, 6)): X = (x + .015 * np.sin(t * .5 + p * 6) + .010 * t * (s - .3)) % 1; Y = (y - .012 * t * s + .02 * np.sin(t * .7 + p * 9)) % 1; cv2.circle(lay, (int(X * w / 2 * 8), int(Y * h / 2 * 8)), int((1.2 + 7 * r ** 3) * k * 8 / 2), float(.10 + .22 * a) * (.6 + .4 * np.sin(t * 1.4 + p * 12)) / (1 + 3 * r), -1, cv2.LINE_AA, 3)
     g = cv2.resize(cv2.GaussianBlur(lay, (0, 0), 1.1 * k), (w, h))[..., None]; return np.clip(im + g * np.array([150, 215, 255], np.float32), 0, 255).astype(np.uint8)
+def soles(W_, H_):
+    """Where each shoe meets the ground on screen: [(outline, size, how close to the ground 0-1)]. Close contact is what keeps feet from looking afloat."""
+    if "shoe" not in getattr(host, "layers", {}): return []
+    o, v, w = host.layers["shoe"]; q = np.empty(len(v) * 3, np.float32); o.data.vertices.foreach_get("co", q); q = q.reshape(-1, 3); M = np.array(o.matrix_world); q = q @ M[:3, :3].T + M[:3, 3]; out = []
+    for sd in (w[:, [host.bod_ix("footL"), host.bod_ix("toeL")]].sum(1) > .5, w[:, [host.bod_ix("footR"), host.bod_ix("toeR")]].sum(1) > .5):
+        f = q[sd]; low = f[f[:, 2] < f[:, 2].min() + .05]; near = clamp(1 - (float(f[:, 2].min()) - .01) / .22)
+        if near <= 0 or len(low) < 8: continue
+        c = low.mean(0); low = c + (low - c) * 1.05; p = [wcv(sc_, cam, Vector((x, y, 0))) for x, y in low[::max(1, len(low) // 160), :2]]
+        if min(k.z for k in p) > .1: out.append((np.array([(k.x * W_, (1 - k.y) * H_) for k in p], np.float32), near))
+    return out
 def finish(cg, dst, t, W_, H_):
-    s = shot(t); z = places[s["set"]]; bg = z.picture(cam, W_, H_, camera.focus, camera.stop, t); im = cv2.imread(str(cg), -1).astype(np.float32); al = im[..., 3:] / 255; im = cv2.resize(np.concatenate([im[..., :3] * al, im[..., 3:]], -1), (W_, H_), interpolation=cv2.INTER_CUBIC); im = np.clip(np.concatenate([im[..., :3] / np.maximum(im[..., 3:] / 255, 1e-3), im[..., 3:]], -1), 0, 255); out = plate.merge(im, bg, seed=int(t * 1000)); m = SPEC[s["set"]].get("motes", 0); out = dust(out, t, m) if m else out; cv2.imwrite(str(dst), out, [cv2.IMWRITE_PNG_COMPRESSION, 2])
+    s = shot(t); z = places[s["set"]]; bg = z.picture(cam, W_, H_, camera.focus, camera.stop, t); im = cv2.imread(str(cg), -1).astype(np.float32); al = im[..., 3:] / 255; im = cv2.resize(np.concatenate([im[..., :3] * al, im[..., 3:]], -1), (W_, H_), interpolation=cv2.INTER_CUBIC); im = np.clip(np.concatenate([im[..., :3] / np.maximum(im[..., 3:] / 255, 1e-3), im[..., 3:]], -1), 0, 255); bg = plate.contact(bg, soles(W_, H_)); out = plate.merge(im, bg, seed=int(t * 1000)); m = SPEC[s["set"]].get("motes", 0); out = dust(out, t, m) if m else out; cv2.imwrite(str(dst), out, [cv2.IMWRITE_PNG_COMPRESSION, 2])
 
 plan(); print(f"{E['character']}: {dur:.2f}s, {N // STEP} frames, {len(shots)} shots, {len(things)} props", flush=True)
 if A.plan: sys.exit()

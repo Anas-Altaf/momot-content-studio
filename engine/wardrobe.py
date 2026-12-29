@@ -101,9 +101,9 @@ class Dressed(Person):
         ok = [i for i, n in enumerate(NAMES) if n[:4] == "hand" or n[:-2] in BD.FING or n[:5] == "fore2"]; o = self.part("body", self.skin_mat(), lambda v, W: (W[:, ok].sum(1) > .5) & (W.sum(1) > .5), "hands"); _, v, W = self.layers["hands"]; J = self.bod.J; pts = [J[f"{f}{i}{s}"] for f in BD.FING for i in (1, 2) for s in "LR"]; tips = [J[f"{f}3{s}"] + (J[f"{f}3{s}"] - J[f"{f}2{s}"]) * .9 for f in BD.FING for s in "LR"]; r = np.zeros(len(v))
         for c, q, k in [(c, .007, .45) for c in pts] + [(c, .009, .75) for c in tips]: r = np.maximum(r, k * np.exp(-(np.linalg.norm(v - c, axis=1) / q) ** 2))
         o.data.attributes.new("red", "FLOAT", "POINT").data.foreach_set("value", r.astype(np.float32))
-    sole_z = .021; jean_ease = .004
+    sole_z = .021; jean_ease = .010
     def bottoms(self, jeans="3C62A0", shoes=None, jeans_kw={}):
-        self.part("jeans", self.tex("snow-pants", jeans, .92, .45, sheen=.04, **jeans_kw)); o, v, W = self.layers["jeans"]; t = tri(self.bod.parts["jeans"][1], self.bod.parts["jeans"][2]); self.layers["jeans"] = (o, v + normals(v, t) * self.jean_ease * np.clip((self.bod.J["thighL"][2] + .02 - v[:, 2]) / .08, .2, 1)[:, None], W)
+        self.part("jeans", self.tex("snow-pants", jeans, .92, .45, sheen=.04, **jeans_kw)); o, v, W = self.layers["jeans"]; t = tri(self.bod.parts["jeans"][1], self.bod.parts["jeans"][2]); self.layers["jeans"] = (o, v + normals(v, t) * (.0008 + self.jean_ease * np.clip((self.bod.J["thighL"][2] - self.hem_drop - .042 - v[:, 2]) / .10, 0, 1))[:, None], W)          # looser below the hem of the top
         m = self.tex("snow-shoes", shoes, None, 1.0) if shoes else self.tex("snow-shoes"); o = self.part("shoe", [m, mat("F7F5F0", .55)]); _, v, _ = self.layers["shoe"]; [setattr(f, "material_index", int(np.mean([v[i, 2] for i in f.vertices]) < self.sole_z)) for f in o.data.polygons]; self.part("sole", mat("F7F5F0", .55)); self.part("lace", mat("F7F5F0", .6))
     def backpack(self, colour, dark):
         """A soft pack on the back, with straps that lie on the cloth."""

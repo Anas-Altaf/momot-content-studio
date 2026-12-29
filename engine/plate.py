@@ -33,6 +33,14 @@ def soft_light(name, limit=60.0, res="2k"):
     if not f.exists(): im = cv2.imread(str(assets.light(name, res)), cv2.IMREAD_UNCHANGED).astype(np.float32); hot = np.maximum(im - limit, 0); lost = cv2.GaussianBlur(np.minimum(hot, 20000), (0, 0), 26); im = np.minimum(im, limit) + np.minimum(lost, limit * .55); cv2.imwrite(str(f), im)
     return f
 
+def contact(bg, soles, dark=.62):
+    """The thin dark line of shadow where a shoe presses on the ground. soles: [(points on screen, closeness 0-1)]."""
+    if not soles: return bg
+    H, W = bg.shape[:2]; k = np.zeros((H, W), np.float32)
+    for p, near in soles:
+        w = max(4.0, float(np.ptp(p[:, 0]))); m = np.zeros((H, W), np.float32); cv2.fillConvexPoly(m, cv2.convexHull(np.round(p).astype(np.int32)), 1.0, cv2.LINE_AA); a = cv2.GaussianBlur(m, (0, 0), w * .045 + (1 - near) * w * .2); b = cv2.GaussianBlur(m, (0, 0), w * .16); k = np.maximum(k, near * np.clip(.75 * a + .45 * b, 0, 1))
+    return np.clip(bg.astype(np.float32) * (1 - dark * k[..., None]), 0, 255).astype(np.uint8)
+
 def merge(cg, bg, shadow=.72, wrap=.22, seed=0, grain=1.6, haze=(0, 0, 0), warm=0.0):
     """Put a rendered layer (BGRA, straight alpha) into the photo: softened shadow, light wrapping round the edges, one shared film grain."""
     c = cg.astype(np.float32); a = c[..., 3:] / 255; rgb = c[..., :3]; dark = np.clip(1 - rgb.max(-1, keepdims=True) / 14, 0, 1) * np.clip((.985 - a) / .06, 0, 1); a = a * (1 - dark) + dark * np.clip(a * 1.9, 0, shadow); b = bg.astype(np.float32); body = np.clip((a - .5) * 2, 0, 1) * (1 - dark); H = bg.shape[0]
