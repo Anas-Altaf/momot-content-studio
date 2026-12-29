@@ -67,33 +67,9 @@ class Actor(Persona):
     def face(self, p):
         o, w, s = p["open"], p["wide"], p["smile"]; rnd = clamp((1 - w) / .42); br, bt = p["brow"], p["browTilt"]; e = {"content": .55 * max(s, 0) + .5 * p["squint"], "awe": .55 * clamp(br, 0, 1.3) + .5 * p["wideEye"], "concerned": clamp(bt / 12, 0, 1.2), "angry": clamp(-bt / 14, 0, 1), "relaxed": 0}; tot = sum(e.values()); e = {k: v / max(1, tot) for k, v in e.items()}; X = self.b0 + sum(self.Ed[k] * v for k, v in e.items() if v); b = clamp(p["blink"])
         X = X + (self.b0 + self.Ed["closed"] - X) * b * (abs(self.Ed["closed"]).sum(1, keepdims=True) > 1e-6)
-        m = {"mouth_aa": o * (1 - rnd) * .85, "mouth_oo": rnd * (.35 + .5 * o), "mouth_ee": clamp((w - 1.02) / .06) * .5 * clamp(o * 3), "mouth_smileopen": max(0, s - .55) * 1.2 * clamp((o - .25) * 2) * (1 - rnd), "mouth_smileclosed2": 1.35 * s * (1 - .45 * clamp(o * 1.6)) * (1 - .6 * rnd) if s >= 0 else s * .8}; X = X + sum(self.Md[k] * v for k, v in m.items() if v); ch = np.where(np.abs(X - self.last).max(1) > 1e-5)[0]
+        m = {"mouth_aa": o * (1 - rnd) * .85, "mouth_oo": rnd * (.35 + .5 * o), "mouth_ee": clamp((w - 1.02) / .06) * .5 * clamp(o * 3), "mouth_smileopen": max(0, s - .55) * 1.2 * clamp((o - .25) * 2) * (1 - rnd), "mouth_smileclosed2": 1.85 * s * (1 - .45 * clamp(o * 1.6)) * (1 - .6 * rnd) if s >= 0 else s * .8}; X = X + sum(self.Md[k] * v for k, v in m.items() if v); ch = np.where(np.abs(X - self.last).max(1) > 1e-5)[0]
         for i in ch: setattr(self.B[self.keys[i][0]], self.keys[i][1], X[i].tolist())
         self.last = X
         lx, ly = p["look"]; k_ = max(1, math.hypot(lx / .52, ly / .30)); lx, ly = lx / k_, ly / k_; self.move("MSTR-TGT-Eyes", (.34 * lx, 0, .26 * ly)); [self.move(f"TGT-Eye.{sd}", (k * self.gaze_out, 0, 0)) for sd, k in (("L", 1), ("R", -1))]
     gaze_out = .060
-    def arms(self, p, am, two):
-        for i, (n, sd, h, g) in enumerate((("R", -1, p["handL"], p["gripL"]), ("L", 1, p["handR"], p["gripR"]))):             # screen left is the actor's right
-            h = (h[0] + max(0, h[1] - .5) * .25, h[1] if h[1] < .5 else .5 + (h[1] - .5) * .35, h[2] + max(0, h[1] - .5) * .5)      # arms go up and a little forward, as real shoulders do
-            sw = am * .42 * cos(two + (pi if sd > 0 else 0)); h = (h[0], h[1] + abs(sw) * .12, h[2] + sw); L = self.arm1 + self.arm2; reach = Vector((sd * h[0], -h[2], h[1])) * L; j, e = ik((0, 0, 0), reach, self.arm1, self.arm2, (sd * .75, .8, -.55)); u, f = j.normalized(), (e - j).normalized(); hinge = u.cross(f)
-            if hinge.length < .03: hinge = u.cross(Vector((0, -1, .2)))
-            hinge.normalize(); u0 = Vector((sd, 0, 0)); h0 = Vector((0, 0, -sd)); F = lambda a, b: Matrix((a, b, a.cross(b))).transposed(); fr0 = F(u0, h0).inverted(); Qu, Qf = F(u, hinge) @ fr0, F(f, hinge) @ fr0; self.rot(f"FK-UpperArm.{n}", Qu); self.rot(f"FK-Forearm.{n}", Qu.inverted() @ Qf); wr = p.get("wrist" + ("L" if sd < 0 else "R"), (0, 0)); lift = clamp(h[1] + .1, 0, 1) * .5; self.rot(f"FK-Wrist.{n}", Matrix.Rotation(rad(wr[0]) - 0 * lift, 3, "X") @ Matrix.Rotation(rad(wr[1]) * sd, 3, "Y"))
-            g = "relax" if g == "open" and h[1] < -.45 else g; G = self.grip[n]; G += (self.Fa[g] - G) * (.45 if self.t1 is not None and 0 <= self.t - self.t1 < .2 else 1.0)
-            for (b, ch), v in zip(self.fkeys, G):
-                if n == "R": b = b[:-1] + "R"; v = v * np.array([-1, 1, 1]) if ch == "location" else (v * np.array([1, -1, -1]) if ch == "rotation_euler" else v)
-                setattr(self.B[b], ch, v.tolist())
-    t1 = None; stance = .085; toe = 14
-    def feet(self, ph, am, up):
-        for n, sd in (("R", -1), ("L", 1)):
-            k = (ph + (.5 if sd > 0 else 0)) % 1; reach = self.stride / S
-            if k < .6: fwd, z = reach * (.5 - k / .6), 0; pitch = -13 * smooth(1 - k / .1) + 28 * smooth((k - .44) / .16)
-            else: q = (k - .6) / .4; fwd, z = reach * (-.5 + smooth(q)), .062 * sin(pi * q); pitch = 28 * (1 - smooth(q * 1.6)) - 13 * smooth((q - .6) / .4)
-            st = self.stance * (1 - am) + .050 * am; lift = max(0, up); b = f"IK-MSTR-Foot.{n}"; h = self.restm[b].translation; self.move(b, (sd * st - h.x, -fwd * am, z * am + lift + .035 * am * max(0, pitch) / 28), Matrix.Rotation(rad(sd * self.toe * (1 - .7 * am)), 3, "Z") @ Matrix.Rotation(rad(pitch * am + 26 * clamp(lift * 12)), 3, "X"))
-    def pose(self, p, gait=None, t=0.0):
-        ph, am, lift = gait or (0, 0, 0); two = 2 * pi * ph; up = (p["hop"] + lift) / S; self.t = t; R = Matrix.Rotation; sq = p["squash"]
-        self.move("MSTR-Spine_Torso", ((p["sway"] + am * .03 * sin(two)) / S, 0, up + self.drop + sq * .5 + am * (.012 * cos(2 * two) - .020)), R(rad(am * 7 * cos(two) + p["twist"] * .4), 3, "Z") @ R(rad(1.5 * sin(t * .9) + am * 3 * sin(two)), 3, "Y") @ R(rad(p["lean"] * .5 + 3 * am), 3, "X")); br = .7 * sin(t * 2.1)
-        self.rot("FK-Belly", R(rad(p["twist"] * .3 - am * 5 * cos(two)), 3, "Z") @ R(rad(p["lean"] * .3), 3, "X")); self.rot("FK-Chest", R(rad(p["twist"] * .3 - am * 6 * cos(two)), 3, "Z") @ R(rad(p["lean"] * .3 - br), 3, "X")); sh = {"R": p["handL"][1], "L": p["handR"][1]}
-        for n, sd in (("L", 1), ("R", -1)): self.rot(f"FK-Shoulder.{n}", R(rad(-sd * (16 * clamp(sh[n], 0, 1) - self.slope + br)), 3, "Y"))
-        y, n_, ti = p["yaw"] - p["twist"] * .6 + am * 4 * cos(two), p["nod"], p["tilt"]; self.rot("FK-Neck", R(rad(y * .35), 3, "Z") @ R(rad(ti * .35), 3, "Y") @ R(rad(n_ * .4), 3, "X")); self.rot("FK-Head", R(rad(y * .65), 3, "Z") @ R(rad(ti * .65), 3, "Y") @ R(rad(n_ * .6 - 2 * am), 3, "X")); self.arms(p, am, two); self.feet(ph, am, up); self.face(p); self.t1 = t; self.R.update_tag(); bpy.context.view_layer.update(); self.extra(p, t, am, two); bpy.context.view_layer.update()
-    drop = -.004; slope = 5
     def extra(self, p, t, am, two): ...

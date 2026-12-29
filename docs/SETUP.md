@@ -1,9 +1,12 @@
-# Run it on your computer
+# Preparing a machine
+
+The studio is used by a model such as Claude, which needs these tools on the machine it works on. A person only needs this page to
+prepare that machine or to check that it works.
 
 ## What you need
 
 - Windows 10 or 11, a Mac with an Apple chip (M1 or newer), or Linux on an Intel or AMD processor
-- 16 GB of memory and about 15 GB of free disk
+- 16 GB of memory and about 20 GB of free disk
 - An internet connection the first time, and to load the 2D animation library at the finishing step
 
 A graphics card is not needed. The studio renders on the processor.
@@ -47,9 +50,9 @@ git clone https://github.com/Anas-Altaf/momot-content-studio.git && cd momot-con
 tools/setup.sh
 ```
 
-It ends with "Studio stack ready". Run it again at any time; it only fetches what is missing.
+It downloads about 7 GB, mostly the voice model, and ends with "Studio stack ready". Run it again at any time; it only fetches what is missing.
 
-## 3. Test each theme
+## 3. Check that it works
 
 One still picture first. It takes seconds and proves everything works:
 
@@ -82,40 +85,12 @@ On Windows, this opens the folder in File Explorer:
 explorer.exe episodes
 ```
 
-## 4. Make your own test
-
-```bash
-cp -r episodes/meet-kai episodes/my-test && rm -f episodes/my-test/speech.json
-```
-
-Open `episodes/my-test/episode.json` in a text editor and change it. Every word used as a moment (`"at": "know"`) must still be
-in `text`. Then:
-
-```bash
-tools/make.sh episodes/my-test landscape draft
-```
-
-After changing `text` again, delete `speech.json` and the `frames-landscape-draft` folder before the next draft.
-
-## 5. Full quality
-
-```bash
-tools/make.sh episodes/my-test landscape
-```
-
-This can take hours. It is safe to stop with Ctrl+C: this command carries on from where it stopped:
-
-```bash
-tools/make.sh episodes/my-test landscape render && tools/make.sh episodes/my-test landscape finish
-```
-
 ## If something goes wrong
 
 | Message | Do |
 |---|---|
 | "Python 3.13 is needed" | Install it as in step 1, then run `tools/setup.sh` again |
 | A file ending in `.so` cannot be opened | On Ubuntu, run the first `apt install` line again |
-| "is not in the script" | A moment in `episode.json` names a word that is not in `text` |
 | Very slow | Use `draft`, close other programs, plug in the laptop |
 | Anything else | Copy the last ten lines of the message to Claude |
 

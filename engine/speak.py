@@ -1,22 +1,18 @@
 """Voice, word timings and lip-sync cues for one episode. usage: speak.py <episode_dir>
-Reads the text from episode.json and the voice from the persona in characters/. Writes voice.wav and speech.json into the episode folder."""
+Reads the text from episode.json and the voice from the persona in characters/ (voice.wav is the sample, voice.txt its words). Writes voice.wav and speech.json into the episode folder."""
 import difflib, json, pathlib, re, subprocess, sys
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
 from faster_whisper import WhisperModel
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]; K = ROOT / ".studio/kokoro"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 ep = pathlib.Path(sys.argv[1]).resolve(); E = json.loads((ep / "episode.json").read_text()); theme = ROOT / "themes" / E["theme"]
-V = {"speed": 1, "pitch": 1, **json.loads((ROOT / "characters" / E["character"] / "character.json").read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
+V = {"speed": 1, "seed": 7, **json.loads((ROOT / "characters" / E["character"] / "character.json").read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
 for word, say in json.loads((theme / "pronunciation.json").read_text()).items():
     spoken = re.sub(rf"\b{re.escape(word)}\b", say, spoken)
-np.savez(ep / "_v.npz", **{V["id"]: np.fromfile(K / f"{V['id']}.bin", dtype=np.float32).reshape(-1, 1, 256)})
-audio, sr = Kokoro(str(K / "model.onnx"), str(ep / "_v.npz")).create(spoken, voice=V["id"], speed=V["speed"], lang=V["lang"])
-(ep / "_v.npz").unlink(); sf.write(ep / "_raw.wav", audio, sr)
-# pitch moves the whole voice, body included, so a higher setting sounds younger rather than sped up
-fx = [f"rubberband=pitch={V['pitch']}:formant=shifted:pitchq=quality"] if V["pitch"] != 1 else []
-if V.get("effect") == "robot": fx += ["asplit[a][b];[b]adelay=11,volume=.55[c];[a][c]amix=inputs=2:normalize=0,flanger=delay=2:depth=1.2:speed=.6,highpass=f=170,equalizer=f=2300:t=q:w=1.1:g=4,volume=.8"]
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "_raw.wav", "-filter_complex", ",".join(fx) or "anull", "-ar", str(sr), "-ac", "1", ep / "voice.wav"], check=True); (ep / "_raw.wav").unlink(); audio, sr = sf.read(ep / "voice.wav")
+who = ROOT / "characters" / E["character"]; (ep / "_say.txt").write_text(spoken)
+subprocess.run([ROOT / ".studio/voice/bin/python", ROOT / "engine/voice.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"])], check=True, stderr=subprocess.DEVNULL)
+# never shift the pitch: it is what makes a voice sound unnatural. A small change of pace is safe.
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "_raw.wav", "-af", f"atempo={V['speed']}", "-ac", "1", ep / "voice.wav"], check=True); (ep / "_raw.wav").unlink(); (ep / "_say.txt").unlink(); audio, sr = sf.read(ep / "voice.wav")
 pcm = ep / "_a.pcm"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
 a16 = np.fromfile(pcm, np.int16).astype(np.float32) / 32768

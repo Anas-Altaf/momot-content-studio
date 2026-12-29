@@ -1,11 +1,27 @@
 # Canopy
 
-**Warm, playful, smart, curious.** A storybook world of forest, meadow and treehouse, where small things explain big ones.
+**Warm, playful, smart, curious.** A storybook world of forest, meadow and treehouse, where small things
+explain big ones. How to make a video is in [CRAFT.md](../../docs/CRAFT.md); this guide holds what is particular to this theme.
 
 Good for: explainers, how-to, stories, product and brand introductions, learning.
 Not for: breaking news, luxury or corporate-formal work, or sensitive subjects such as health scares and grief.
 
-Cast: Momo, Kai, Lila, Tano and Pip. See [CHARACTERS.md](../../docs/CHARACTERS.md).
+## The feeling
+
+A picture book that has come alive. Everything is touchable: cloth, clay, wood, bark. Things here may do what they never do in
+life, as long as they do it gently and it explains something.
+
+## Cast
+
+| Persona | Who | Give them |
+|---|---|---|
+| **Momo** | Bird, the host | Big questions, stories, introductions |
+| **Kai** | Boy with a backpack, the builder | How it works, making, trying and failing |
+| **Lila** | Girl with curly puffs, the explorer | Nature, small details, places |
+| **Tano** | Old tortoise | Money, history, habits, advice, bedtime calm |
+| **Pip** | Floating robot | Data, steps, sorting, software |
+
+Kai and Lila need the credit line in [CREDITS.md](../../CREDITS.md).
 
 ## Places
 
@@ -45,3 +61,17 @@ wing beats, pops and chimes follow the picture. Every video ends on the same ris
 
 Rounded shapes, real materials: cloth, clay, wood, bark. Soft sunlight, gentle background blur in close shots, moving camera.
 No shakes, spins or flashes. The leaf wipe marks a change of place or subject; use it at most every five seconds or so.
+
+## 3D objects
+
+Props explain by changing, never by just being there. Ten exist (see [WORKFLOW.md](../../docs/WORKFLOW.md)); most ideas deserve a
+new one. Build it from simple rounded shapes, 1.5 to 2.5 units tall, in clay, cloth or wood, with one part that moves for the
+idea. Diagrams belong on the clean `studio` stage, not in the forest.
+
+## Three ways to use it
+
+| Title | Persona, places | The object | The turn |
+|---|---|---|---|
+| From seed to tree | Kai: meadow, workshop, grove | A pot, a sprout, then the real forest | He is standing in the answer |
+| Why saving feels slow | Tano: night, workshop | Coins stacking while the clock turns | The last stack is taller than Tano |
+| How a bee finds flowers | Lila: meadow | A flower that shows its hidden landing lights | We see it as the bee does |

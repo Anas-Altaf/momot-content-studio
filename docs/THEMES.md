@@ -9,7 +9,7 @@ the logo covered. Characters are separate; see [CHARACTERS.md](CHARACTERS.md).
 | `sets.py` | Built places (storybook themes), each with its own sky, light and moving parts |
 | `places.json` | Real photographed places (themes with `"look": "film"`) |
 | `pronunciation.json` | Words the voice gets wrong, with a spelling that sounds right |
-| `THEME.md` | The guide for people: mood, dos and don'ts, when to use each place |
+| `THEME.md` | The guideline for the model that makes the video: feeling, cast, places, objects, camera, colour, examples |
 
 ## Themes so far
 

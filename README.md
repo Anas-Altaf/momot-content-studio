@@ -1,33 +1,27 @@
 # Momot Content Studio
 
-Animated videos made entirely with code, on one ordinary computer, with free tools.
-No paid services and no image or video generation models.
+A complete guideline, cast and workshop that lets a model like Claude craft a professional animated video from a title.
+Everything is made with code, on one ordinary computer, with free tools: no paid services and no image or video generation
+models.
 
-| Folder | Holds |
-|---|---|
-| `characters/` | The personas: how each one looks, sounds, moves and behaves. They belong to no single theme |
-| `themes/` | The worlds: places, light, colour, type, music. Each theme lists the personas in its cast |
-| `episodes/` | The videos: one small script file each |
-| `engine/` | The machinery that all of them share |
-| `docs/` | The guides |
-
-| Read | For |
-|---|---|
-| [docs/RUN_ON_YOUR_COMPUTER.md](docs/RUN_ON_YOUR_COMPUTER.md) | **Installing it and testing both themes** |
-| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Making a video, and everything a script file can say |
-| [docs/CHARACTERS.md](docs/CHARACTERS.md) | Meeting the cast, choosing a persona, adding one |
-| [docs/THEMES.md](docs/THEMES.md) | What a theme is and how to add one |
-| [docs/STACK.md](docs/STACK.md) | Tools, licences, speed, limits |
-| [CREDITS.md](CREDITS.md) | **The credit line some videos must carry** |
+**How it is used:** give the model a title, for example *"Why your coffee goes cold, for Instagram"*. It chooses the theme and the
+persona, writes the story, draws the objects, directs, renders, checks and delivers. A person approves.
 
 ![The cast](characters/cast.jpg)
 
-## Quick start
+| Read | For |
+|---|---|
+| [docs/CRAFT.md](docs/CRAFT.md) | **From a title to a finished video.** Start here |
+| [themes/canopy](themes/canopy/THEME.md) · [themes/everyday](themes/everyday/THEME.md) | The two worlds and how to use each |
+| [docs/CHARACTERS.md](docs/CHARACTERS.md) | The cast, and how to add to it |
+| [docs/WORKFLOW.md](docs/WORKFLOW.md) | Reference: every setting of the script file, and the commands |
+| [docs/THEMES.md](docs/THEMES.md) | What a theme holds and how to make a new one |
+| [docs/STACK.md](docs/STACK.md) · [docs/SETUP.md](docs/SETUP.md) | Tools, licences, speed; preparing a machine |
+| [CREDITS.md](CREDITS.md) | **The credit line some videos must carry** |
 
-```bash
-tools/setup.sh
-```
-
-```bash
-tools/make.sh episodes/meet-kai landscape
-```
+| Folder | Holds |
+|---|---|
+| `characters/` | How each persona looks, sounds, moves and behaves |
+| `themes/` | The worlds: places, light, colour, type, music |
+| `episodes/` | The videos made so far: script, art and voice |
+| `engine/` | The workshop every video shares |

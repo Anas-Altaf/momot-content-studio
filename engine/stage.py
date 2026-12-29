@@ -194,9 +194,12 @@ plan(); print(f"{E['character']}: {dur:.2f}s, {N // STEP} frames, {len(shots)} s
 if A.plan: sys.exit()
 if A.check: jobs = [(float(x), ep / f"check-{A.fmt}-{i:02d}.png") for i, x in enumerate(A.check.split(","))]; [q.unlink() for q in ep.glob(f"check-{A.fmt}-*.png")]
 else: out = ep / f"frames-{A.fmt}{'-draft' if A.draft else ''}"; out.mkdir(exist_ok=True); jobs = [((f - 1) / FPS, out / f"f{f:05d}.png") for f in range(1, N + 1, STEP)]
+ready = False
 for i, (t, dst) in enumerate(jobs):
-    if dst.exists(): continue
-    a = time.time(); frame(t)
+    if dst.exists(): ready = False; continue
+    a = time.time()
+    if getattr(host, "runup", 0) and not (i and t - jobs[i - 1][0] < .1 and ready): host.t1 = None; [frame(max(0, t - k / 24)) for k in range(host.runup, 0, -1)]
+    ready = True; frame(t)
     if FILM:
         for n, (L, f) in falls.items(): [B.visible(o, n == live) for o in L]; f(t) if n == live else None
         tmp = ep / f"_cg-{A.fmt}.png"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); q = .5 if A.check or A.draft else 1; finish(tmp, dst, t, int(W * q), int(H * q)); tmp.unlink()

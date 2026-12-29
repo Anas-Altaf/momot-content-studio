@@ -8,14 +8,15 @@ Python 3.13, Node 22 and ffmpeg.
 | 3D characters, sets, rendering | Blender 5.3.1 (`bpy`, Cycles on the processor) | GPL; it does not apply to what you render |
 | 2D text and graphics | HyperFrames 0.10.81 | Apache 2.0 |
 | 2D animation library | GSAP 3.15.0, loaded from a CDN when rendering | GSAP standard licence, free for commercial use |
-| Voice | Kokoro 82M | Apache 2.0 |
-| Film character base | Ellie rig, Blender Studio | CC-BY: [credit required](../CREDITS.md) |
+| Voices | Qwen3-TTS 1.7B, on this machine | Apache 2.0 |
+| Faces and bodies of the children | Ellie and Snow rigs, Blender Studio | CC-BY: [credit required](../CREDITS.md) |
 | Real places, light, fabrics | Poly Haven photographs and scans | CC0 |
 | Compositing | OpenCV | Apache 2.0 |
 | Sculpting maths | SciPy, scikit-image | BSD |
 | Word timings | Whisper base.en through faster-whisper | MIT |
 | Lip sync | Rhubarb (`rhubarb-lip-sync-wasm`) | MIT |
 | Characters, sets, props | Our own Python code | Ours |
+| Cloth | Our own simulation | Ours |
 | Music, ambience, effects | Our own Python code | Ours |
 | Font | Outfit | SIL Open Font Licence |
 | Assembly, mixing, export | ffmpeg | LGPL/GPL |
@@ -40,10 +41,10 @@ Animation runs at a full 24 frames a second. Text and diagrams are drawn at 1080
 ## Limits
 
 - Characters are stylised, even in real places. For real people, film them or use free stock footage.
-- Kokoro cannot copy a real person's voice. It has no child voices: Kai and Lila are adult voices, raised in pitch.
+- The voice model could copy a real person's voice. Do not: use only the designed voices.
 - One persona speaks per video. Two on screen together is not built yet.
 
 ## Links
 
-- Voices to choose from: <https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md>
+- Voice model: <https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base>
 - Safe free sources: Poly Haven (CC0 3D assets), Pixabay (free licence; check each item), Google Fonts (mostly OFL)

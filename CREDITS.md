@@ -1,12 +1,13 @@
 # Credits
 
-**Use this line in the description of every video made with Milo or Ivy.** Their licence (CC-BY 4.0) requires it.
+**Put this line in the description of every video with Kai, Lila, Milo or Ivy.** Their licence (CC-BY 4.0) requires it.
 
-> Milo and Ivy are based on the Ellie rig (CC-BY) Blender Foundation | studio.blender.org. Changed by Momot: hair, clothing, proportions and colours.
+> Characters based on the Ellie and Snow rigs (CC-BY) Blender Foundation | studio.blender.org. Changed by Momot: hair, clothing, proportions and colours.
 
 | Used | From | Licence | Credit needed |
 |---|---|---|---|
-| Ellie character rig (base of Milo and Ivy) | Blender Studio, *Sprite Fright* | CC-BY | **Yes**, the line above |
+| Faces of Kai, Lila, Milo and Ivy: Ellie rig | Blender Studio, *Sprite Fright* | CC-BY | **Yes**, the line above |
+| Their bodies, jeans and shoes: Snow rig | Blender Studio | CC-BY | **Yes**, the line above |
 | Real places, light and scanned fabrics | Poly Haven | CC0 | No, but kind |
-| Canopy characters and Orbi | Made by Momot | Ours | No |
-| Voices | Kokoro | Apache 2.0 | No |
+| Momo, Tano, Pip, Orbi, and all hair, hoodies, places and props | Made by Momot | Ours | No |
+| Voices: designed with Qwen3-TTS; no real person was copied | Alibaba Qwen | Apache 2.0 | No |

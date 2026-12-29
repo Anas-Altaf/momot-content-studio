@@ -38,3 +38,4 @@ def grid_faces(n, m, wrap=False, flip=False):
     """Quads for n rows of m vertices."""
     i, j = np.meshgrid(np.arange(n - 1), np.arange(m if wrap else m - 1), indexing="ij"); j2 = (j + 1) % m; q = np.stack([i * m + j, i * m + j2, (i + 1) * m + j2, (i + 1) * m + j], -1).reshape(-1, 4); return q[:, ::-1] if flip else q
 rgb = lambda h: np.array(lin(h)[:3])
+def unit(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)

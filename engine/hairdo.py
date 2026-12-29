@@ -1,0 +1,53 @@
+"""Hairstyles for the human cast: thousands of real strands, combed by a few hundred guides. Mix one into a Model."""
+from wardrobe import *
+
+def hair_mat(color, rough=.32, vary=.35):
+    m = bpy.data.materials.new("hair"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; out = N["Material Output"]; h = N.new("ShaderNodeBsdfHairPrincipled"); h.model = "CHIANG"; h.parametrization = "COLOR"; h.inputs["Color"].default_value = lin(color); h.inputs["Roughness"].default_value = rough; h.inputs["Radial Roughness"].default_value = .45; i_ = N.new("ShaderNodeHairInfo"); mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 1 - vary; mr.inputs["To Max"].default_value = 1 + vary * .8; L.new(i_.outputs["Random"], mr.inputs["Value"]); vm = N.new("ShaderNodeVectorMath"); vm.operation = "SCALE"; vm.inputs[0].default_value = lin(color)[:3]; L.new(mr.outputs[0], vm.inputs["Scale"]); L.new(vm.outputs[0], h.inputs["Color"]); L.new(h.outputs[0], out.inputs[0]); return m
+
+# ---------- strands
+def strands(name, P, r0, r1, m, parent):
+    """P is (strands, points, 3). Thickness runs from r0 at the root to r1 at the tip."""
+    n, k = P.shape[:2]; c = bpy.data.hair_curves.new(name); c.add_curves([k] * n); c.position_data.foreach_set("vector", P.astype(np.float32).ravel()); a = c.attributes.get("radius") or c.attributes.new("radius", "FLOAT", "POINT"); t = np.linspace(0, 1, k); a.data.foreach_set("value", np.tile((r0 + (r1 - r0) * t ** 1.6), n).astype(np.float32)); c.materials.append(m); return link(bpy.data.objects.new(name, c), parent)
+def groom(rng, roots, normals, clumps, guide, density=1.0, k=11, tight=.80, frizz=.010, lift=.012):
+    """Grow strands from roots. guide(i) -> (k,3) offsets for clump i. Strands gather towards their clump's path at the tips, as real hair does."""
+    from scipy.spatial import cKDTree
+    d, near = cKDTree(clumps[0]).query(roots, k=2); w = (rng.random(len(roots)) < .16).astype(int); i = near[np.arange(len(roots)), w]; G = np.stack([guide(j) for j in range(len(clumps[0]))]); t = np.linspace(0, 1, k)[None, :, None]; off = (roots - clumps[0][i])[:, None, :]; L = rng.uniform(.80, 1.06, (len(roots), 1, 1)); path = G[i]
+    s = np.clip(t * L, 0, 1) * (k - 1); lo = np.floor(s).astype(int).clip(0, k - 2); f = s - lo; ii = np.arange(len(roots))[:, None]; path = path[ii, lo[..., 0]] * (1 - f) + path[ii, lo[..., 0] + 1] * f
+    wob = np.cumsum(rng.normal(size=(len(roots), k, 3)), 1) * frizz * t; return clumps[0][i][:, None, :] + path + off * (1 - tight * t ** .8) + wob + normals[:, None, :] * lift * np.minimum(1, t * 4)
+
+# ---------- cloth that bends
+
+class Hairdo:
+    def swept(self, colour="3A2012", length=1.0, sweep=1, seed=7, count=17000):
+        """Short round the sides, full on top: it lifts off the forehead, rolls to one side and flicks at the ends."""
+        rng = np.random.default_rng(seed); M = hair_mat(colour, .30, .32); P, N, c = self.scalp(rng, count, None, .020); nc = 200; Cp, Cn, _ = self.scalp(np.random.default_rng(3), nc); r = np.random.default_rng(6).normal(size=(6, nc)).clip(-1.5, 1.5); zt = self.sc[0][self.sc[1].ravel()][:, 2].max(); top = np.clip((Cp[:, 2] - (zt - .135)) / .075, 0, 1); front = np.clip((-Cp[:, 1] + .02) / .10, 0, 1)
+        def guide(i):
+            k = 14; t = np.linspace(0, 1, k)[:, None]; T, f = top[i], front[i]; n0 = Cn[i]; g = sweep * np.tanh((Cp[i, 0] + .055 * sweep) / .020); g = g if g > 0 else g * .55; L = (.032 + .062 * T + .026 * f * T) * length * (1 + .13 * r[0, i])
+            rise = unit(n0 * .70 + np.array([.14 * g, -.30 * f, .72])); roll = unit(np.array([(.72 + .20 * r[1, i]) * g, .34 - .42 * f + .20 * r[2, i], .26 + .16 * r[3, i]])); end = unit(np.array([(.62 + .30 * r[4, i]) * g, .30 + .30 * r[2, i], -.42 + .55 * r[5, i]]))
+            side = np.sign(Cp[i, 0]); s0 = unit(n0 * .42 + np.array([side * .02, .46, .06])); s1 = unit(np.array([side * (.02 + .08 * r[1, i]), .74, -.62 + .25 * r[3, i]])); a_, b_ = np.clip(1 - 2 * t, 0, 1), np.clip(2 * t - 1, 0, 1); D = unit(T * (rise * a_ + roll * (1 - a_ - b_) + end * b_) + (1 - T) * (s0 * (1 - t) + s1 * t)); path = np.cumsum(D, 0) * L / k; return path - path[0]
+        o = strands("hair", groom(rng, P, N, (Cp, Cn), guide, k=14, tight=.66, frizz=.0005, lift=.006), .0016, .00045, M, self.headO)
+    def waves(self, colour="5A2F1A"):
+        """A side parting, a soft fringe swept over the forehead, and loose waves to the shoulders."""
+        rng = np.random.default_rng(5); M = hair_mat(colour, .28, .34); P, N, c = self.scalp(rng, 15500, None, .012); V = self.sc[0][np.unique(self.sc[1])]; zt = V[:, 2].max(); o = np.array([0, (V[:, 1].min() + V[:, 1].max()) / 2, zt - .118]); rad_ = np.array([abs(V[:, 0]).max() * 1.03, np.ptp(V[:, 1]) / 2 * 1.04, .122]); part = -.030; nc = 230; k = 26; s = np.linspace(0, 1, k)[:, None]; C, Cn, _ = self.scalp(np.random.default_rng(4), nc, None, .010); r = np.random.default_rng(8).normal(size=(6, nc)).clip(-1.6, 1.6)
+        def guide(i):
+            q = (C[i] - o) / rad_; q /= np.linalg.norm(q); th0 = np.arccos(np.clip(q[2], -1, 1)); g = 1.0 if C[i, 0] > part else -1.0; az0 = np.arctan2(q[0], -q[1]); back = abs(az0) > 1.9; az1 = az0 if back else g * max(abs(az0) if np.sign(az0) == g else .9, 1.30 + .16 * r[0, i]); lay = .10 + .060 * r[1, i] * .6 + .05 * (1 - th0 / 1.6); end = .952 + .016 * r[2, i] - (.012 if back else 0); arc = max(.05, 1.72 - th0) * rad_[2] * 1.1; ze = o[2] + rad_[2] * np.cos(1.72); fall = max(.02, ze - end); L = arc + fall; d = s * L; u = np.clip(d / arc, 0, 1); th = th0 + (1.72 - th0) * u; az = az0 + (az1 - az0) * (u * u * (3 - 2 * u)); up = 1 + lay * np.sin(np.pi * np.clip(u * .5 + .08, 0, 1)); D = np.concatenate([np.sin(th) * np.sin(az), -np.sin(th) * np.cos(az), np.cos(th)], 1); X = o + D * rad_ * up; f = np.clip((d - arc) / fall, 0, 1); drop = np.clip(d - arc, 0, None); X[:, 2:3] -= drop; m_ = 1 + .05 * np.sin(np.pi * f) - .20 * f ** 2.2; X[:, :1] *= m_; X[:, 1:2] = o[1] + (X[:, 1:2] - o[1]) * m_
+            w = np.clip(d / L * 1.6 - .35, 0, 1); ph = 2.2 * r[3, i] + 2.0 * az1; X[:, :1] += .0085 * w * np.sin(d * 52 + ph); X[:, 1:2] += .0085 * w * np.cos(d * 52 + ph); X[:, :1] += .012 * f ** 3 * g * r[4, i]; return X - X[0]
+        strands("hair", groom(rng, P, N, (C, Cn), guide, k=k, tight=.62, frizz=.00035, lift=.004), .0016, .00055, M, self.headO)
+        F, Nf, _ = self.scalp(rng, 3600, lambda q: (q[:, 1] < o[1] - .050) & (q[:, 2] > zt - .080), .012); nf = 30; Q, Qn, _ = self.scalp(np.random.default_rng(9), nf, lambda q: (q[:, 1] < o[1] - .055) & (q[:, 2] > zt - .075)); r2 = np.random.default_rng(2).normal(size=(4, nf)).clip(-1.3, 1.3)
+        def fringe(i):
+            q = 18; s = np.linspace(0, 1, q)[:, None]; g = 1.0 if Q[i, 0] > part else -1.0; L = (.112 if g > 0 else .082) * (1 + .10 * r2[0, i]); d0 = unit(Qn[i] * .7 + np.array([.30 * g, -.55, .45])); d1 = unit(np.array([(.92 + .10 * r2[1, i]) * g, -.30, -.46])); d2 = unit(np.array([(-.12 + .14 * r2[2, i]) * g, .42, -1.0])); a_, b_ = np.clip(1 - 2 * s, 0, 1), np.clip(2 * s - 1, 0, 1); return (lambda x: x - x[0])(np.cumsum(unit(d0 * a_ + d1 * (1 - a_ - b_) + d2 * b_), 0) * L / q)
+        strands("fringe", groom(rng, F, Nf, (Q, Qn), fringe, k=18, tight=.74, frizz=.0004, lift=.004), .0015, .0004, M, self.headO)
+        K = mat("FF8F7D", .35, .4); e = empty("clip", o + np.array([-.098, -.062, .078]), self.headO); e.rotation_euler = (.35, .75, .55); box("clip", (0, 0, 0), (.040, .009, .012), K, e, .004); box("clip2", (.004, 0, -.017), (.034, .009, .011), mat("FFF3EC", .35, .4), e, .004)
+    def puffs(self, colour="1E120C", band="19A9A8", size=.082):
+        """Hair combed close to the head into two round, curly puffs."""
+        rng = np.random.default_rng(8); M = hair_mat(colour, .22, .42); P, N, c = self.scalp(rng, 15000, None, .012); V = self.sc[0][np.unique(self.sc[1])]; zt = V[:, 2].max(); cy = (V[:, 1].min() + V[:, 1].max()) / 2; Q = {s: np.array([s * .128, cy + .035, zt - .012]) for s in (-1, 1)}; C, Cn, _ = self.scalp(np.random.default_rng(4), 260); r = np.random.default_rng(3).normal(size=(3, 260)).clip(-1.5, 1.5)
+        def guide(i):
+            s = 1 if C[i, 0] >= 0 else -1; T = Q[s]; k = 16; x = C[i].copy(); out = [x.copy()]; L = np.linalg.norm(T - x); n = Cn[i]; o = np.array([0, cy, zt - .105])
+            for j in range(1, k): d = T - x; d = d / max(np.linalg.norm(d), 1e-6); u = unit(x - o); d = unit(d - u * (d @ u) * .85); x = x + d * min(L * 1.05, .20) / k; rr = np.linalg.norm(C[i] - o) * (1 - j / k) + np.linalg.norm((T - o)) * .93 * (j / k); x = o + unit(x - o) * (.45 * np.linalg.norm(x - o) + .55 * (rr + .003)); out.append(x + n * .0012 * np.sin(j * 2.2 + r[0, i] * 3))
+            X = np.array(out); return X - X[0]
+        strands("hair", groom(rng, P, N, (C, Cn), guide, k=16, tight=.45, frizz=.0007, lift=.002), .0014, .0005, M, self.headO); self.puffO = []
+        for s in (-1, 1):
+            e = empty("puff", Q[s] + [s * .045, .008, .030], self.headO); self.puffO.append(e); n = 5200; u = unit(rng.normal(size=(n, 3))); t = np.linspace(0, 1, 26)[None, :, None]; a = unit(np.cross(u, rng.normal(size=(n, 3)))); b = np.cross(u, a); ph = rng.uniform(0, 6.28, (n, 1, 1)); turns = rng.uniform(3.2, 4.6, (n, 1, 1)); ln = size * rng.uniform(.80, 1.06, (n, 1, 1)); w = .0085 * np.minimum(1, t * 3); X = u[:, None] * t * ln + w * (np.cos(t * turns * 6.28 + ph) * a[:, None] + np.sin(t * turns * 6.28 + ph) * b[:, None]); strands("curls", X, .0011, .0006, M, e); ring("tie", (-s * .030, -.003, -.024), .030, .010, mat(band, .7, 0, "cloth"), e, (0, s * .85, 0), 28)
+    def bandana(self, colour):
+        """A soft headband that hugs the skull."""
+        V = self.sc[0][np.unique(self.sc[1])]; zt = V[:, 2].max(); cy = (V[:, 1].min() + V[:, 1].max()) / 2; hd = np.array([v.co[:] for v in self.geo["head"].data.vertices]); T = cKDTree(hd); H = np.linspace(-1.75, 1.75, 90); o = np.array([0, cy - .020, zt - .105]); D = np.stack([np.sin(H), -.18 * np.cos(H) - .06, np.cos(H)], 1); D = unit(D); q = hd - o; ql = np.linalg.norm(q, axis=1); R_ = np.array([np.sort(ql[(q @ d) / ql > .985])[-3:].mean() if ((q @ d) / ql > .985).any() else .15 for d in D]); R_ = np.convolve(np.pad(R_, 6, "edge"), np.ones(13) / 13, "valid") + .019; k = 12; a = np.linspace(0, 2 * np.pi, k, endpoint=False); C = o + D * R_[:, None]; W_ = np.array([0, 1.0, .18]); W_ = W_ / np.linalg.norm(W_); P = C[:, None] + (np.cos(a)[None, :, None] * D[:, None] * .006 + np.sin(a)[None, :, None] * W_ * .017); f = [(i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j) for i in range(89) for j in range(k)]; ob = mesh("band", [tuple(x) for x in P.reshape(-1, 3)], f, mat(colour, .8, 0, "cloth")); ob.parent = self.headO; return ob

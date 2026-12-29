@@ -1,17 +1,29 @@
 # Working in this repository
 
-- **No paid services, and no image or video generation models.** Everything is made with code on the local machine.
-  Local speech models (Kokoro, Whisper) are in use. Ask before adding any other kind of model.
-- **Show, don't write.** Explain with props, diagrams, movement and places. Subtitles support the voice; they are never
-  the main event.
-- **Characters and themes are separate.** Looks, voice and behaviour of a persona live in `characters/<name>/`. Places,
-  colours and music live in `themes/<name>/`. Never copy one into the other.
+You are given a title or an idea. You craft the video: story, pictures, direction, everything.
+
+**This repository is a guideline and a workshop for models like you, not an app that people run.** The themes hold a world, a
+cast, a voice and a standard. They never hold the video. Read, in this order:
+
+1. [docs/CRAFT.md](docs/CRAFT.md): from a title to a finished video. Follow it every time
+2. The theme's `THEME.md`, then the persona's `character.json`
+3. [docs/WORKFLOW.md](docs/WORKFLOW.md): everything the script file can say
+
+## Rules
+
+- **No paid services, and no image or video generation models.** Everything is made with code on the local machine. Local
+  speech models are in use. Ask before adding any other kind of model.
+- **Craft for the idea.** New objects, a new opening and a new shape for every video. Never fill in an old episode's pattern.
+- **Show, don't write.** Subtitles support the voice; they are never the main event.
+- **Characters and themes are separate.** Looks, voice and behaviour live in `characters/<name>/`. Places, colours and music
+  live in `themes/<name>/`.
 - One persona speaks per video unless Momot asks otherwise. Stay true to its `character.json`, above all `never`.
-- Nobody stands still in front of a fixed background: change place, size, shot or set as the idea changes.
-- Follow `docs/WORKFLOW.md`. Look at check frames before a full render, and at the finished file before delivering it.
-- Default language is English in the persona's own voice.
-- Check the licence of anything added (font, sound, model, footage) and record it in `docs/STACK.md`.
-- Videos with Milo or Ivy must carry the credit line in `CREDITS.md`.
-- Two styles exist: Canopy (storybook) and Everyday (film-quality people in real places). Never mix their casts.
+- **Never change a voice's pitch or add effects to it.** That is what makes a voice sound wrong.
+- **People have real bodies.** Natural proportions, clothes that fold, hands with purpose. Never tubes for limbs.
+- Two styles exist: Canopy (storybook) and Everyday (real places). Never mix their casts.
+- Look at check frames before a full render, and at the **whole** finished file before anyone else sees it.
+- Default language is English.
+- Check the licence of anything added and record it in `docs/STACK.md`. Videos with Kai, Lila, Milo or Ivy must carry the
+  credit line in `CREDITS.md`.
 - Content types are not built as skills yet. Momot will say when.
 - Rendered frames and working files are ignored by git. Files over 100 MB cannot be pushed to GitHub.

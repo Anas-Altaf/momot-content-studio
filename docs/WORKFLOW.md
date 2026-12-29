@@ -1,11 +1,13 @@
-# Workflow
+# Script file and commands
+
+The reference. How to think is in [CRAFT.md](CRAFT.md).
 
 | Step | Do | Command |
 |---|---|---|
-| 1. Brief | Goal, audience, platform, length, theme, persona | |
-| 2. Script | Hook, one idea, one next step. Read it aloud | Write `episodes/<name>/episode.json` |
-| 3. Voice | Listen to `voice.wav`. Fix names in the theme's `pronunciation.json` | `tools/make.sh episodes/<name> landscape voice` |
-| 4. Direct | Plan places, shots, movement, props. Look at check frames | see below |
+| 1. Brief, script, storyboard | See [CRAFT.md](CRAFT.md) | Write `episodes/<name>/episode.json` |
+| 2. Voice | Words and timings. Fix names in the theme's `pronunciation.json` | `tools/make.sh episodes/<name> landscape voice` |
+| 3. Check frames | One look at every shot | see below |
+| 4. Draft | The whole video, small and rough, in minutes | `tools/make.sh episodes/<name> landscape draft` |
 | 5. Render | Long, but it can be stopped and continued | `tools/make.sh episodes/<name> landscape render` |
 | 6. Finish | Adds diagrams, subtitles, music and effects. About a minute | `tools/make.sh episodes/<name> landscape finish` |
 | 7. Check | Watch with sound, then without. Read every word on screen | |
@@ -112,14 +114,6 @@ Put an SVG in `episodes/<name>/art/`, give the parts an `id`, and pin it to a sp
 
 All take `at`, `until` and `side` (`left`, `right`, `center`, `top`). Icons: `sun` `drop` `wind` `cube` `leaf` `tree` `bulb`
 `coin` `clock` `gear` `heart` `star` `check` `cross` `person` `chart` `globe` `lock` `book` `flag` `chat` `phone`.
-
-## Directing well
-
-- Change something about every two to four seconds: the shot, the place, the prop or the persona's position.
-- Enter by walking or flying in, rather than already standing there.
-- Show the idea with a prop first, a diagram second, words last.
-- Point only when there is something to point at.
-- Use a place for a reason: outside for stories, the workshop for how things work, the clean stage for diagrams.
 
 ## Platform rules
 
