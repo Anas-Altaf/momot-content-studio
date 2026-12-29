@@ -156,7 +156,8 @@ Fonts and libraries are npm packages, fetched the first time they are used. In C
 | Do | Command |
 |---|---|
 | Record the narrator | `tools/make.sh episodes/<name> landscape voice` |
-| See moments on one sheet | `tools/look.sh episodes/<name> 0.5,2,4.5,7` |
+| See moments on one sheet | `tools/look.sh episodes/<name> 0.5,2,4.5,7 [vertical]` |
+| See movement, ten frames a second | `tools/strip.sh <video.mp4> <start second> [seconds]` |
 | Draft with sound | `tools/make.sh episodes/<name> landscape draft` |
 | Final film | `tools/make.sh episodes/<name> landscape render` |
 | Only the sound or export again | `tools/make.sh episodes/<name> landscape finish` |
@@ -168,14 +169,14 @@ transitions in CSS. Everything is in `engine/motion/kit.js`, with comments.
 
 | Tool | Does |
 |---|---|
-| `S.at("word")` `S.after("word")` | The second a word starts or ends. Also `"word#2"`, `"word+0.3"`, `"end-1"` |
+| `S.at("word")` `S.after("word")` | The second a word starts or ends. Also `"word+0.3"`, `"end-1"`, and `"one#4"`: the fourth use, counting *One* and *one* alike |
 | `S.tl` | The GSAP timeline: `S.tl.to(thing, { x: 5, duration: 1 }, S.at("word"))`. `thing` may be a plain object |
 | `S.frame(t => ...)` | Draw one frame |
 | `S.canvas()` `S.svg()` | A surface the size of the film (`S.W`, `S.H`; `S.tall` for vertical) |
 | `S.go(t, a, b, ease)` `S.spring(seconds, time, bounce)` | Progress between two moments; a natural overshoot |
 | `S.mix` `S.clamp` `S.smooth` `S.drift` `S.rnd(seed)` | Numbers. `rnd` gives chance that repeats exactly |
 | `S.mixc` `S.ramp` `S.tone` | Colours mixed the way eyes see them: between two, along several, lighter or darker |
-| `S.camera(x, y, zoom)` | `.to({ x, y, z }, when, seconds)`, `.cut`, `.shake`, `.apply(ctx)`, `.view(x, y)` |
+| `S.camera(x, y, zoom)` | `.to({ x, y, z, even: true }, when, seconds)`, where `even` keeps a long zoom steady; `.cut`, `.shake`, `.apply(ctx)`, `.view(x, y)` |
 | `S.track(path)` `S.births(from, to, rate)` | A route with even pace; the moments when many things set off |
 | `S.iso(size)` | Isometric blocks, shadows and flat drawing on any side |
 | `S.glow` `S.grain` `S.text` `S.split` `S.draw` | Soft light, film grain, tracked canvas text, words to stagger, lines that draw themselves |

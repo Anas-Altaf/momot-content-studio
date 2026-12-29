@@ -57,9 +57,11 @@ S.grain = (amount = .05, z = 90, blend = "overlay") => { const c = document.crea
 S.draw = (sel, t, d = .8, ease = "power2.inOut", gap = 0) => S.tl.fromTo(sel, { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration: d, ease, stagger: gap }, S.at(t));
 
 // ---------- camera
-/** Moves over a world bigger than the frame. S.cam.to({x, y, z, r}, when, seconds, ease): x, y is the point in the middle, z the zoom. */
+/** Moves over a world bigger than the frame. S.cam.to({x, y, z, r}, when, seconds, ease): x, y is the point in the middle, z the zoom.
+    A long zoom looks even only when it multiplies: add even: true for that. */
 S.camera = (x = W / 2, y = H / 2, z = 1, r = 0) => { const c = { x, y, z, r, sx: 0, sy: 0 };
-  c.to = (v, t, d = 1.2, ease = "power3.inOut") => { S.tl.to(c, { ...v, duration: d, ease, overwrite: false }, S.at(t)); return c; };
+  Object.defineProperty(c, "lz", { get: () => Math.log(c.z), set: v => { c.z = Math.exp(v); } });
+  c.to = ({ even, ...v }, t, d = 1.2, ease = "power3.inOut") => { if (even && v.z) { v.lz = Math.log(v.z); delete v.z; } S.tl.to(c, { ...v, duration: d, ease, overwrite: false }, S.at(t)); return c; };
   c.cut = (v, t) => { S.tl.set(c, v, S.at(t)); return c; };
   /** A short, dying shake for impacts. */
   c.shakes = []; c.shake = (t, amount = 14, d = .5) => (c.shakes.push([S.at(t), amount, d]), c);
@@ -94,8 +96,9 @@ S.iso = (s = 60, ox = 0, oy = 0) => { const cx = Math.cos(Math.PI / 6), sy = .5,
 S.split = (sel, by = "words") => { const e = typeof sel === "string" ? document.querySelector(sel) : sel, s = new SplitText(e, { type: by === "chars" ? "words,chars" : "words" }); return s[by]; };
 /** Subtitles. The film styles #subs p and .now itself; most = words in a line. */
 S.subtitles = ({ most = S.tall ? 4 : 8, z = 80, skip = [] } = {}) => { const box = document.createElement("div"); box.id = "subs"; box.style.zIndex = z; document.body.append(box); let g = [], all = []; words.forEach((w, i) => { g.push({ ...w, i }); const n = words[i + 1], gap = n ? n.s - w.e : 9; if (/[.!?]$/.test(w.w) || gap > .4 || g.length >= most || (g.length >= 3 && /,$/.test(w.w))) { all.push(g); g = []; } }); if (g.length) all.push(g);
+  for (let i = 1; i < all.length; i++) { const a = all[i - 1], b = all[i]; if (b.length === 1 && a.length > 2 && !/[.!?]$/.test(a[a.length - 1].w) && b[0].s - a[a.length - 1].e < .4) b.unshift(a.pop()); }                                   // no word stands alone
   const L = all.map(q => { const p = document.createElement("p"); q.forEach((w, i) => { const s = document.createElement("span"); s.textContent = w.w; w.el = s; i && p.append(" "); p.append(s); }); box.append(p); return { p, q }; });
-  S.frame(t => L.forEach(({ p, q }, i) => { const a = q[0].s + M.lead - .08, nx = L[i + 1] ? L[i + 1].q[0].s + M.lead - .08 : S.dur, b = Math.min(nx, q[q.length - 1].e + M.lead + .5), on = t >= a && t < b && !skip.some(([x, y]) => t >= S.at(x) && t < S.at(y)); p.style.visibility = on ? "visible" : "hidden"; if (on) { p.style.opacity = Math.min(1, (t - a) / .12, (b - t) / .1 + .1); q.forEach(w => w.el.className = t >= w.s + M.lead - .03 && t < w.e + M.lead + .02 ? "now" : t >= w.s + M.lead ? "said" : ""); } })); return box; };
+  S.frame(t => L.forEach(({ p, q }, i) => { const a = q[0].s + M.lead - .08, nx = L[i + 1] ? L[i + 1].q[0].s + M.lead - .08 : S.dur, b = Math.min(nx, q[q.length - 1].e + M.lead + .5), flows = nx <= b, now = q.filter(w => t >= w.s + M.lead - .03).pop(), on = t >= a && t < b && !skip.some(([x, y]) => t >= S.at(x) && t < S.at(y)); p.style.visibility = on ? "visible" : "hidden"; if (on) { p.style.opacity = Math.min(1, (t - a) / .12, flows ? 1 : (b - t) / .1 + .1); q.forEach(w => w.el.className = w === now && t < w.e + M.lead + .12 ? "now" : t >= w.s + M.lead ? "said" : ""); } })); return box; };
 /** Text on a canvas with tracking, returns its width. */
 S.text = (c, s, x, y, { font, size = 40, weight = 500, col = "#000", align = "left", track = 0, stretch, a = 1 } = {}) => { c.save(); c.font = `${weight} ${size}px ${font}`; if (stretch) c.fontStretch = stretch; c.letterSpacing = `${track * size}px`; c.textAlign = align; c.fillStyle = col; c.globalAlpha *= a; c.fillText(s, x, y); const w = c.measureText(s).width; c.restore(); return w; };
 S.fmt_n = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });

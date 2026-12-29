@@ -1,18 +1,19 @@
 # Signal
 
-**Ideas in motion.** No character, no 3D software, no fixed look. Shapes, light, type and movement explain how things work:
+**Ideas in motion.** No presenter, no 3D software, no fixed look. Shapes, light, type and movement explain how things work:
 technology, system design, everyday machines, science, study concepts, money. A narrator tells it; the picture proves it.
 
 How to make a video is in [CRAFT.md](../../docs/CRAFT.md). This guide replaces its steps 2 and 4 to 6.
 
-> **This theme has no palette, no icons and no layouts, on purpose. You invent them for every title.** The two example films
-> look like they came from different studios. Yours must look like a third. If a viewer could swap the pictures of two Signal
+> **This theme has no palette, no icons and no layouts, on purpose. You invent them for every title.** The three example films
+> look like they came from different studios. Yours must look like a fourth. If a viewer could swap the pictures of two Signal
 > films, both have failed.
 
 | Film | Its idea | Its look | Where the look came from |
 |---|---|---|---|
 | [Why websites crash](../../episodes/why-websites-crash/direction.md) | Stress is heat | Dark isometric islands; one scale from mint to ember | Machines overheat |
 | [How your phone finds you](../../episodes/how-your-phone-finds-you/direction.md) | A delay is a distance | A printed atlas: paper, ink, one red, serif italics | The subject is a map |
+| [Why a small habit wins](../../episodes/small-habit/direction.md) (vertical) | A habit is a stitch a day | Embroidery on marigold cotton | A stitched cloth is a habit you can hold |
 
 ## 1. Find the machine
 
@@ -25,6 +26,9 @@ An explanation is a **machine the viewer can watch working**. Before any colour,
 - **How does it end differently from how it began?** The first image returns, changed.
 
 If you cannot name what moves, you have a topic, not a film.
+
+An object, a plant or an animal may be the hero when it **is** the machine, like the snail whose shell is the habit. It works; it does
+not talk, present or act.
 
 ## 2. Invent the look
 
@@ -81,6 +85,8 @@ Find the shape of the *idea*, then draw that. Most films use two or three, joine
 - **Then stop.** The strongest moment is stillness: after a crash, before an answer. Cut the music too.
 - **Speed is meaning.** Fast for "a hundred thousand", slow for "somewhere on this circle". One easing everywhere is what makes
   films feel generated. Arrive on a long tail, leave quickly, move the camera with ease on both ends.
+- **When growth is the point, pull back first, then let it grow.** A camera that zooms out during the growth cancels it.
+- **Vertical: stack, do not spread.** Two things to compare go above and below each other, on one line of sight.
 - **The picture lands on its word.** Tie every moment to a spoken word with `S.at("word")`, never to seconds.
 
 **Making flat things feel deep, without 3D:** light from one side on every object; a shadow that touches it; near things
@@ -99,7 +105,8 @@ stands on it; a little grain. Use two or three of these with conviction, not all
 - **Words on screen are part of the world:** painted on the floor, printed on a strip, written on a cup. One to three words.
   Key text is at least 4% of the frame's height; nothing under 2.5%.
 - **Fill the frame.** The subject takes at least half of it. If a side is empty, move the camera before adding things.
-- Keep the lowest 12% free for subtitles.
+- Landscape: keep the lowest 12% free for subtitles. Vertical: subtitles sit about 18% up, and nothing important goes in the top 7%
+  or the lowest 15%, where the app puts its buttons and text.
 
 ## 6. Narrate and score it
 
@@ -133,9 +140,10 @@ Work in this order. It is fast, so go round it several times:
 
 1. Voice first. Its timing is the skeleton.
 2. Build the whole film roughly, then look at 12 to 20 moments on one sheet: `tools/look.sh episodes/<name> 0.5,2,4,...`
+   (add `vertical` for vertical films)
 3. **Criticise it as if someone else made it.** Write down the five weakest frames and why. Fix the causes. Repeat until the list is
    about taste, not mistakes. Expect three rounds or more.
-4. Draft with sound, and check the movement in strips around every transition, not only still frames.
+4. Draft with sound, and check the movement around every transition, not only still frames: `tools/strip.sh <draft.mp4> 12.5`
 5. Render, then look at the whole file.
 
 ## 8. Before you call it finished
@@ -149,4 +157,4 @@ Work in this order. It is fast, so go round it several times:
 - [ ] The end answers the beginning
 - [ ] Nothing was reused from another film except the kit
 
-Everything in the two examples is there to show **how to think**. Copy no palette, no scene, no layout and no joke from them.
+Everything in the examples is there to show **how to think**. Copy no palette, no scene, no layout and no joke from them.

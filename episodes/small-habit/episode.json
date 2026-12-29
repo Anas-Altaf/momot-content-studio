@@ -1,0 +1,19 @@
+{
+ "theme": "signal", "narrator": "ellis", "title": "Why a small habit beats a big effort",
+ "text": "On day one, the big effort wins. Ten times bigger, overnight. Then it stops. The small habit adds one stitch a day. One percent more than yesterday. For months, it looks like losing. But every stitch builds on all the others. Day two hundred and thirty-two. It catches up. And the last seventy days add as much as all the rest. One year. Nearly thirty-eight times. So don't push harder. Come back tomorrow.",
+ "pauses": [["stops.", 0.7]],
+ "lead": 0.8, "tail": 1.7,
+ "fonts": ["@fontsource-variable/gabarito"],
+ "music": { "bpm": 116, "chords": ["Amaj7", "F#m7", "Dmaj7", "E6"], "bars": 1, "room": 0.22, "swing": 0.12, "pump": 0.15,
+  "energy": [[0, 0.3], ["wins", 0.45], ["stops", 0.5], ["stops+0.12", 0], ["small-0.1", 0], ["small", 0.25], ["percent", 0.35], ["months", 0.45], ["losing", 0.42], ["builds", 0.6], ["Day", 0.72], ["catches", 0.6], ["last", 0.78], ["rest", 1], ["times", 0.9], ["So", 0.3], ["harder", 0.35], ["tomorrow", 0.6], ["end-0.8", 0.5], ["end", 0]],
+  "layers": [
+   { "play": "pluck", "level": 0.4, "steps": "x..x..x.x..x.x..", "notes": "arp", "octave": 4, "spread": 0.35, "from": 0.2 },
+   { "play": "keys", "level": 0.2, "steps": "X.....x.........", "notes": "chord", "octave": 4, "from": 0.3 },
+   { "play": "clock", "level": 0.12, "steps": "x.x.x.x.x.x.x.x.", "from": 0.4, "pan": 0.2 },
+   { "play": "bass", "level": 0.42, "steps": "X.....x...x.....", "octave": 2, "from": 0.42, "hold": 2 },
+   { "play": "shaker", "level": 0.16, "steps": "x.xxx.xxx.xxx.xx", "from": 0.55, "pan": -0.2 },
+   { "play": "kick", "level": 0.45, "steps": "X.......X.......", "from": 0.58 },
+   { "play": "pluck", "level": 0.24, "steps": "x.xxx.x.x.xxx.x.", "notes": "wander", "octave": 5, "spread": 0.6, "from": 0.7 },
+   { "play": "strings", "level": 0.26, "octave": 3, "from": 0.72 }
+  ] }
+}
