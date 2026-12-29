@@ -7,7 +7,9 @@ models.
 **How it is used:** give the model a title, for example *"Why your coffee goes cold, for Instagram"*. It chooses the theme and the
 persona, writes the story, draws the objects, directs, renders, checks and delivers. A person approves.
 
-![The cast](characters/cast.jpg)
+![Everyday cast](themes/everyday/previews/cast.jpg)
+
+![Canopy cast](themes/canopy/previews/cast.jpg)
 
 | Read | For |
 |---|---|

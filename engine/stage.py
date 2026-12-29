@@ -22,11 +22,13 @@ FPS, STEP = T["motion"]["fps"], 2 if A.draft else T["motion"].get("characterStep
 lead = E.get("lead", .4); dur = lead + S["duration"] + E.get("tail", 1.0); N = round(dur * FPS); norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
 
 def when(x):
-    """A moment: seconds, "word", "word#2", "word+0.3", or "end-1"."""
+    """A moment: seconds, "word", "word#2", "word+0.3", or "end-1". Capitals count unless #n is given; #n counts every use."""
     if isinstance(x, (int, float)): return float(x)
     m = re.fullmatch(r"(.+?)(?:#(\d+))?([+-][\d.]+)?", x); w, n, d = m[1], int(m[2] or 1), float(m[3] or 0)
     if w == "end": return dur + d
     hits = [q for q in S["words"] if norm(q["w"]) == norm(w)]
+    same = [q for q in hits if q["w"].strip(".,!?;:'\"") == w.strip(".,!?;:'\"")]
+    if not m[2] and same: return same[0]["s"] + lead + d - .08       # "One" starts a sentence; "one" does not
     if len(hits) < n: sys.exit(f"'{x}' is not in the script")
     return hits[n - 1]["s"] + lead + d - .08
 
@@ -73,8 +75,9 @@ def level(ks, t):
 acts = sorted(({**a, "t": when(a["at"])} for a in E["acts"]), key=lambda a: a["t"])
 for a in acts:
     if a["mood"] not in rig.MOODS: sys.exit(f"unknown mood '{a['mood']}'. Use one of: {', '.join(rig.MOODS)}")
-    if isinstance(a.get("aim"), str) and a["aim"] not in things and a["aim"] not in art: sys.exit(f"aim: no prop with id '{a['aim']}'")
-def target(a): x = a.get("aim"); return None if x is None else (art[x].point() if x in art else things[x]["o"].point()) if isinstance(x, str) else Vector(x)
+    if isinstance(a.get("aim"), str) and a["aim"].split(":")[0] not in things and a["aim"] not in art: sys.exit(f"aim: no prop with id '{a['aim']}'")
+def spot(x): n, _, part = x.partition(":"); o = things[n]["o"]; return o.parts[part](o) if part else o.point()             # "lever" or one part of it, "lever:rock"
+def target(a): x = a.get("aim"); return None if x is None else (art[x].point() if x in art else spot(x)) if isinstance(x, str) else Vector(x)
 mix = lambda a, b, k: tuple(mix(x, y, k) for x, y in zip(a, b)) if isinstance(a, (tuple, list)) else ((b if k > .4 else a) if isinstance(a, str) else a + (b - a) * k)
 def ease(x): x = clamp(x); c = .9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 def acting(a):
@@ -82,6 +85,11 @@ def acting(a):
     if g is not None:
         l = host.to_local(g); ang = math.degrees(math.atan2(l.x, -l.y)); up = math.degrees(math.atan2(l.z - host.hipZ - host.neck[2] - .4, math.hypot(l.x, l.y))); y = clamp(ang * .5, -42, 42); p["yaw"] = y; p["nod"] = clamp(-up * .4, -14, 14); p["look"] = (clamp((ang - y) / 26, -1, 1), clamp(up * .6 / 18, -1, 1)); p["_cam"] = 0; p["twist"] = clamp(ang * .14, -12, 12)
         if a.get("point", True): sd = "L" if l.x < 0 else "R"; p["hand" + sd] = host.aim(g, sd); p["grip" + sd] = a.get("grip", "point"); o_ = "R" if sd == "L" else "L"; p["hand" + o_] = a.get("set", {}).get("hand" + o_, (.26, -.80, .22)); p["grip" + o_] = "open"
+    p["_hold"] = 0
+    if "hold" in a:                                                  # both hands (or one) really on the thing
+        g = spot(a["hold"]); s_ = a.get("spread", .13); w = Vector(a.get("side", (0, 1, 0))); p["_hold"] = 1
+        for sd, k in (("L", -1), ("R", 1)):
+            if a.get("hands", "both") in ("both", sd): p["hand" + sd] = host.aim(g + w * k * s_, sd); p["grip" + sd] = a.get("grip", "hold")
     p.setdefault("_cam", 1); return p
 def blend(t, lag=0):
     p = acting(acts[0])
@@ -116,7 +124,7 @@ def perform(t, eye):
     if how == "fly" and am > 0: arc = sin(pi * u) ** .8; w = smooth(arc * 3); lift = min(.60, .22 * (way.length if way else 0)) * arc; f = .15 + .8 * sin(t * 2 * pi * 5); p["handL"] = mix(p["handL"], (.95, f, .05), w); p["handR"] = mix(p["handR"], (.95, f, .05), w); p["lean"] += 10 * w; am = 0
     elif how == "jump" and am > 0: arc = 4 * u * (1 - u); lift = .55 * arc; p["handL"] = mix(p["handL"], (.5, .5, .3), arc); p["handR"] = mix(p["handR"], (.5, .5, .3), arc); am = 0
     elif how == "glide": lift = 0
-    if am > .05: w = .75 * am; p["handL"] = mix(p["handL"], (.12, -.92, .06), w); p["handR"] = mix(p["handR"], (.12, -.92, .06), w)
+    if am > .05: w = .92 * am; p["handL"] = mix(p["handL"], (.12, -.92, .06), w); p["handR"] = mix(p["handR"], (.12, -.92, .06), w)
     if how in ("fly", "jump") and 0 < since < .25: p["squash"] -= .08 * sin(pi * since / .25)
     host.pose(p, ((d / (host.stride / .6)) % 1, am, lift), t); return pos, s
 
@@ -142,14 +150,18 @@ def camera(t):
     elif m == "pan": g.x += (-.8 + 1.6 * e) * amt
     elif m == "crane": el += (13 - 13 * e) * amt; d *= 1.06 - .06 * e
     else: d *= 1 - .035 * e
-    d *= s.get("zoom", 1); az += .5 * sin(t * .6); el += .25 * sin(t * .8 + 1); o = Vector((sin(rad(az)) * cos(rad(el)), -cos(rad(az)) * cos(rad(el)), sin(rad(el)))) * d; pos = g + o; pos.z = max(.28, pos.z); cam.location = pos; cam.rotation_euler = (g - pos).to_track_quat("-Z", "Y").to_euler()
+    d *= s.get("zoom", 1); az += s.get("turn", 0) + .5 * sin(t * .6); el += .25 * sin(t * .8 + 1); o = Vector((sin(rad(az)) * cos(rad(el)), -cos(rad(az)) * cos(rad(el)), sin(rad(el)))) * d; pos = g + o; pos.z = max(.28, pos.z); cam.location = pos; cam.rotation_euler = (g - pos).to_track_quat("-Z", "Y").to_euler()
     camera.focus = (pos - Vector((q.x, q.y, eye))).length if v != "prop" else (pos - g).length; camera.stop = {"wide": .75, "full": .95, "medium": 1.35, "close": 1.7, "low": 1.0, "high": .7, "side": 1.1, "two": 1.0, "prop": 1.3}[v]; D = cam.data.dof; D.use_dof = not FILM and places[s["set"]].blur and v in ("medium", "close", "prop", "low", "two"); D.focus_distance = (pos - Vector((q.x, q.y - .3, eye))).length if v != "prop" else (pos - g).length; D.aperture_fstop = .55 if v in ("medium", "close", "prop") else .9; return s, pos
 
 live = None
 def frame(t):
     global live; s, eye = camera(t)
+    if hasattr(host, "geo"):                                         # the finest face detail only where it can be seen
+        for o in host.geo.values():
+            for m in o.modifiers:
+                if m.type == "SUBSURF" and m.render_levels != (lv := 2 if s["view"] == "close" else 1): m.render_levels = lv
     if s["set"] != live: [p.show(n == s["set"]) for n, p in places.items()]; live = s["set"]
-    places[live].update(t); perform(t, eye); bpy.context.view_layer.update()
+    places[live].update(t); [setattr(h["o"], "k", clamp(level(h["ks"], t))) for h in things.values()]; perform(t, eye); bpy.context.view_layer.update()
     for h in things.values():
         o = h["o"]; on = h["a"] <= t < h["b"]; o.show(on)
         if not on: continue
@@ -174,10 +186,10 @@ def plan():
 sc_ = bpy.context.scene; r = sc_.render; c = sc_.cycles; big = A.scale or (.36 if A.check else T.get("renderScale", .6667)); r.engine = "CYCLES"; c.samples = A.samples; c.use_denoising = True; c.denoising_quality = "FAST"; c.denoising_prefilter = "FAST"; c.use_light_tree = False; c.use_adaptive_sampling = False
 c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True; sc_.cycles_curves.shape = "RIBBONS"; r.resolution_x = round(W * big / 2) * 2; r.resolution_y = round(H * big / 2) * 2; r.image_settings.compression = 20
 sc_.view_settings.view_transform = "AgX"; sc_.view_settings.look = "AgX - Medium High Contrast" if FILM else "AgX - Punchy"; sc_.view_settings.exposure = T.get("exposure", .4)
-if FILM: r.film_transparent = True; r.image_settings.color_mode = "RGBA"; c.max_bounces = 4; c.diffuse_bounces = 2; c.samples = 5 if A.draft else max(A.samples, 12)
+if FILM: r.film_transparent = True; r.image_settings.color_mode = "RGBA"; c.max_bounces = 4; c.diffuse_bounces = 2; c.samples = 5 if A.draft else A.samples
 def blossom(n, seed=5):
     """A few real-coloured leaves drifting down through the scene."""
-    q = random.Random(seed); L = [B.leaf("fall", q.uniform(.11, .17), .045, q.uniform(.6, 1.6), B.mat(q.choice(["D9952B", "C9772A", "B9A23A", "E0B23C"]), .6)) for _ in range(n)]; K = [(q.uniform(-5, 5), q.uniform(-3.2, 5), q.uniform(0, 7), q.uniform(.45, .8), q.uniform(0, 6)) for _ in L]
+    q = random.Random(seed); L = [B.leaf("fall", q.uniform(.11, .17), .045, q.uniform(.6, 1.6), B.mat(q.choice(["D9952B", "C9772A", "B9A23A", "E0B23C"]), .6)) for _ in range(n)]; K = [(q.uniform(-5, 5), q.uniform(.5, 5), q.uniform(0, 7), q.uniform(.45, .8), q.uniform(0, 6)) for _ in L]
     def f(t):
         for o, (x, y, z, v, w) in zip(L, K): h = 5.4 - ((z + v * t) % 7); o.location = (x + .5 * sin(t * 1.1 + w) + .18 * t, y + .3 * cos(t * .9 + w), h); o.rotation_euler = (t * 1.3 + w, 1.1 * sin(t * 1.7 + w), t * .8 + w); B.visible(o, h > .06)
     return L, f

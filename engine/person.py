@@ -38,7 +38,7 @@ class Person(Actor):
         self.pos = Vector(pos); self.heading = heading; self.scale = scale; self.rootO.location = self.pos; self.rootO.rotation_euler = (0, 0, rad(heading)); self.rootO.scale = (S * scale,) * 3
     def eye_height(self): return self.pos.z + (float(self.bod.J["neck"][2]) + .185 * self.head_size + self.head_up * .5) * S * self.scale
     def aim(self, target, side):
-        s = -1 if side == "L" else 1; a = self.bod.J["armL"]; d = np.array(self.to_local(target)) / S - np.array([s * a[0], a[1], a[2]]); d = d / np.linalg.norm(d) * .97; return (s * d[0], d[2], -d[1])
+        s = -1 if side == "L" else 1; a = self.bod.J["armL"]; d = np.array(self.to_local(target)) / S - np.array([s * a[0], a[1], a[2]]); L = np.linalg.norm(d); d = d * min(.97 / L, 1 / (self.arm1 + self.arm2)); return (s * d[0], d[2], -d[1])
     def grips(self):
         """Finger bends in degrees: (knuckle, middle, tip) for index, middle, ring, little finger, then the thumb."""
         self.G = {"relax": ([(14, 22, 12), (20, 28, 15), (26, 32, 18), (30, 34, 20)], (12, 14, 14), 3), "open": ([(4, 8, 5), (6, 10, 6), (8, 12, 7), (11, 15, 9)], (0, 4, 6), 7), "point": ([(2, 4, 2), (72, 88, 45), (76, 88, 45), (78, 86, 45)], (34, 30, 38), 0), "fist": ([(74, 92, 48), (78, 92, 48), (80, 90, 48), (80, 88, 46)], (62, 34, 50), 0), "hold": ([(34, 42, 22), (38, 44, 24), (42, 46, 25), (46, 48, 26)], (24, 22, 22), 2)}
@@ -56,7 +56,7 @@ class Person(Actor):
         Q["belly"] = Rm(Z, p["twist"] * .25 - am * 5 * cos(two)) @ Rm(Y, -w * 1.6 * self.lean_on * sin(t * .45 + .6) - am * 2 * sin(two)) @ Rm(X, p["lean"] * .25 + 1.5); Q["chest"] = Rm(Z, p["twist"] * .25 - am * 5 * cos(two)) @ Rm(Y, -am * 2 * sin(two)) @ Rm(X, p["lean"] * .2 - br * .5); Q["upper"] = Rm(Z, p["twist"] * .2) @ Rm(X, p["lean"] * .2 - br * .5)
         G, P = self.bod.solve(Q, root); C = G[IDX["upper"]]
         for s, sd, h, g in (("R", -1, p["handL"], p["gripL"]), ("L", 1, p["handR"], p["gripR"])):
-            h = (h[0] + max(0, h[1] - .5) * .25, h[1] if h[1] < .5 else .5 + (h[1] - .5) * .5, h[2] + max(0, h[1] - .5) * .45); cross = clamp((-.05 - h[0]) / .25); h = (h[0] + cross * .10, h[1], h[2] + cross * max(0, .74 - h[2])) if h[1] < 0 else h          # an arm crossing the body goes round it, not through
+            h = (h[0] + max(0, h[1] - .5) * .25, h[1] if h[1] < .5 else .5 + (h[1] - .5) * .5, h[2] + max(0, h[1] - .5) * .45); cross = clamp((-.05 - h[0]) / .25); h = (h[0] + cross * .10, h[1], h[2] + cross * max(0, .74 - h[2])) if h[1] < 0 and p.get("_hold", 0) < .5 else h          # an arm crossing the body goes round it, not through
             sw = am * .40 * cos(two + (pi if sd > 0 else 0)); h = (h[0], h[1] + abs(sw) * .10, h[2] + sw)
             raise_ = clamp((h[1] + .55) / 1.3); Qc = Rm(Y, -sd * (20 * raise_ ** 1.5 - self.slope + br * .6)) @ Rm(Z, -sd * 10 * clamp(h[2] - .2)); Q["clav" + s] = Qc; Gc = C @ Qc; ps = P[IDX["clav" + s]] + Gc @ (self.bod.rest[IDX["arm" + s]] - self.bod.rest[IDX["clav" + s]])
             L = self.arm1 + self.arm2; tgt = self.bod.rest[IDX["arm" + s]] + root * [1, 1, 1] + np.array([sd * h[0], -h[2], h[1]]) * L; reach = Vector(Gc.T @ (tgt - ps)); m = reach.length; reach = reach * (min(m, L * .992) / max(m, 1e-6)); pole = Vector(Gc.T @ np.array([sd * .42, .95, -.55])); j, e = ik((0, 0, 0), reach, self.arm1, self.arm2, pole)

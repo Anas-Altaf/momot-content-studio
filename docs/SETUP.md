@@ -57,27 +57,27 @@ It downloads about 7 GB, mostly the voice model, and ends with "Studio stack rea
 One still picture first. It takes seconds and proves everything works:
 
 ```bash
-.studio/py/bin/python engine/stage.py episodes/meet-kai landscape --check 2
+.studio/py/bin/python engine/stage.py episodes/lift-a-rock landscape --check 2
 ```
 
 ```bash
-.studio/py/bin/python engine/stage.py episodes/meet-ivy landscape --check 2
+.studio/py/bin/python engine/stage.py episodes/why-coffee-goes-cold landscape --check 2
 ```
 
-The pictures are `check-landscape-00.png` in `episodes/meet-kai` and `episodes/meet-ivy`. The first Everyday picture downloads
+The pictures are `check-landscape-00.png` in `episodes/lift-a-rock` and `episodes/why-coffee-goes-cold`. The first Everyday picture downloads
 its character, fabrics and photographs, so it takes longer.
 
 Then a **draft video** of each: small and a little rough, but with voice, music and subtitles.
 
 ```bash
-tools/make.sh episodes/meet-kai landscape draft
+tools/make.sh episodes/lift-a-rock landscape draft
 ```
 
 ```bash
-tools/make.sh episodes/meet-ivy landscape draft
+tools/make.sh episodes/why-coffee-goes-cold landscape draft
 ```
 
-The videos are saved as `meet-kai-landscape-draft.mp4` and `meet-ivy-landscape-draft.mp4` in the same folders.
+The videos are saved as `lift-a-rock-landscape-draft.mp4` and `why-coffee-goes-cold-landscape-draft.mp4` in the same folders.
 
 On Windows, this opens the folder in File Explorer:
 

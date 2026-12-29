@@ -146,5 +146,40 @@ class Blocks(Prop):
     def update(self, k, t):
         for i, (e, z, x, a) in enumerate(self.b): q = seg(k, i / self.n * .85, i / self.n * .85 + .24); y = (1 - q / .6) if q < .6 else 0; b = 2.6 * y * y + (.10 * sin((q - .6) / .4 * pi) if q > .6 else 0); e.location = (x, 0, z + b); e.rotation_euler = (0, .5 * y, a); e.scale = (1, 1, 1) if q > 0 else (.001,) * 3
 
-KINDS = {c.__name__.lower(): c for c in (Sprout, Bulb, Bars, Gears, Clock, Coins, Steps, Rocket, Globe, Blocks)}
+class Lever(Prop):
+    """A heavy rock, then a long plank over a small stone. k: .1 to .35 the plank arrives, .4 to 1 the long end goes down and the rock comes up."""
+    focus = (.95, 0, .8); top = 1.7; H, A, B_, UP, END = .62, 2.85, .98, 28.0, 3.0
+    def build(self, r, **o):
+        import bmesh, mathutils
+        G, W = mat("8E9490", .95, 0, "ground"), mat("B9824E", .7, 0, "wood"); R = random.Random(5); b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=5, radius=1)
+        for v in b.verts:
+            n = v.co.normalized(); d = 1 + .16 * mathutils.noise.noise(n * 1.4 + Vector((3, 1, 7))) + .06 * mathutils.noise.noise(n * 4.0)
+            for a, h in ((Vector((.7, -.6, .4)), .84), (Vector((-.8, -.45, .4)), .86), (Vector((.1, -.5, .86)), .85), (Vector((.2, .3, -1)), .74), (Vector((-.3, .9, .3)), .85)): d = min(d, h / max(.05, n.dot(a.normalized())) * (1 + .03 * mathutils.noise.noise(n * 7)))
+            v.co = Vector((n.x * .78, n.y * .66, n.z * .72)) * d
+        me = bpy.data.meshes.new("rock"); b.to_mesh(me); b.free(); me.materials.append(G); me.shade_smooth(); self.rock = empty("rockAt", (self.B_, 0, .5), r); k = link(bpy.data.objects.new("rock", me), self.rock); q = k.modifiers.new("b", "SUBSURF"); q.levels = q.render_levels = 0
+        for x, y, z, s in ((-.18, -.34, .47, .17), (.12, -.20, .55, .15), (-.40, -.10, .44, .13), (.34, -.40, .30, .10)): ball("moss", (x, y, z), (s, s * .8, s * .34), mat("6FA04A", .95, 0, "ground"), self.rock, 24, (.5, x * .8, 0))
+        self.stone = empty("stoneAt", (0, 0, 0), r); ball("pivot", (0, 0, .22), (.33, .33, .40), mat("A79C8C", .9, 0, "ground"), self.stone, 40); self.bar = empty("bar", (0, 0, self.H), r); L = self.A + self.B_ + .30; box("plank", ((self.B_ + .30 - self.A) / 2, 0, .04), (L, .46, .085), W, self.bar, .03, seg=3)
+        for x in (-self.A + .16, self.B_ + .12): box("batten", (x, 0, .088), (.10, .47, .03), mat("8F5F36", .7, 0, "wood"), self.bar, .012)
+        self.k = 0
+    def angle(self): return self.END + (self.UP - self.END) * (1 - smooth(seg(self.k, .42, 1)))
+    def point(self, p=None):
+        if p or self.k < .36: return super().point(p)
+        a = rad(self.angle()); return self.pos + Vector((-self.A * cos(a) + .14, 0, self.H + self.A * sin(a) + .10)) * self.scale
+    def rock_(self, x=0, z=0): return self.pos + Vector((self.rock.location.x + x, 0, self.rock.location.z + z)) * self.scale
+    parts = dict(rock=lambda s: s.rock_(), push=lambda s: s.rock_(-.70, .22), pull=lambda s: s.rock_(.68, .20))
+    def update(self, k, t):
+        self.k = k; q = seg(k, .10, .30); a = rad(self.angle()); fall = (1 - q / .62) ** 1 if q < .62 else 0; hop = .16 * sin(pi * (q - .62) / .38) if q > .62 else 0; self.bar.location = (0, 0, self.H + 3.6 * fall * fall * (1 if q > 0 else 0) + hop); self.bar.rotation_euler = (0, a + .25 * fall, 0); on = q > 0; self.bar.scale = (1, 1, 1) if on else (1e-4,) * 3
+        s = pop(seg(k, .06, .2)); self.stone.scale = (max(1e-4, s),) * 3; lift = smooth(seg(q, .55, .75)); z0 = .53; z1 = self.H - self.B_ * sin(a) + .09 + .50; x1 = self.B_ * cos(a); self.rock.location = (self.B_ + (x1 - self.B_) * lift, 0, z0 + (z1 - z0) * lift); w = seg(k, .42, .6) * (1 - seg(k, .85, 1)); self.rock.rotation_euler = (.012 * sin(t * 31) * w, a * .9 * lift + .015 * sin(t * 27) * w, 0)
+
+class Sweep(Prop):
+    """Two arrows that show how far each end of a Lever travels. Stand it at the same place as the Lever."""
+    top = 1.6; focus = (0, -.4, .9)
+    def build(self, r):
+        self.arc = []
+        for a0, L, col, w in ((-1, Lever.A - .42, "marigold", .040), (1, Lever.B_ + .62, "cinnamon", .040)):
+            u0, u1 = (Lever.UP, Lever.END + 2) if a0 < 0 else (-Lever.UP, -Lever.END - 2); P = [(a0 * L * cos(rad(u0 + (u1 - u0) * i / 11)), -.52, Lever.H + L * sin(rad(u0 + (u1 - u0) * i / 11)) + .06) for i in range(12)]; m = mat(col, .45, .2); l = Limb("arc", 12, w, m, r); h = empty("tip", P[0], r); c = cyl("cone", (0, 0, 0), .115, .20, m, h, .012, 28); self.arc.append((l, P, h, a0))
+    def update(self, k, t):
+        for i, (l, P, h, s) in enumerate(self.arc): q = clamp(smooth(seg(k, i * .5, i * .5 + .45)), .001, 1); limb_grow(l, P, q); e = l.s.bezier_points[-1].co; j = min(10, int(q * 11)); d = (Vector(P[j + 1]) - Vector(P[j])).normalized(); h.location = e; h.rotation_mode = "QUATERNION"; h.rotation_quaternion = d.to_track_quat("Z", "Y"); on = q > .01; h.scale = (1, 1, 1) if on else (1e-4,) * 3; visible(l.o, on and not self.root.hide_render)
+
+KINDS = {c.__name__.lower(): c for c in (Lever, Sweep, Sprout, Bulb, Bars, Gears, Clock, Coins, Steps, Rocket, Globe, Blocks)}
 def make(kind, **o): return KINDS[kind](**o)

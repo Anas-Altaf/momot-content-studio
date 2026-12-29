@@ -1,0 +1,20 @@
+"""Draws this episode's one object: a mug cut open, so we can see the heat inside. Run again after changing a shape."""
+import pathlib, random
+D = pathlib.Path(__file__).parent; R = random.Random(7)
+lg = lambda i, *c, v=1: f'<linearGradient id="{i}" x1="0" y1="0" x2="{0 if v else 1}" y2="{1 if v else 0}">' + "".join(f'<stop offset="{k / (len(c) - 1)}" stop-color="{x}"/>' for k, x in enumerate(c)) + '</linearGradient>'
+rg = lambda i, a, b, o=1: f'<radialGradient id="{i}" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}" stop-opacity="{o}"/></radialGradient>'
+G = lg("wall", "#5AA4F2", "#3F8EE6", "#2E72C4", v=0) + lg("cut", "#FFF8EC", "#F1E2CB") + lg("cold", "#6E4630", "#432818") + lg("hot", "#F2B25C", "#D9713A", "#93401F") + rg("em", "#FFE9A8", "#FF8A3C", 0) + lg("wt", "#C4EEFC", "#55B3E8") + lg("lidg", "#FF9C83", "#E0664C") + lg("table", "#C58E5E", "#9A6840")
+cup = "M164 322H496Q510 322 510 336V640C510 720 470 760 400 760H260C190 760 150 720 150 640V336Q150 322 164 322Z"; inn = "M182 330H478V632C478 694 446 728 392 728H268C214 728 182 694 182 632Z"; cof = "M182 392H478V632C478 694 446 728 392 728H268C214 728 182 694 182 632Z"
+def bit(k, x, y, s): return f'<g transform="translate({x} {y}) scale({s})"><g id="{k}"><circle r="46" fill="url(#em)" opacity=".75"/><path d="M0-34C13-13 23-1 23 12A23 23 0 0 1-23 12C-23-1-13-13 0-34Z" fill="url(#wt)"/><circle cy="10" r="10" fill="#FF9A3D"/><circle cy="8" r="5" fill="#FFE08A"/><path d="M-13 12A13 13 0 0 0-5 23" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></g></g>'
+up = [(236, 236, 1.0), (330, 176, 1.15), (424, 240, 1.0), (280, 92, .85), (392, 84, .9), (198, 134, .8), (470, 130, .8), (336, 30, .7)]
+low = [(238, 360, .62), (292, 366, .58), (346, 358, .64), (400, 366, .58), (446, 360, .6)]
+rib = lambda k, x, y, s: f'<g id="{k}" fill="none" stroke="#FF9A4D" stroke-width="11" stroke-linecap="round"><path d="M{x} {y}c{26 * s} -16 {26 * s} 16 {52 * s} 0s{26 * s} 16 {52 * s} 0"/></g>'
+embers = "".join(f'<circle cx="{R.randint(206, 454)}" cy="{R.randint(430, 690)}" r="{R.uniform(7, 15):.0f}" fill="#FFE08A" opacity="{R.uniform(.35, .75):.2f}"/>' for _ in range(22))
+body = f'''<ellipse cx="350" cy="782" rx="290" ry="26" fill="#000" opacity=".16"/><g id="ribs">{rib("r1", 520, 470, 1)}{rib("r2", 520, 600, 1)}{rib("r3", 140, 470, -1)}{rib("r4", 140, 600, -1)}</g>
+<g id="mug"><path d="M505 420C610 410 640 470 632 540C624 620 570 650 500 640" fill="none" stroke="#2E72C4" stroke-width="44" stroke-linecap="round"/><path d="M505 420C610 410 640 470 632 540C624 620 570 650 500 640" fill="none" stroke="#5AA4F2" stroke-width="26" stroke-linecap="round"/><path d="{cup}" fill="url(#wall)"/><path d="M158 336V640C158 712 194 752 262 752" fill="none" stroke="#fff" stroke-width="9" opacity=".35" stroke-linecap="round"/><path d="{inn}" fill="url(#cut)"/><path d="{cof}" fill="url(#cold)"/></g>
+<g id="heat1"><path d="{cof}" fill="url(#hot)" opacity=".62"/></g><g id="heat2"><path d="{cof}" fill="url(#hot)"/></g><g id="embers">{embers}</g>
+<g id="top"><path d="M182 392q37-13 74 0t74 0t74 0t74 0v14q-37 13-74 0t-74 0t-74 0t-74 0Z" fill="#FFF1D6" opacity=".55"/></g>
+<g id="thick"><path fill-rule="evenodd" d="M96 318H564V650C564 760 510 812 412 812H248C150 812 96 760 96 650ZM150 318V640C150 720 190 760 260 760H400C470 760 510 720 510 640V318Z" fill="#8FC2F7" stroke="#fff" stroke-width="7" stroke-dasharray="20 14" stroke-linejoin="round"/></g>
+{"".join(bit(f"u{i + 1}", *p) for i, p in enumerate(up))}<g id="inside">{"".join(bit(f"l{i + 1}", *p) for i, p in enumerate(low))}</g>
+<g id="lid"><rect x="128" y="286" width="404" height="46" rx="20" fill="url(#lidg)"/><path d="M168 288C172 246 206 232 250 232H410C454 232 488 246 492 288Z" fill="url(#lidg)"/><rect x="288" y="206" width="84" height="32" rx="15" fill="#C9523A"/><path d="M190 272C198 254 218 248 246 248H330" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/></g>'''
+(D / "mug.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -20 660 840"><defs>{G}</defs>{body}</svg>')

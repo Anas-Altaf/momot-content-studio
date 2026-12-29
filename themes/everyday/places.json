@@ -1,6 +1,7 @@
 {
   "park": {"photo": "sunny_vondelpark", "yaw": 170, "height": 3.6, "radius": 60, "wind": 1.0, "leaves": 14, "motes": 26, "sound": "outdoor", "sunPower": 2.2},
   "lawn": {"photo": "sunny_vondelpark", "yaw": 62, "height": 3.6, "radius": 60, "wind": 1.0, "leaves": 8, "motes": 40, "sound": "outdoor", "sunPower": 3.2},
+  "oak": {"photo": "sunny_vondelpark", "yaw": -16, "height": 3.6, "radius": 7.3, "wind": 0.8, "leaves": 6, "motes": 40, "sound": "outdoor", "sunPower": 3.0},
   "garden": {"photo": "suburban_garden", "yaw": 48, "height": 3.6, "radius": 30, "wind": 0.8, "motes": 12, "sound": "outdoor", "sunPower": 2.6, "sunColor": [1, 0.94, 0.84]},
   "cafe": {"photo": "comfy_cafe", "yaw": 42, "height": 3.4, "radius": 11.5, "at": [0, -7.0], "sun": false, "motes": 10, "sound": "indoor", "gain": 1.12},
   "home": {"photo": "lythwood_lounge", "yaw": 22, "height": 3.4, "radius": 11, "at": [0, -7.0], "sun": false, "motes": 14, "sound": "indoor", "key": 1},

@@ -60,11 +60,12 @@ wing beats, pops and chimes follow the picture. Every video ends on the same ris
 ## Look
 
 Rounded shapes, real materials: cloth, clay, wood, bark. Soft sunlight, gentle background blur in close shots, moving camera.
-No shakes, spins or flashes. The leaf wipe marks a change of place or subject; use it at most every five seconds or so.
+No shakes, spins or flashes. Cut cleanly. The leaf wipe is for a
+real change of chapter: at most once in a short video.
 
 ## 3D objects
 
-Props explain by changing, never by just being there. Ten exist (see [WORKFLOW.md](../../docs/WORKFLOW.md)); most ideas deserve a
+Props explain by changing, never by just being there. Twelve exist (see [WORKFLOW.md](../../docs/WORKFLOW.md)); most ideas deserve a
 new one. Build it from simple rounded shapes, 1.5 to 2.5 units tall, in clay, cloth or wood, with one part that moves for the
 idea. Diagrams belong on the clean `studio` stage, not in the forest.
 
@@ -72,6 +73,6 @@ idea. Diagrams belong on the clean `studio` stage, not in the forest.
 
 | Title | Persona, places | The object | The turn |
 |---|---|---|---|
-| From seed to tree | Kai: meadow, workshop, grove | A pot, a sprout, then the real forest | He is standing in the answer |
+| How to lift a rock with one hand | Kai: meadow | A rock too heavy to move, then a plank and a small stone | A long push buys a big lift |
 | Why saving feels slow | Tano: night, workshop | Coins stacking while the clock turns | The last stack is taller than Tano |
 | How a bee finds flowers | Lila: meadow | A flower that shows its hidden landing lights | We see it as the bee does |

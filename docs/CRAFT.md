@@ -105,6 +105,8 @@ Draw new objects for every video. Reuse one only when it is truly the same thing
 - **Canopy:** 3D props. Use the ones in [WORKFLOW.md](WORKFLOW.md) when they fit. Otherwise add a new class to
   `engine/props.py`, modelled on `Sprout`, with one `update` from 0 to 1.
 
+Hands should really touch things: use `hold` when the persona pushes, lifts or carries.
+
 Drawing well:
 
 1. Start from the outline. The object must be known by its silhouette alone.
@@ -131,7 +133,8 @@ the way they sound in `pronunciation.json`.
 
 ## 7. Check before the long render
 
-Render check frames at each shot's middle and at every action, and **look at every one**:
+Make a proof sheet (`tools/proof.py`, see [WORKFLOW.md](WORKFLOW.md)) with the middle of each shot and every action, and **look at
+every picture**:
 
 - [ ] With the sound off, is the idea still clear?
 - [ ] Is the first frame worth stopping for?
@@ -155,6 +158,16 @@ Look at the **whole** finished file, a frame for every second at least, before a
 - anything you are not satisfied with, said plainly
 
 A person approves it before it is published.
+
+## Three examples to study
+
+| Video | Theme, persona | Look at |
+|---|---|---|
+| `episodes/lift-a-rock` | Canopy, Kai | One object tells the whole story. He fails twice before he wins. Two arrows replace a sentence |
+| `episodes/a-giant-in-a-seed` | Everyday, Milo | The promise of the first line returns as a real tree, in silence |
+| `episodes/why-coffee-goes-cold` | Everyday, Ivy | The heat is something you can see. The wrong answer is shown before the right one |
+
+Study how they think. Do not copy their shots.
 
 ## What makes it look cheap
 

@@ -15,10 +15,9 @@
   ],
   "catchphrase": "Slow is smooth.",
   "voice": {
-    "id": "bm_george",
-    "lang": "en-gb",
-    "speed": 0.88,
-    "pitch": 0.93
+    "sample": "voice.wav",
+    "speed": 1.0,
+    "seed": 7
   },
   "scale": 1.22,
   "speed": 0.8,

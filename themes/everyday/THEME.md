@@ -32,6 +32,7 @@ Each one is a real 360-degree photograph, and its own light falls on the charact
 |---|---|---|
 | `park` | Autumn park, golden leaves | Wonder, a story begins |
 | `lawn` | Misty morning grass | Calm, a clear thought, an ending |
+| `oak` | A great old tree against low sun | Scale, awe, the big answer. Stand the persona near `[-1, -1.8]` and use `low` |
 | `garden` | Sunny garden with flowers | Growth, care, home |
 | `cafe` | Brick wall, framed prints | A chat between friends, food, lifestyle |
 | `home` | Bright living room | Family, habits, products |

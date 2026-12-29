@@ -1,0 +1,440 @@
+{
+ "theme": "canopy",
+ "character": "kai",
+ "title": "How to lift a rock with one hand",
+ "lead": 0.8,
+ "tail": 1.7,
+ "captions": true,
+ "seed": 3,
+ "pauses": [
+  [
+   "goes!",
+   0.6
+  ]
+ ],
+ "text": "This rock is heavier than me. And I'm going to lift it, with one hand. Pushing? No. Pulling? Definitely not. So, I borrow a trick. One long plank, and one small stone underneath. Now I push my end down, and up it goes! My side moves a lot. The rock moves a little. That's the trade. A long push, for a big lift. So, what's too heavy for you?",
+ "shots": [
+  {
+   "at": 0,
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "push",
+   "zoom": 1.06,
+   "shift": 0.55,
+   "rise": -0.12
+  },
+  {
+   "at": "And-0.15",
+   "set": "meadow",
+   "view": "medium",
+   "move": "push"
+  },
+  {
+   "at": "Pushing-0.15",
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "drift",
+   "zoom": 0.92,
+   "turn": -10,
+   "shift": 0.42,
+   "rise": -0.22
+  },
+  {
+   "at": "Pulling-0.15",
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "drift",
+   "zoom": 0.92,
+   "turn": 12,
+   "shift": -0.1,
+   "rise": -0.22
+  },
+  {
+   "at": "So-0.15",
+   "set": "meadow",
+   "view": "close",
+   "move": "drift"
+  },
+  {
+   "at": "One#2-0.15",
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "push",
+   "zoom": 1.08,
+   "shift": 0.75,
+   "rise": -0.1
+  },
+  {
+   "at": "Now-0.2",
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "push",
+   "zoom": 1.08,
+   "turn": -8,
+   "shift": 0.75,
+   "rise": -0.15
+  },
+  {
+   "at": "My#2-0.15",
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "drift",
+   "zoom": 1.08,
+   "shift": 0.75,
+   "rise": -0.15
+  },
+  {
+   "at": "That's-0.15",
+   "set": "meadow",
+   "view": "two",
+   "on": "lever",
+   "move": "orbit",
+   "amount": 0.4,
+   "zoom": 1.0,
+   "shift": 0.6,
+   "rise": -0.2
+  },
+  {
+   "at": "So#2-0.15",
+   "set": "meadow",
+   "view": "close",
+   "move": "push"
+  }
+ ],
+ "host": [
+  {
+   "at": 0,
+   "to": [
+    -4.4,
+    0.1
+   ]
+  },
+  {
+   "at": 0.05,
+   "to": [
+    -1.0,
+    0.25
+   ],
+   "dur": 1.9
+  },
+  {
+   "at": "And-0.15",
+   "cut": true,
+   "to": [
+    -1.0,
+    0.25
+   ],
+   "face": 0
+  },
+  {
+   "at": "Pushing-0.15",
+   "cut": true,
+   "to": [
+    0.18,
+    0.3
+   ],
+   "face": 84
+  },
+  {
+   "at": "Pulling-0.15",
+   "cut": true,
+   "to": [
+    2.82,
+    0.3
+   ],
+   "face": -86
+  },
+  {
+   "at": "So-0.15",
+   "cut": true,
+   "to": [
+    -1.0,
+    0.25
+   ],
+   "face": 0
+  },
+  {
+   "at": "One#2-0.15",
+   "cut": true,
+   "to": [
+    -3.0,
+    0.3
+   ],
+   "face": 30
+  },
+  {
+   "at": "Now-0.2",
+   "cut": true,
+   "to": [
+    -2.78,
+    0.3
+   ],
+   "face": 84
+  },
+  {
+   "at": "So#2-0.15",
+   "cut": true,
+   "to": [
+    -1.0,
+    0.25
+   ],
+   "face": 0
+  }
+ ],
+ "acts": [
+  {
+   "at": 0,
+   "mood": "happy"
+  },
+  {
+   "at": "rock",
+   "mood": "explain",
+   "aim": "lever:rock",
+   "grip": "open"
+  },
+  {
+   "at": "And-0.15",
+   "mood": "proud"
+  },
+  {
+   "at": "one",
+   "mood": "happy",
+   "set": {
+    "handL": [
+     0.35,
+     0.3,
+     0.55
+    ],
+    "gripL": "point",
+    "smile": 0.9
+   }
+  },
+  {
+   "at": "Pushing-0.15",
+   "mood": "worried",
+   "hold": "lever:push",
+   "grip": "open",
+   "spread": 0.2,
+   "set": {
+    "lean": 30,
+    "smile": -0.5,
+    "squint": 0.7,
+    "browTilt": -10,
+    "look": [
+     0,
+     0
+    ],
+    "squash": 0.18
+   },
+   "aim": "lever:rock",
+   "point": false
+  },
+  {
+   "at": "Pulling-0.15",
+   "mood": "worried",
+   "hold": "lever:pull",
+   "spread": 0.2,
+   "set": {
+    "lean": -24,
+    "smile": -0.6,
+    "squint": 0.8,
+    "browTilt": -8,
+    "squash": 0.22
+   },
+   "aim": "lever:rock",
+   "point": false
+  },
+  {
+   "at": "So-0.15",
+   "mood": "thinking"
+  },
+  {
+   "at": "trick",
+   "mood": "happy",
+   "set": {
+    "brow": 0.9
+   }
+  },
+  {
+   "at": "One#2-0.15",
+   "mood": "curious",
+   "aim": "lever",
+   "point": false,
+   "set": {
+    "smile": 0.5
+   }
+  },
+  {
+   "at": "stone",
+   "mood": "explain",
+   "aim": "lever:rock",
+   "grip": "open"
+  },
+  {
+   "at": "Now-0.2",
+   "mood": "happy",
+   "hold": "lever",
+   "aim": "lever",
+   "point": false,
+   "set": {
+    "lean": 6
+   }
+  },
+  {
+   "at": "push",
+   "mood": "happy",
+   "hold": "lever",
+   "aim": "lever",
+   "point": false,
+   "speed": 1.5,
+   "set": {
+    "lean": 27,
+    "squash": 0.46,
+    "smile": 0.5,
+    "squint": 0.4
+   }
+  },
+  {
+   "at": "goes",
+   "mood": "surprised",
+   "hold": "lever",
+   "aim": "lever:rock",
+   "point": false,
+   "set": {
+    "lean": 26,
+    "squash": 0.46,
+    "smile": 1
+   }
+  },
+  {
+   "at": "My#2-0.15",
+   "mood": "happy",
+   "hold": "lever",
+   "aim": "lever",
+   "point": false,
+   "set": {
+    "lean": 26,
+    "squash": 0.46
+   }
+  },
+  {
+   "at": "rock#2",
+   "mood": "curious",
+   "hold": "lever",
+   "aim": "lever:rock",
+   "point": false,
+   "set": {
+    "lean": 26,
+    "squash": 0.46,
+    "smile": 0.6
+   }
+  },
+  {
+   "at": "That's-0.15",
+   "mood": "proud",
+   "hold": "lever",
+   "hands": "R",
+   "set": {
+    "lean": 24,
+    "squash": 0.44,
+    "handL": [
+     0.42,
+     -0.42,
+     -0.1
+    ],
+    "gripL": "fist"
+   }
+  },
+  {
+   "at": "So#2-0.15",
+   "mood": "curious"
+  },
+  {
+   "at": "you",
+   "mood": "explain",
+   "set": {
+    "handL": [
+     0.25,
+     -0.05,
+     0.9
+    ],
+    "gripL": "point",
+    "smile": 0.8
+   }
+  },
+  {
+   "at": "end-1.3",
+   "mood": "wave"
+  }
+ ],
+ "props": [
+  {
+   "id": "lever",
+   "kind": "lever",
+   "at": 0,
+   "cutIn": true,
+   "where": [
+    0.55,
+    0.3
+   ],
+   "until": "So#2-0.15",
+   "play": [
+    [
+     "One#2-0.05",
+     0
+    ],
+    [
+     "plank",
+     0.2
+    ],
+    [
+     "underneath",
+     0.38
+    ],
+    [
+     "push-0.1",
+     0.42
+    ],
+    [
+     "up+0.15",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "sweep",
+   "kind": "sweep",
+   "at": "My#2-0.1",
+   "cutIn": true,
+   "until": "That's-0.15",
+   "where": [
+    0.55,
+    0.3
+   ],
+   "play": [
+    [
+     "My#2",
+     0
+    ],
+    [
+     "lot",
+     0.5
+    ],
+    [
+     "rock#2-0.1",
+     0.5
+    ],
+    [
+     "little",
+     1
+    ]
+   ]
+  }
+ ]
+}

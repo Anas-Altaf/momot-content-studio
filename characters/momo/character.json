@@ -15,10 +15,9 @@
   ],
   "catchphrase": "One branch at a time!",
   "voice": {
-    "id": "af_heart",
-    "lang": "en-us",
-    "speed": 0.88,
-    "pitch": 1.06
+    "sample": "voice.wav",
+    "speed": 1.0,
+    "seed": 7
   },
   "scale": 0.86,
   "speed": 2.6,

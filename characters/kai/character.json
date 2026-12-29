@@ -1,7 +1,7 @@
 {
   "name": "Kai",
   "kind": "boy",
-  "age": "about 10",
+  "age": "about 13",
   "role": "The builder. Tries things, gets them wrong, tries again.",
   "traits": [
     "eager",
@@ -14,10 +14,9 @@
   ],
   "catchphrase": "Let's try it!",
   "voice": {
-    "id": "am_puck",
-    "lang": "en-us",
-    "speed": 0.85,
-    "pitch": 1.24
+    "sample": "voice.wav",
+    "speed": 1.0,
+    "seed": 7
   },
   "scale": 1.0,
   "speed": 1.9,
@@ -27,5 +26,6 @@
     "how-to",
     "science",
     "technology"
-  ]
+  ],
+  "credit": "Based on the Ellie and Snow rigs (CC-BY) Blender Foundation, studio.blender.org"
 }

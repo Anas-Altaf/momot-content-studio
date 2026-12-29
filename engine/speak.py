@@ -31,6 +31,9 @@ while i < len(words):                                    # spread unmatched word
         for k in range(i, j): times[k] = (s + (e - s) * (k - i) / (j - i), s + (e - s) * (k - i + 1) / (j - i))
         i = j
     else: i += 1
+for ref, sec in E.get("pauses", []):                       # silence after a word, so a picture can speak: [["this.", 1.2]]
+    i = words.index(ref); x = times[i][1]; y = times[i + 1][0] if i + 1 < len(words) else end; w = np.abs(audio[int(x * sr):int(y * sr)]); q = int(.02 * sr); cut = int(x * sr) + (int(np.argmin(np.convolve(w, np.ones(q), "same"))) if len(w) > q else 0)
+    audio = np.concatenate([audio[:cut], np.zeros(int(sec * sr)), audio[cut:]]); times = [t if k <= i else (t[0] + sec, t[1] + sec) for k, t in enumerate(times)]; end += sec; sf.write(ep / "voice.wav", audio, sr); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
 subprocess.run(["node", ROOT / "engine/lipsync.mjs", pcm, text, ep / "_m.json"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 mouth = json.loads((ep / "_m.json").read_text()); (ep / "_m.json").unlink(); pcm.unlink()
 json.dump({"duration": round(end, 3), "words": [{"w": w, "s": round(float(t[0]), 3), "e": round(float(t[1]), 3)} for w, t in zip(words, times)], "mouth": mouth}, open(ep / "speech.json", "w"), indent=1)

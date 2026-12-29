@@ -16,7 +16,14 @@ The reference. How to think is in [CRAFT.md](CRAFT.md).
 Check frames, at chosen seconds:
 
 ```bash
-.studio/py/bin/python engine/stage.py episodes/meet-kai landscape --check 0.5,1.5,3
+.studio/py/bin/python engine/stage.py episodes/lift-a-rock landscape --check 0.5,1.5,3
+```
+
+A proof sheet shows chosen moments exactly as the viewer will see them, with art, labels and subtitles. Use it before every full
+render. It is saved as `proof-landscape.jpg` in the episode folder:
+
+```bash
+.studio/py/bin/python tools/proof.py episodes/lift-a-rock 1.6,4.1,5.9,7.5,11.3,14.6,18
 ```
 
 After changing the script or the performance, delete the episode's `frames-*` folder before rendering again. Subtitles,
@@ -27,7 +34,7 @@ format is rendered separately.
 
 ```json
 {
-  "theme": "canopy", "character": "kai", "title": "From seed to tree",
+  "theme": "canopy", "character": "kai", "title": "How a flower wakes up",
   "text": "The exact words to be spoken.",
   "lead": 0.5, "tail": 1.5, "captions": true,
   "shots":  [ { "at": 0, "set": "meadow", "view": "wide", "move": "push" },
@@ -42,6 +49,10 @@ format is rendered separately.
 
 **Moments.** Anything with `at` or `until` takes seconds (`2.5`), a spoken word (`"seed"`), its second use (`"seed#2"`), an
 offset (`"seed-0.2"`), or the end (`"end-1"`). Words keep everything in step when the voice changes.
+Capitals count: `"One"` is the word that starts a sentence, `"one"` the first small one. With `#2`, every use is counted.
+
+**Pauses.** `"pauses": [["this.", 1.3]]` adds 1.3 seconds of silence after a word, written exactly as in the text. Give the best image
+room to breathe.
 
 **Places on stage.** `far-left` `left` `center` `right` `far-right` `back-left` `back` `back-right` `front` `off-left`
 `off-right`, or exact `[x, y]`. Characters stand about 3 units tall; y grows away from the viewer.
@@ -55,7 +66,8 @@ offset (`"seed-0.2"`), or the end (`"end-1"`). Words keep everything in step whe
 | `move` | `drift` `push` `pull` `orbit` `pan` `crane`, with `amount` from 0 to about 1.5 |
 | `cut` | Leave out for a straight cut, or `leaves` for the leaf wipe (Canopy only) |
 | `on` | The prop to frame, for `two` and `prop` |
-| `shift` `rise` `zoom` | Small framing changes. `shift` 1.5 leaves room for a diagram on the right |
+| `shift` `rise` `zoom` | Small framing changes. `shift` 1.5 leaves room on the right; `rise` -0.2 lifts feet clear of the subtitles |
+| `turn` | Walk the camera round, in degrees |
 
 ### host
 
@@ -66,7 +78,8 @@ with a new shot.
 ### acts
 
 `mood` from the list in [CHARACTERS.md](CHARACTERS.md). `aim` a prop to look and point at it; add `"point": false` to only look.
-`hop: true` adds a hop. `set` adjusts single controls, described at the top of `engine/rig.py`.
+`hold` puts both hands on
+a prop and keeps them there while it moves; `"hands": "R"` uses one. A prop can offer parts: `"aim": "lever:rock"`. `hop: true` adds a hop. `set` adjusts single controls, described at the top of `engine/rig.py`.
 
 ### props
 
@@ -74,6 +87,8 @@ Props explain by changing. `play` lists moments and progress from 0 to 1.
 
 | `kind` | Shows | `options` |
 |---|---|---|
+| `lever` | A heavy rock lifted with a long plank. Parts: `rock`, `push`, `pull` | |
+| `sweep` | Two arrows comparing how far each end of the lever moves | |
 | `sprout` | A seed growing into a flower | `color` |
 | `bulb` | An idea lighting up | |
 | `bars` | A chart rising | `values` 0 to 1, `colors` |

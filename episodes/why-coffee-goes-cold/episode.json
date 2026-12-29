@@ -1,0 +1,504 @@
+{
+ "theme": "everyday",
+ "character": "ivy",
+ "title": "Why your coffee goes cold",
+ "lead": 0.45,
+ "tail": 1.7,
+ "captions": true,
+ "seed": 9,
+ "text": "Your coffee is trying to escape. Look closely. Tiny bits of water jump off the top, and each one carries away a little heat. That's steam. The hotter the cup, the faster they go. The sides leak too, just slower. So, what helps most? Not a thicker mug. A lid. With nowhere to go, the heat stays in. One small lid, one warm coffee.",
+ "shots": [
+  {
+   "at": 0,
+   "set": "cafe",
+   "view": "two",
+   "on": "mug",
+   "move": "push",
+   "zoom": 1.12,
+   "rise": -0.22
+  },
+  {
+   "at": "Look-0.15",
+   "set": "cafe",
+   "view": "two",
+   "on": "mug",
+   "move": "push",
+   "zoom": 1.0,
+   "rise": -0.24
+  },
+  {
+   "at": "each-0.1",
+   "set": "cafe",
+   "view": "two",
+   "on": "mug",
+   "move": "orbit",
+   "amount": 0.35,
+   "zoom": 0.9,
+   "shift": 0.2,
+   "rise": -0.1
+  },
+  {
+   "at": "steam-0.35",
+   "set": "cafe",
+   "view": "two",
+   "on": "mug",
+   "move": "drift",
+   "zoom": 0.72,
+   "rise": 0.5,
+   "shift": 0.1
+  },
+  {
+   "at": "hotter-0.25",
+   "set": "home",
+   "view": "two",
+   "on": "mug2",
+   "move": "push",
+   "zoom": 1.0,
+   "rise": -0.24
+  },
+  {
+   "at": "So-0.15",
+   "set": "home",
+   "view": "medium",
+   "move": "push"
+  },
+  {
+   "at": "Not-0.15",
+   "set": "hall",
+   "view": "two",
+   "on": "mug3",
+   "move": "push",
+   "zoom": 1.0,
+   "rise": -0.24
+  },
+  {
+   "at": "With-0.15",
+   "set": "hall",
+   "view": "two",
+   "on": "mug3",
+   "move": "orbit",
+   "amount": 0.35,
+   "zoom": 0.9,
+   "shift": 0.15,
+   "rise": -0.12
+  },
+  {
+   "at": "One#2-0.15",
+   "set": "lawn",
+   "view": "close",
+   "move": "push"
+  }
+ ],
+ "host": [
+  {
+   "at": 0,
+   "to": [
+    -3.1,
+    0.5
+   ]
+  },
+  {
+   "at": 0.05,
+   "to": [
+    -1.25,
+    0.1
+   ],
+   "dur": 1.3
+  },
+  {
+   "at": "hotter-0.25",
+   "cut": true,
+   "to": [
+    1.35,
+    0.1
+   ]
+  },
+  {
+   "at": "Not-0.15",
+   "cut": true,
+   "to": [
+    -1.3,
+    0.1
+   ]
+  },
+  {
+   "at": "One#2-0.15",
+   "cut": true,
+   "to": [
+    0,
+    0
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "at": 0,
+   "mood": "curious",
+   "aim": "mug",
+   "point": false
+  },
+  {
+   "at": "escape-0.2",
+   "mood": "surprised",
+   "aim": "mug",
+   "point": false,
+   "set": {
+    "smile": 0.4
+   }
+  },
+  {
+   "at": "Look",
+   "mood": "explain",
+   "aim": "mug"
+  },
+  {
+   "at": "jump",
+   "mood": "happy",
+   "aim": "mug",
+   "point": false,
+   "set": {
+    "brow": 0.9
+   }
+  },
+  {
+   "at": "carries",
+   "mood": "explain",
+   "aim": "mug",
+   "grip": "open"
+  },
+  {
+   "at": "That's",
+   "mood": "happy"
+  },
+  {
+   "at": "hotter-0.2",
+   "mood": "explain",
+   "aim": "mug2",
+   "grip": "open"
+  },
+  {
+   "at": "sides",
+   "mood": "curious",
+   "aim": "mug2",
+   "point": false
+  },
+  {
+   "at": "So-0.1",
+   "mood": "thinking"
+  },
+  {
+   "at": "Not-0.1",
+   "mood": "explain",
+   "aim": "mug3",
+   "grip": "open"
+  },
+  {
+   "at": "thicker",
+   "mood": "neutral",
+   "aim": "mug3",
+   "point": false,
+   "set": {
+    "smile": -0.1,
+    "tilt": -6,
+    "brow": 0.5
+   }
+  },
+  {
+   "at": "lid.-0.1",
+   "mood": "surprised",
+   "aim": "mug3",
+   "point": false,
+   "set": {
+    "smile": 0.9
+   }
+  },
+  {
+   "at": "With",
+   "mood": "happy",
+   "aim": "mug3",
+   "point": false
+  },
+  {
+   "at": "stays",
+   "mood": "present",
+   "aim": "mug3",
+   "grip": "open"
+  },
+  {
+   "at": "One#2-0.1",
+   "mood": "happy",
+   "set": {
+    "tilt": 5
+   }
+  },
+  {
+   "at": "warm",
+   "mood": "proud",
+   "set": {
+    "smile": 1
+   }
+  },
+  {
+   "at": "end-1.2",
+   "mood": "wave"
+  }
+ ],
+ "art": [
+  {
+   "id": "mug",
+   "file": "mug.svg",
+   "at": 0.15,
+   "until": "hotter-0.25",
+   "where": [
+    1.35,
+    0.1
+   ],
+   "height": 3.0,
+   "focus": 0.5,
+   "cutOut": true,
+   "steps": [
+    {
+     "show": [
+      "thick",
+      "lid",
+      "inside",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ],
+     "how": "fade",
+     "at": 0,
+     "dur": 0.01,
+     "to": 0
+    },
+    {
+     "show": [
+      "u1",
+      "u2",
+      "u3"
+     ],
+     "how": "rise",
+     "at": "escape-0.1",
+     "by": 190,
+     "dur": 0.9
+    },
+    {
+     "show": [
+      "u4",
+      "u5"
+     ],
+     "how": "rise",
+     "at": "bits",
+     "by": 250,
+     "dur": 1.0
+    },
+    {
+     "show": [
+      "u6",
+      "u7",
+      "u8"
+     ],
+     "how": "rise",
+     "at": "jump",
+     "by": 260,
+     "dur": 1.1
+    },
+    {
+     "show": [
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "u5",
+      "u6",
+      "u7",
+      "u8"
+     ],
+     "how": "float",
+     "at": "top",
+     "by": 12
+    },
+    {
+     "show": "heat2",
+     "how": "hide",
+     "at": "carries",
+     "dur": 1.3
+    },
+    {
+     "show": "embers",
+     "how": "hide",
+     "at": "heat",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "id": "mug2",
+   "file": "mug.svg",
+   "at": "hotter-0.25",
+   "until": "So-0.15",
+   "where": [
+    -1.35,
+    0.1
+   ],
+   "height": 3.0,
+   "focus": 0.5,
+   "enter": "none",
+   "cutOut": true,
+   "steps": [
+    {
+     "show": [
+      "thick",
+      "lid",
+      "inside"
+     ],
+     "how": "fade",
+     "at": 0,
+     "dur": 0.01,
+     "to": 0
+    },
+    {
+     "show": [
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "u5",
+      "u6",
+      "u7",
+      "u8"
+     ],
+     "how": "rise",
+     "at": "hotter",
+     "by": 260,
+     "dur": 0.45,
+     "each": 0.09
+    },
+    {
+     "show": [
+      "r1",
+      "r3"
+     ],
+     "how": "draw",
+     "at": "sides",
+     "dur": 0.9
+    },
+    {
+     "show": [
+      "r2",
+      "r4"
+     ],
+     "how": "draw",
+     "at": "leak",
+     "dur": 1.0
+    },
+    {
+     "show": "heat2",
+     "how": "hide",
+     "at": "slower",
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "id": "mug3",
+   "file": "mug.svg",
+   "at": "Not-0.15",
+   "until": "One#2-0.15",
+   "where": [
+    1.35,
+    0.1
+   ],
+   "height": 3.0,
+   "focus": 0.5,
+   "enter": "none",
+   "cutOut": true,
+   "steps": [
+    {
+     "show": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "u6",
+      "u7",
+      "u8"
+     ],
+     "how": "fade",
+     "at": 0,
+     "dur": 0.01,
+     "to": 0
+    },
+    {
+     "show": [
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "u5"
+     ],
+     "how": "float",
+     "at": 0,
+     "by": 14
+    },
+    {
+     "show": "thick",
+     "how": "pop",
+     "at": "thicker-0.1",
+     "dur": 0.4
+    },
+    {
+     "show": "thick",
+     "how": "hide",
+     "at": "lid.-0.45",
+     "dur": 0.25
+    },
+    {
+     "show": "lid",
+     "how": "fall",
+     "at": "lid.-0.1",
+     "by": 330,
+     "dur": 0.32,
+     "splash": false
+    },
+    {
+     "show": [
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "u5"
+     ],
+     "how": "hide",
+     "at": "lid.",
+     "dur": 0.2
+    },
+    {
+     "show": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+     ],
+     "how": "pop",
+     "at": "nowhere",
+     "dur": 0.35
+    },
+    {
+     "show": "inside",
+     "how": "float",
+     "at": "go",
+     "by": 7
+    },
+    {
+     "show": "heat2",
+     "how": "fade",
+     "at": "heat#2",
+     "dur": 0.6
+    }
+   ]
+  }
+ ]
+}

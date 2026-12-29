@@ -14,11 +14,9 @@
   ],
   "catchphrase": "Beep! Got it.",
   "voice": {
-    "id": "af_kore",
-    "lang": "en-us",
-    "speed": 0.92,
-    "pitch": 1.1,
-    "effect": "robot"
+    "sample": "voice.wav",
+    "speed": 1.0,
+    "seed": 7
   },
   "scale": 1.18,
   "speed": 2.2,

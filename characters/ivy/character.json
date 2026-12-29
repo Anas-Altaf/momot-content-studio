@@ -16,10 +16,9 @@
   ],
   "catchphrase": "Picture this!",
   "voice": {
-    "id": "af_bella",
-    "lang": "en-us",
-    "speed": 0.95,
-    "pitch": 1.12
+    "sample": "voice.wav",
+    "speed": 1.0,
+    "seed": 7
   },
   "scale": 0.98,
   "speed": 1.7,
@@ -31,5 +30,5 @@
     "places",
     "brands"
   ],
-  "credit": "Built on the Ellie rig (CC-BY) Blender Foundation, studio.blender.org"
+  "credit": "Based on the Ellie and Snow rigs (CC-BY) Blender Foundation, studio.blender.org"
 }

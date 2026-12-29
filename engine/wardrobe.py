@@ -103,7 +103,7 @@ class Dressed(Person):
         o.data.attributes.new("red", "FLOAT", "POINT").data.foreach_set("value", r.astype(np.float32))
     sole_z = .021; jean_ease = .004
     def bottoms(self, jeans="3C62A0", shoes=None, jeans_kw={}):
-        self.part("jeans", self.tex("snow-pants", jeans, .85, 1.0, sheen=.15, **jeans_kw)); o, v, W = self.layers["jeans"]; t = tri(self.bod.parts["jeans"][1], self.bod.parts["jeans"][2]); self.layers["jeans"] = (o, v + normals(v, t) * self.jean_ease * np.clip((self.bod.J["thighL"][2] + .02 - v[:, 2]) / .08, .2, 1)[:, None], W)
+        self.part("jeans", self.tex("snow-pants", jeans, .92, .45, sheen=.04, **jeans_kw)); o, v, W = self.layers["jeans"]; t = tri(self.bod.parts["jeans"][1], self.bod.parts["jeans"][2]); self.layers["jeans"] = (o, v + normals(v, t) * self.jean_ease * np.clip((self.bod.J["thighL"][2] + .02 - v[:, 2]) / .08, .2, 1)[:, None], W)
         m = self.tex("snow-shoes", shoes, None, 1.0) if shoes else self.tex("snow-shoes"); o = self.part("shoe", [m, mat("F7F5F0", .55)]); _, v, _ = self.layers["shoe"]; [setattr(f, "material_index", int(np.mean([v[i, 2] for i in f.vertices]) < self.sole_z)) for f in o.data.polygons]; self.part("sole", mat("F7F5F0", .55)); self.part("lace", mat("F7F5F0", .6))
     def backpack(self, colour, dark):
         """A soft pack on the back, with straps that lie on the cloth."""
