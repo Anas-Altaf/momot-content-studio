@@ -20,9 +20,10 @@
    "view": "two",
    "on": "lever",
    "move": "push",
-   "zoom": 1.06,
-   "shift": 0.55,
-   "rise": -0.12
+   "amount": 0.35,
+   "zoom": 1.12,
+   "shift": 0.45,
+   "rise": 0.02
   },
   {
    "at": "And-0.15",

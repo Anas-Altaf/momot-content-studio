@@ -76,6 +76,7 @@ acts = sorted(({**a, "t": when(a["at"])} for a in E["acts"]), key=lambda a: a["t
 for a in acts:
     if a["mood"] not in rig.MOODS: sys.exit(f"unknown mood '{a['mood']}'. Use one of: {', '.join(rig.MOODS)}")
     if isinstance(a.get("aim"), str) and a["aim"].split(":")[0] not in things and a["aim"] not in art: sys.exit(f"aim: no prop with id '{a['aim']}'")
+for a in acts: a["cut"] = "speed" not in a and any(l[7] == "cut" and l[0] > 0 and abs(l[0] - a["t"]) < .03 for l in legs)      # with a new shot the pose is already there
 def spot(x): n, _, part = x.partition(":"); o = things[n]["o"]; return o.parts[part](o) if part else o.point()             # "lever" or one part of it, "lever:rock"
 def target(a): x = a.get("aim"); return None if x is None else (art[x].point() if x in art else spot(x)) if isinstance(x, str) else Vector(x)
 mix = lambda a, b, k: tuple(mix(x, y, k) for x, y in zip(a, b)) if isinstance(a, (tuple, list)) else ((b if k > .4 else a) if isinstance(a, str) else a + (b - a) * k)
@@ -94,7 +95,7 @@ def acting(a):
 def blend(t, lag=0):
     p = acting(acts[0])
     for a in acts[1:]:
-        if t - lag > a["t"]: k = ease((t - lag - a["t"]) / a.get("speed", .40)); q = acting(a); p = {n: mix(p[n], q[n], k) for n in p}
+        if (t if a["cut"] else t - lag) >= a["t"]: k = 1 if a["cut"] else ease((t - lag - a["t"]) / a.get("speed", .40)); q = acting(a); p = {n: mix(p[n], q[n], k) for n in p}
     return p
 SHAPE = dict(A=(.0, 1), B=(.16, 1.06), C=(.42, 1.04), D=(.85, 1.0), E=(.50, .82), F=(.26, .58), G=(.12, 1.0), H=(.42, .96), X=(0, 1))
 def mouth(t):
@@ -221,6 +222,7 @@ for i, (t, dst) in enumerate(jobs):
     if dst.exists(): ready = False; continue
     a = time.time()
     if getattr(host, "runup", 0) and not (i and t - jobs[i - 1][0] < .1 and ready): host.t1 = None; [frame(max(0, t - k / 24)) for k in range(host.runup, 0, -1)]
+    if any(l[7] == "cut" and t - 1 / FPS < l[0] <= t for l in legs) and hasattr(host, "t1"): host.t1 = None                        # clothes settle afresh in a new shot
     ready = True; frame(t)
     if FILM:
         for n, (L, f) in falls.items(): [B.visible(o, n == live) for o in L]; f(t) if n == live else None
