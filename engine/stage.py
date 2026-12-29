@@ -1,11 +1,13 @@
 """The director. Turns an episode into frames: sets, shots, walking, acting, props and camera.
 
 usage: stage.py <episode_dir> [format] [--check t,t,t] [--plan] [--scale .6667] [--samples 8]
+  --draft  small and rough at 12 frames a second, to test a video quickly
   --check  renders only those seconds, small, as check-*.png        --plan  works out timing and positions, renders nothing
 Finished frames are skipped, so a stopped render continues. Delete frames-<format>/ after changing the performance."""
 import argparse, json, pathlib, random, re, sys, time
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.insert(0, str(HERE))
-P = argparse.ArgumentParser(); P.add_argument("ep"); P.add_argument("fmt", nargs="?", default="landscape"); P.add_argument("--check"); P.add_argument("--plan", action="store_true"); P.add_argument("--scale", type=float); P.add_argument("--samples", type=int, default=8); A = P.parse_args()
+P = argparse.ArgumentParser(); P.add_argument("ep"); P.add_argument("fmt", nargs="?", default="landscape"); P.add_argument("--check"); P.add_argument("--plan", action="store_true"); P.add_argument("--scale", type=float); P.add_argument("--samples", type=int, default=8); P.add_argument("--draft", action="store_true"); A = P.parse_args()
+if A.draft: A.scale, A.samples = A.scale or .3, 4
 ep = pathlib.Path(A.ep).resolve(); E = json.loads((ep / "episode.json").read_text()); S = json.loads((ep / "speech.json").read_text())
 import base as B; theme = ROOT / "themes" / E["theme"]; T = B.use_theme(theme); sys.path.insert(1, str(theme))
 import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -16,7 +18,7 @@ else: import sets
 from base import Vector, clamp, cos, pi, rad, sin, smooth
 import math
 
-FPS, STEP = T["motion"]["fps"], T["motion"].get("characterStep", 1); W, H = T["formats"][A.fmt]["size"]; tall = H > W; squeeze = T["formats"][A.fmt].get("squeeze", 1)
+FPS, STEP = T["motion"]["fps"], 2 if A.draft else T["motion"].get("characterStep", 1); W, H = T["formats"][A.fmt]["size"]; tall = H > W; squeeze = T["formats"][A.fmt].get("squeeze", 1)
 lead = E.get("lead", .4); dur = lead + S["duration"] + E.get("tail", 1.0); N = round(dur * FPS); norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
 
 def when(x):
@@ -172,7 +174,7 @@ def plan():
 sc_ = bpy.context.scene; r = sc_.render; c = sc_.cycles; big = A.scale or (.36 if A.check else T.get("renderScale", .6667)); r.engine = "CYCLES"; c.samples = A.samples; c.use_denoising = True; c.denoising_quality = "FAST"; c.denoising_prefilter = "FAST"; c.use_light_tree = False; c.use_adaptive_sampling = False
 c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; r.use_persistent_data = True; sc_.cycles_curves.shape = "RIBBONS"; r.resolution_x = round(W * big / 2) * 2; r.resolution_y = round(H * big / 2) * 2; r.image_settings.compression = 20
 sc_.view_settings.view_transform = "AgX"; sc_.view_settings.look = "AgX - Medium High Contrast" if FILM else "AgX - Punchy"; sc_.view_settings.exposure = T.get("exposure", .4)
-if FILM: r.film_transparent = True; r.image_settings.color_mode = "RGBA"; c.max_bounces = 4; c.diffuse_bounces = 2; c.samples = max(A.samples, 12)
+if FILM: r.film_transparent = True; r.image_settings.color_mode = "RGBA"; c.max_bounces = 4; c.diffuse_bounces = 2; c.samples = 5 if A.draft else max(A.samples, 12)
 def blossom(n, seed=5):
     """A few real-coloured leaves drifting down through the scene."""
     q = random.Random(seed); L = [B.leaf("fall", q.uniform(.11, .17), .045, q.uniform(.6, 1.6), B.mat(q.choice(["D9952B", "C9772A", "B9A23A", "E0B23C"]), .6)) for _ in range(n)]; K = [(q.uniform(-5, 5), q.uniform(-3.2, 5), q.uniform(0, 7), q.uniform(.45, .8), q.uniform(0, 6)) for _ in L]
@@ -191,12 +193,12 @@ def finish(cg, dst, t, W_, H_):
 plan(); print(f"{E['character']}: {dur:.2f}s, {N // STEP} frames, {len(shots)} shots, {len(things)} props", flush=True)
 if A.plan: sys.exit()
 if A.check: jobs = [(float(x), ep / f"check-{A.fmt}-{i:02d}.png") for i, x in enumerate(A.check.split(","))]; [q.unlink() for q in ep.glob(f"check-{A.fmt}-*.png")]
-else: out = ep / f"frames-{A.fmt}"; out.mkdir(exist_ok=True); jobs = [((f - 1) / FPS, out / f"f{f:05d}.png") for f in range(1, N + 1, STEP)]
+else: out = ep / f"frames-{A.fmt}{'-draft' if A.draft else ''}"; out.mkdir(exist_ok=True); jobs = [((f - 1) / FPS, out / f"f{f:05d}.png") for f in range(1, N + 1, STEP)]
 for i, (t, dst) in enumerate(jobs):
     if dst.exists(): continue
     a = time.time(); frame(t)
     if FILM:
         for n, (L, f) in falls.items(): [B.visible(o, n == live) for o in L]; f(t) if n == live else None
-        tmp = ep / f"_cg-{A.fmt}.png"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); q = .5 if A.check else 1; finish(tmp, dst, t, int(W * q), int(H * q)); tmp.unlink()
+        tmp = ep / f"_cg-{A.fmt}.png"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); q = .5 if A.check or A.draft else 1; finish(tmp, dst, t, int(W * q), int(H * q)); tmp.unlink()
     else: r.filepath = str(dst); bpy.ops.render.render(write_still=True)
     print(f"RESULT {i + 1}/{len(jobs)} {time.time() - a:.1f}s", flush=True)

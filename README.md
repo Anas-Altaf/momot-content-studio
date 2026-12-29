@@ -13,6 +13,7 @@ No paid services and no image or video generation models.
 
 | Read | For |
 |---|---|
+| [docs/RUN_ON_YOUR_COMPUTER.md](docs/RUN_ON_YOUR_COMPUTER.md) | **Installing it and testing both themes** |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | Making a video, and everything a script file can say |
 | [docs/CHARACTERS.md](docs/CHARACTERS.md) | Meeting the cast, choosing a persona, adding one |
 | [docs/THEMES.md](docs/THEMES.md) | What a theme is and how to add one |
