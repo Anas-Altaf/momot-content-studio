@@ -116,9 +116,9 @@ if E.get("captions", True):
 # ---------- leaf wipe
 def wipe(n, t):
     L = "M0 0C-60-40-60-150 0-230C60-150 60-40 0 0Z"; h = ""
-    for k, (col, lag, wd) in enumerate((("leafLight", -.07, 1.0), ("leaf", 0, 1.12), ("leafDeep", .05, 1.0))):
+    for k, (col, lag, wd) in enumerate((("leafLight", -.05, 1.0), ("leaf", 0, 1.12), ("leafDeep", .03, 1.0))):
         w = W * wd + 300 * u; m = 9 if tall else 6; e = "".join(f'<path d="{L}" transform="translate({x:.0f} {H * (j + .5) / m:.0f}) rotate({r + (12 if j % 2 else -10)}) scale({1.25 * u * (1.5 if tall else 1.35):.2f})"/>' for j in range(m) for x, r in ((40 * u, -90), (w - 40 * u, 90)))
-        h += f'<svg id="x{n}{k}" class="wipe" width="{w:.0f}" height="{H}" viewBox="0 0 {w:.0f} {H}" fill="{C[col]}"><rect x="{30 * u:.0f}" width="{w - 60 * u:.0f}" height="{H}"/>{e}</svg>'; c = (W - w) / 2; d = W + 420 * u; js.append(f'tl.fromTo("#x{n}{k}",{{x:{c - d - 120 * u:.0f}}},{{x:{c:.0f},duration:.34,ease:"power2.out"}},{t - .36 + lag:.3f});tl.to("#x{n}{k}",{{x:{c + d + 120 * u:.0f},duration:.36,ease:"power2.in"}},{t + .02 + lag:.3f});')
+        h += f'<svg id="x{n}{k}" class="wipe" width="{w:.0f}" height="{H}" viewBox="0 0 {w:.0f} {H}" fill="{C[col]}"><rect x="{30 * u:.0f}" width="{w - 60 * u:.0f}" height="{H}"/>{e}</svg>'; c = (W - w) / 2; d = W + 420 * u; js.append(f'tl.fromTo("#x{n}{k}",{{x:{c - d - 120 * u:.0f}}},{{x:{c:.0f},duration:.27,ease:"power1.out"}},{t - .28 + lag:.3f});tl.to("#x{n}{k}",{{x:{c + d + 120 * u:.0f},duration:.27,ease:"power1.in"}},{t + .01 + lag:.3f});')
     a = max(0, t - .5); body.append(f'<div id="x{n}" class="clip wipes" data-start="{a:.3f}" data-duration="{t + .6 - a:.3f}" data-track-index="2" data-layout-allow-overflow data-layout-allow-occlusion>{h}</div>')
 for n, (t, k) in enumerate(P["cuts"]):
     if k == "leaves": wipe(n, t)

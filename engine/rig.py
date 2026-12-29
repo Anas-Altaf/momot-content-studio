@@ -42,8 +42,12 @@ class Hand:
         self.sets["point"] = [fing(ys[0], 1.25, 0)] + fist(ys[1:]) + [thumb(1)]; self.sets["fist"] = fist(ys) + [thumb(1)]
     def set(self, at, d, grip):
         z = -Vector(d).normalized(); y = Vector((0, 1, .35)); y = (y - z * y.dot(z)).normalized(); x = y.cross(z); M = Matrix((x, y, z)).transposed(); self.e.location = at; self.e.rotation_quaternion = M.to_quaternion()
-        for g, os in self.sets.items():
-            for o in os: visible(o, g == grip)
+        if not hasattr(self, "holders"):
+            self.holders = {}
+            for g, os in self.sets.items():
+                h = empty("grip", (0, 0, 0), self.e); self.holders[g] = h
+                for o in os: o.parent = h
+        for g, h in self.holders.items(): h.scale = (1, 1, 1) if g == grip else (1e-4,) * 3      # shrunk, never hidden: the renderer loses the size of parts it unhides
 
 
 class Persona:
