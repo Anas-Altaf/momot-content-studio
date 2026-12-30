@@ -5,8 +5,8 @@ technology, system design, everyday machines, science, study concepts, money. A 
 
 How to make a video is in [CRAFT.md](../../docs/CRAFT.md). This guide replaces its steps 2 and 4 to 6.
 
-> **This theme has no palette, no icons and no layouts, on purpose. You invent them for every title.** The three example films
-> look like they came from different studios. Yours must look like a fourth. If a viewer could swap the pictures of two Signal
+> **This theme has no palette, no icons and no layouts, on purpose. You invent them for every title.** The four example films
+> look like they came from different studios. Yours must look like a fifth. If a viewer could swap the pictures of two Signal
 > films, both have failed.
 
 | Film | Its idea | Its look | Where the look came from |
@@ -14,6 +14,7 @@ How to make a video is in [CRAFT.md](../../docs/CRAFT.md). This guide replaces i
 | [Why websites crash](../../episodes/why-websites-crash/direction.md) | Stress is heat | Dark isometric islands; one scale from mint to ember | Machines overheat |
 | [How your phone finds you](../../episodes/how-your-phone-finds-you/direction.md) | A delay is a distance | A printed atlas: paper, ink, one red, serif italics | The subject is a map |
 | [Why a small habit wins](../../episodes/small-habit/direction.md) (vertical) | A habit is a stitch a day | Embroidery on marigold cotton | A stitched cloth is a habit you can hold |
+| [What is an API?](../../episodes/what-is-an-api/direction.md) | An API is a window with rules | A pink cinema front, seen flat like a doll's house | Everybody has stood at a box office |
 
 ## 1. Find the machine
 
