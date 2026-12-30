@@ -1,13 +1,23 @@
 # Signal
 
-**Ideas in motion.** No presenter, no 3D software, no fixed look. Shapes, light, type and movement explain how things work:
+**Ideas in motion.** No presenter, no 3D software. Shapes, light, type and movement explain how things work:
 technology, system design, everyday machines, science, study concepts, money. A narrator tells it; the picture proves it.
 
 How to make a video is in [CRAFT.md](../../docs/CRAFT.md). This guide replaces its steps 2 and 4 to 6.
 
-> **This theme has no palette, no icons and no layouts, on purpose. You invent them for every title.** The four example films
-> look like they came from different studios. Yours must look like a fifth. If a viewer could swap the pictures of two Signal
-> films, both have failed.
+## 0. First, the sub-theme
+
+Signal has fixed looks, called **sub-themes**, and one way of inventing a look, called **auto-subtheme**. Everything is in
+[subthemes](subthemes/README.md).
+
+| Sub-theme | Use |
+|---|---|
+| [tech-world](subthemes/tech-world/LOOK.md) · [paper-atlas](subthemes/paper-atlas/LOOK.md) · [pop-theatre](subthemes/pop-theatre/LOOK.md) · [soft-craft](subthemes/soft-craft/LOOK.md) | When it is named, or the series already has it. **Same icons, same interface, same type, same movement, same sound, every time.** Read its `LOOK.md`, look at its sheet, draw with its kit, and skip step 2 |
+| **auto-subtheme** | When nothing is named. Invent the look with step 2. It must resemble none of the sub-themes and none of the earlier films |
+
+![The same scene in every sub-theme](subthemes/overview.jpg)
+
+These four films were made with `auto-subtheme`, and each became the parent of a sub-theme:
 
 | Film | Its idea | Its look | Where the look came from |
 |---|---|---|---|
@@ -31,7 +41,7 @@ If you cannot name what moves, you have a topic, not a film.
 An object, a plant or an animal may be the hero when it **is** the machine, like the snail whose shell is the habit. It works; it does
 not talk, present or act.
 
-## 2. Invent the look
+## 2. Invent the look (auto-subtheme only)
 
 Do this in order. Each choice needs a *because* that mentions the topic. "Because it looks good" is not one. Write them in
 `episodes/<name>/direction.md`.
@@ -51,7 +61,8 @@ Do this in order. Each choice needs a *because* that mentions the topic. "Becaus
 Then test the direction:
 
 - [ ] Cover the text. Can you still tell the topic from one frame?
-- [ ] Read the `direction.md` of the last three Signal films. At least **five** of the nine rows must be clearly different.
+- [ ] Read the `direction.md` of the last three Signal films and the sheets of the sub-themes. At least **five** of the nine rows must be
+  clearly different from each.
 - [ ] Is it the first look any model would produce for this title? Then take the second or third.
 
 **Looks that come out by default. Do not use them:** purple to blue gradients; glass cards; neon grid on black; glowing brain,
@@ -96,7 +107,8 @@ stands on it; a little grain. Use two or three of these with conviction, not all
 
 ## 5. Draw it
 
-- **Draw for this film.** Start from the silhouette. Give it three tones and one detail that shows you know the subject: the
+- **In a sub-theme, use the kit** for everything it has, and draw only the hero of this film. Match its hand exactly.
+- **In auto-subtheme, draw for this film.** Start from the silhouette. Give it three tones and one detail that shows you know the subject: the
   antennas under the satellite, the vents on the server, butter on the pancakes.
 - **An icon must do something.** If it only stands there next to its name, it is decoration. Remove it.
 - **Make it specific.** Not "a website" but Grandma's Pancakes. Not "a location" but a café in Lisbon. Specific is memorable and
@@ -119,7 +131,8 @@ stands on it; a little grain. Use two or three of these with conviction, not all
 Write for them as in [CRAFT.md](../../docs/CRAFT.md), step 3. Explain a technical word by what it does, in the same breath: "A load
 balancer stands at the door, and shares the crowd." About 2.5 words a second. The last line gives the viewer something to repeat.
 
-**Compose for this film.** Key, tempo and instruments follow the material: dry plucks and marimba for paper, pulse and bass for
+**In a sub-theme** the band, the ordinary sounds and the narrator are given; you write chords, tempo within 10% and `energy`.
+**In auto-subtheme, compose for this film.** Key, tempo and instruments follow the material: dry plucks and marimba for paper, pulse and bass for
 machines. Follow the story with `energy`: thin at the start, full at the turn, **nothing** at the crash. Effects belong to things
 seen on screen, quieter than you think, placed left and right where they happen.
 
@@ -156,6 +169,6 @@ Work in this order. It is fast, so go round it several times:
 - [ ] Labels name things; they never repeat the narrator
 - [ ] There is one moment of complete stillness and one that makes people smile
 - [ ] The end answers the beginning
-- [ ] Nothing was reused from another film except the kit
+- [ ] In a sub-theme: side by side with its sheet and its last film, it looks like the same hand. In auto-subtheme: it looks like no other
 
-Everything in the examples is there to show **how to think**. Copy no palette, no scene, no layout and no joke from them.
+Everything in the examples is there to show **how to think**. Never copy a scene, a story or a joke from them.

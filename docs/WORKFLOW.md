@@ -137,7 +137,7 @@ How to think is in [Signal's guide](../themes/signal/THEME.md). An episode holds
 | File | Holds |
 |---|---|
 | `direction.md` | The invented look, with reasons and sources. Write it before drawing |
-| `episode.json` | Words, narrator, fonts, libraries, music |
+| `episode.json` | Words, narrator, `subtheme`, music energy. With `auto-subtheme` also fonts, libraries and the whole band |
 | `film.html` | The film: a `<style>`, any markup, and a `<script>` |
 | `assets/` | Optional files, reached as `assets/...` |
 
@@ -161,6 +161,12 @@ Fonts and libraries are npm packages, fetched the first time they are used. In C
 | Draft with sound | `tools/make.sh episodes/<name> landscape draft` |
 | Final film | `tools/make.sh episodes/<name> landscape render` |
 | Only the sound or export again | `tools/make.sh episodes/<name> landscape finish` |
+
+### Sub-themes
+
+`"subtheme": "tech-world"` loads a fixed look: `S.look` draws with it. Tools and rules:
+[subthemes](../themes/signal/subthemes/README.md). Leave it out, or write `auto-subtheme`, to bring your own look. After changing a kit or
+adding an icon, redraw the pictures: `tools/subtheme-sheet.sh <name>`.
 
 ### The kit
 

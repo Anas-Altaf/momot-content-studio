@@ -1,0 +1,4 @@
+body { background: #F7D3C8; font-family: "Jost Variable"; }
+#subs p { left: 50%; bottom: 40px; transform: translateX(-50%); white-space: nowrap; font: 500 38px "Jost Variable"; letter-spacing: .01em; color: #FFF3DA; background: #4B1228; padding: 9px 30px 12px; border-radius: 3px; box-shadow: inset 0 0 0 2px #4B1228, inset 0 0 0 4px #F0B7AC55; }
+#subs .now { color: #FFE3A1; }
+.vertical #subs p { bottom: 330px; font-size: 54px; }

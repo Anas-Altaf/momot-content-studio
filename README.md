@@ -11,7 +11,7 @@ persona, writes the story, draws the objects, directs, renders, checks and deliv
 
 ![Canopy cast](themes/canopy/previews/cast.jpg)
 
-![Three Signal films, three different worlds](themes/signal/previews/films.jpg)
+![The same scene in every Signal sub-theme](themes/signal/subthemes/overview.jpg)
 
 | Read | For |
 |---|---|

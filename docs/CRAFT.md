@@ -39,7 +39,7 @@ Write these five lines before anything else:
 | About real life, places, people, products, brands, business, habits | [Everyday](../themes/everyday/THEME.md) |
 | How something works: technology, system design, science, study concepts, numbers. No character needed | [Signal](../themes/signal/THEME.md) |
 
-**Signal works differently.** It has no persona and no fixed look: follow its guide for steps 2 and 4 to 6, and this page for the
+**Signal works differently.** It has no persona. Its sub-theme decides the look: follow its guide for steps 2 and 4 to 6, and this page for the
 rest. Its brief, storyboard and look all go in `direction.md`.
 
 Pick the persona whose `role` in `character.json` fits the idea, and write in the way they `speak`. One persona per video.

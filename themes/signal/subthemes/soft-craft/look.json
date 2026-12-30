@@ -1,0 +1,82 @@
+{
+ "name": "soft-craft",
+ "fonts": [
+  "@fontsource-variable/gabarito"
+ ],
+ "narrator": "ellis",
+ "music": {
+  "bpm": 116,
+  "chords": [
+   "Amaj7",
+   "F#m7",
+   "Dmaj7",
+   "E6"
+  ],
+  "bars": 1,
+  "room": 0.22,
+  "swing": 0.12,
+  "pump": 0.15,
+  "layers": [
+   {
+    "play": "pluck",
+    "level": 0.4,
+    "steps": "x..x..x.x..x.x..",
+    "notes": "arp",
+    "octave": 4,
+    "spread": 0.35,
+    "from": 0.2
+   },
+   {
+    "play": "keys",
+    "level": 0.2,
+    "steps": "X.....x.........",
+    "notes": "chord",
+    "octave": 4,
+    "from": 0.3
+   },
+   {
+    "play": "clock",
+    "level": 0.12,
+    "steps": "x.x.x.x.x.x.x.x.",
+    "from": 0.4,
+    "pan": 0.2
+   },
+   {
+    "play": "bass",
+    "level": 0.42,
+    "steps": "X.....x...x.....",
+    "octave": 2,
+    "from": 0.42,
+    "hold": 2
+   },
+   {
+    "play": "shaker",
+    "level": 0.16,
+    "steps": "x.xxx.xxx.xxx.xx",
+    "from": 0.55,
+    "pan": -0.2
+   },
+   {
+    "play": "kick",
+    "level": 0.45,
+    "steps": "X.......X.......",
+    "from": 0.58
+   },
+   {
+    "play": "pluck",
+    "level": 0.24,
+    "steps": "x.xxx.x.x.xxx.x.",
+    "notes": "wander",
+    "octave": 5,
+    "spread": 0.6,
+    "from": 0.7
+   },
+   {
+    "play": "strings",
+    "level": 0.26,
+    "octave": 3,
+    "from": 0.72
+   }
+  ]
+ }
+}

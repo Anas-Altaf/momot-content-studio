@@ -1,0 +1,4 @@
+body { background: #F0A92B; font-family: "Gabarito Variable"; }
+#subs p { left: 50%; bottom: 44px; transform: translateX(-50%); white-space: nowrap; font: 620 44px "Gabarito Variable"; color: #3A1638; text-shadow: 0 0 14px #F3B23C, 0 0 14px #F3B23C, 0 0 30px #F3B23C; }
+#subs .now { color: #B80F52; }
+.vertical #subs p { bottom: 325px; font-size: 64px; }

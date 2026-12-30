@@ -1,0 +1,7 @@
+{
+ "name": "paper-atlas",
+ "fonts": ["@fontsource-variable/newsreader", "@fontsource-variable/newsreader/wght-italic.css", "@fontsource-variable/familjen-grotesk", "@fontsource-variable/caveat", "@fontsource/cutive-mono"],
+ "narrator": "ellis",
+ "music": { "bpm": 76, "chords": ["Gmaj9", "Em9", "Cmaj9", "D6"], "room": 0.5, "roomSize": 3.0, "pump": 0, "swing": 0.08,
+  "layers": [ {"play":"strings","level":0.26,"octave":3,"from":0.4}, {"play":"pad","level":0.30,"octave":3}, {"play":"pluck","level":0.30,"steps":"x..x..x...x.x...","notes":"arp","octave":4,"spread":0.4,"from":0.28}, {"play":"marimba","level":0.24,"steps":"..x...x..x....x.","notes":"wander","octave":5,"spread":0.55,"from":0.5}, {"play":"bass","level":0.36,"steps":"X.........x.....","octave":2,"from":0.44,"hold":6}, {"play":"bell","level":0.10,"steps":"X...............x...............","notes":"top","octave":5,"from":0.22}, {"play":"shaker","level":0.10,"steps":"x.x.x.xxx.x.x.x.","from":0.62,"pan":0.3}, {"play":"rim","level":0.10,"steps":"....x.......x..x","from":0.68,"pan":-0.25} ] }
+}

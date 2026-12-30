@@ -19,7 +19,7 @@ instead of a look, so its `theme.json` has no colours, fonts or places.
 |---|---|---|
 | [Canopy](../themes/canopy/THEME.md) | Storybook 3D: nature and a treehouse workshop | v2.0.0, approved 30 December 2026 |
 | [Everyday](../themes/everyday/THEME.md) | Film-quality characters in real photographed places | v1.0.0, approved 30 December 2026 |
-| [Signal](../themes/signal/THEME.md) | Motion graphics that explain. No characters; every film invents its own look | v1.0.0, approved 30 December 2026 |
+| [Signal](../themes/signal/THEME.md) | Motion graphics that explain. No characters. Four fixed [sub-themes](../themes/signal/subthemes/README.md), or a new look with auto-subtheme | v1.0.0, approved 30 December 2026 |
 
 ## Adding a theme
 
