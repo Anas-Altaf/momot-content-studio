@@ -175,7 +175,7 @@ transitions in CSS. Everything is in `engine/motion/kit.js`, with comments.
 
 | Tool | Does |
 |---|---|
-| `S.at("word")` `S.after("word")` | The second a word starts or ends. Also `"word+0.3"`, `"end-1"`, and `"one#4"`: the fourth use, counting *One* and *one* alike |
+| `S.at("word")` `S.after("word")` | The second a word starts or ends. Also `"word+0.3"`, `"end-1"`, and `"one#4"`: the fourth use, counting *One* and *one* alike. Check with `cues-<format>.json` when a word is common, like *and* |
 | `S.tl` | The GSAP timeline: `S.tl.to(thing, { x: 5, duration: 1 }, S.at("word"))`. `thing` may be a plain object |
 | `S.frame(t => ...)` | Draw one frame |
 | `S.canvas()` `S.svg()` | A surface the size of the film (`S.W`, `S.H`; `S.tall` for vertical) |

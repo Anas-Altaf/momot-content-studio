@@ -32,8 +32,10 @@ while i < len(words):                                    # spread unmatched word
         for k in range(i, j): times[k] = (s + (e - s) * (k - i) / (j - i), s + (e - s) * (k - i + 1) / (j - i))
         i = j
     else: i += 1
-for ref, sec in E.get("pauses", []):                       # silence after a word, so a picture can speak: [["this.", 1.2]]
-    i = words.index(ref); x = times[i][1]; y = times[i + 1][0] if i + 1 < len(words) else end; w = np.abs(audio[int(x * sr):int(y * sr)]); q = int(.02 * sr); cut = int(x * sr) + (int(np.argmin(np.convolve(w, np.ones(q), "same"))) if len(w) > q else 0)
+for ref, sec in E.get("pauses", []):                       # silence after a word, so a picture can speak: [["this.", 1.2]], or [["name.#2", 1.2]] for the second "name."
+    ref, _, nth = ref.partition("#"); hits = [k for k, w in enumerate(words) if w == ref]; n = int(nth or 1)
+    if len(hits) < n: sys.exit(f"pauses: '{ref}' is spoken {len(hits)} times, not {n}. Write the word with its full stop or comma, as in the text")
+    i = hits[n - 1]; x = times[i][1]; y = times[i + 1][0] if i + 1 < len(words) else end; w = np.abs(audio[int(x * sr):int(y * sr)]); q = int(.02 * sr); cut = int(x * sr) + (int(np.argmin(np.convolve(w, np.ones(q), "same"))) if len(w) > q else 0)
     audio = np.concatenate([audio[:cut], np.zeros(int(sec * sr)), audio[cut:]]); times = [t if k <= i else (t[0] + sec, t[1] + sec) for k, t in enumerate(times)]; end += sec; sf.write(ep / "voice.wav", audio, sr); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
 mouth = []
 if "character" in E:                                       # only a face needs lip sync

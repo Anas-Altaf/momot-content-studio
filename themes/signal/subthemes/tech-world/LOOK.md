@@ -1,7 +1,8 @@
 # tech-world
 
 **Quiet, precise, alive.** Small machines on dark floating islands, seen from above at one angle. Minimal icons on standing tiles. The
-light tells you how the system feels. Born in *Why websites crash*.
+light tells you how the system feels. Born in *Why websites crash*. The first film
+made with the kit is [What happens when you type a web address?](../../../../episodes/type-a-web-address/direction.md): a new story, the same hand.
 
 ![Sheet](sheet.jpg)
 
@@ -16,13 +17,26 @@ light tells you how the system feels. Born in *Why websites crash*.
 | Sound | Relays, blips, low hums, a pulse with bass. Narrator Mara unless asked otherwise |
 
 **Coordinates are floor units**, not pixels: x runs down to the right, y down to the left, a server is 2 wide. `L.go(x, y, z, zoom, when)`
-looks at a spot; zoom 1 shows about 20 units, 2 is close. Keep the way of travel along x: it reads from left to right.
+looks at a spot. Keep the way of travel along x: it reads from left to right.
+
+| Zoom | Shows about | Smallest floor text |
+|---|---|---|
+| 0.5 | A whole world of islands | 1.1 |
+| 1 | 20 units along x | 0.6 |
+| 1.4 | A row of 12 units | 0.4 |
+| 2 | One machine or one window | 0.3 |
+
+A window 3 units tall fits the frame if the camera looks at z 1.5 or higher. Between islands, build a bridge (`L.island`, 1.4 wide) or lay
+a `L.link`; never let a light fly through the dark.
 
 **Its own parts:** `L.island` `L.server(x, y, {heat, work})` `L.database` `L.phone` `L.heat(0..1)` `L.disk`, and `L.put(depth, fn)`
-for anything you draw yourself (depth is x + y).
+for anything you draw yourself. Depth is x + y; add 0.3 for something that stands, and use a large negative depth for things that lie flat, so
+everything standing is drawn in front of them. `L.slab` is a standing panel with your own face.
 
 **Belongs here:** a request followed through a system; a real queue; an island growing when a part is added; a zoom from one tile to the
 whole network. **Does not:** people as characters, paper textures, bright or white grounds, purple, floating screens without a floor.
 
+**Inside a window** a web page may have its own two or three colours, as real pages do: warm, muted, never purple.
+
 **Watch for:** labels hidden behind tall things (put them in front, at higher y); islands cut by the frame without reason; more than three
-tiles `on` at once.
+tiles `on` at once; a window or a word cut by the top of the frame when the camera comes to rest.

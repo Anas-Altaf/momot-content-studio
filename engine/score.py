@@ -66,7 +66,7 @@ def chord(s):
     r = NOTE[m[1]] + {"#": 1, "b": -1, "": 0}[m[2]]; b = NOTE[low[0]] + {"#": 1, "b": -1}.get(low[1:2], 0) if low else r; return r % 12, [r % 12 + i for i in KIND[m[3]]], b % 12
 
 LK = ROOT / "themes" / E["theme"] / "subthemes" / E.get("subtheme", "auto-subtheme") / "look.json"; MU = E.get("music") or {}; MU = {**json.loads(LK.read_text()).get("music", {}), **MU} if LK.exists() else MU          # a sub-theme brings its own band; the film brings the energy
- M = Bus(); W = Bus()
+M = Bus(); W = Bus()
 if MU:
     beat = 60 / MU["bpm"]; bar = 4 * beat * MU.get("bars", 1); C = [chord(x) for x in MU["chords"]]; ks = sorted((when(a), b) for a, b in MU.get("energy", [[0, 1]])); energy = lambda t: float(np.interp(t, [k[0] for k in ks], [k[1] for k in ks])); off = when(MU.get("start", 0)); duck = np.ones(N + SR * 6)
     for L in MU["layers"]:

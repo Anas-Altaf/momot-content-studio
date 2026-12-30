@@ -43,7 +43,8 @@ Every kit has the same tools under the same names; the list is at the top of `ba
 4. **Need something the kit lacks?** Draw it so it could have been there from the start: same light, same corners, same line, same shadow,
    same three tones. If a second film could use it, add it to the kit: an icon to `icons.js`, a part to every `look.js`. Then redraw the
    sheets with `tools/subtheme-sheet.sh <name>`.
-5. **Do not call `S.canvas` or `S.grain`.** The kit has done it. Move `L.cam`, not a camera of your own.
+5. **Do not call `S.canvas` or `S.grain`.** The kit has done it. Move `L.cam` (`L.cam.to`, or `L.go` in tech-world) on the
+   timeline: a change made inside `L.frame` comes one step too late.
 6. **Compare before you finish.** Put your sheet of moments beside `sheet.jpg` and beside the last film in the same sub-theme. If you can
    tell which one is new, something is wrong.
 

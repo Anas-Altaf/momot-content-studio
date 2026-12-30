@@ -19,9 +19,9 @@ deliver() { # join picture and sound, then report length and loudness
 LOOK="$("$PY" -c "import json,sys;E=json.load(open(sys.argv[2]+'/episode.json'));print(json.load(open(sys.argv[1]+'/themes/'+E['theme']+'/theme.json')).get('look',''))" "$ROOT" "$EP")"
 if [ "$LOOK" = motion ]; then
   [ "$STEP" = voice ] && exit 0
-  "$PY" "$ROOT/engine/motion/build.py" "$EP" "$F"; node "$ROOT/engine/motion/render.mjs" "$EP" "$F" --cues; "$PY" "$ROOT/engine/score.py" "$EP" "$F" & SOUND=$!
+  "$PY" "$ROOT/engine/motion/build.py" "$EP" "$F"; node "$ROOT/engine/motion/render.mjs" "$EP" "$F" --cues; { "$PY" "$ROOT/engine/score.py" "$EP" "$F" || { echo "SOUND FAILED: see the lines above" >&2; exit 1; }; } & SOUND=$!
   if [ "$STEP" != finish ]; then rm -rf "$EP/frames-$F$D"; fi
-  node "$ROOT/engine/motion/render.mjs" "$EP" "$F" $FLAG; wait $SOUND
+  node "$ROOT/engine/motion/render.mjs" "$EP" "$F" $FLAG; wait $SOUND || exit 1
   read -r W H FPS LUFS TP LEADMS DUR < <("$PY" -c "
 import json,sys; r,e,f=sys.argv[1:]; E=json.load(open(e+'/episode.json')); T=json.load(open(f\"{r}/themes/{E['theme']}/theme.json\")); w,h=T['formats'][f]['size']; print(w,h,T['motion']['fps'],T['audio']['loudnessLUFS'],T['audio']['truePeakDB'],round(E.get('lead',.5)*1000),json.load(open(f'{e}/cues-{f}.json'))['dur'])" "$ROOT" "$EP" "$F"); [ -n "$D" ] && FPS=15
   ffmpeg -v error -y -framerate "$FPS" -i "$EP/frames-$F$D/f%05d.jpg" -vf "scale=$W:$H:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 17 -maxrate 20M -bufsize 40M -color_range tv "$EP/_v.mp4"
