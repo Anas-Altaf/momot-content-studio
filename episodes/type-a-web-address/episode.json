@@ -1,6 +1,7 @@
 {
  "theme": "signal",
  "subtheme": "tech-world",
+ "view": "iso",
  "narrator": "mara",
  "title": "What happens when you type a web address?",
  "text": "You type a web address, and press enter. But your computer has a problem. It has no idea where that is. Names are for people. Machines find each other by numbers. So it asks the internet's directory, called DNS. And back comes a number. Now there is a way across. Your browser knocks. The server answers. They agree on a secret code, so nobody in between can read what they say. Only then does it ask for the page. What comes back isn't a page at all. It's pieces. Words. Colours. Pictures. Your browser builds it, right here, on your side. All of that, in about one second. And all you did was type a name.",

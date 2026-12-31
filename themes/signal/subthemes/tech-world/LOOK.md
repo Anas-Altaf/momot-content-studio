@@ -1,6 +1,7 @@
 # tech-world
 
-**Quiet, precise, alive.** Small machines on dark floating islands, seen from above at one angle. Minimal icons on standing tiles. The
+**Quiet, precise, alive.** Small machines on dark floating islands, **seen straight from the front** and a little from
+above. Never turned to the side. Minimal icons on standing tiles. The
 light tells you how the system feels. Born in *Why websites crash*. The first film
 made with the kit is [What happens when you type a web address?](../../../../episodes/type-a-web-address/direction.md): a new story, the same hand.
 
@@ -16,7 +17,7 @@ made with the kit is [What happens when you type a web address?](../../../../epi
 | Movement | Things rise out of the floor. The camera travels over one world with `L.go`; no cuts except for a shock. Many small things flow at an even pace |
 | Sound | Relays, blips, low hums, a pulse with bass. Narrator Mara unless asked otherwise |
 
-**Coordinates are floor units**, not pixels: x runs down to the right, y down to the left, a server is 2 wide. `L.go(x, y, z, zoom, when)`
+**Coordinates are floor units**, not pixels: x runs right, y comes towards you, z goes up, a server is 2 wide. `L.go(x, y, z, zoom, when)`
 looks at a spot. Keep the way of travel along x: it reads from left to right.
 
 | Zoom | Shows about | Smallest floor text |
@@ -30,13 +31,17 @@ A window 3 units tall fits the frame if the camera looks at z 1.5 or higher. Bet
 a `L.link`; never let a light fly through the dark.
 
 **Its own parts:** `L.island` `L.server(x, y, {heat, work})` `L.database` `L.phone` `L.heat(0..1)` `L.disk`, and `L.put(depth, fn)`
-for anything you draw yourself. Depth is x + y; add 0.3 for something that stands, and use a large negative depth for things that lie flat, so
+for anything you draw yourself. Depth is `L.depth(x, y)`; add 0.3 for something that stands, and use a large negative depth for things that lie flat, so
 everything standing is drawn in front of them. `L.slab` is a standing panel with your own face.
 
 **Belongs here:** a request followed through a system; a real queue; an island growing when a part is added; a zoom from one tile to the
 whole network. **Does not:** people as characters, paper textures, bright or white grounds, purple, floating screens without a floor.
 
 **Inside a window** a web page may have its own two or three colours, as real pages do: warm, muted, never purple.
+
+**Laying out a front view:** an island is about 11 wide and 9 deep and fills the frame at zoom 1.8. Things that stand hide what is behind them, so put words on the floor **in front**, at
+the largest y. Place things side by side, not one behind the other. The side of a block cannot be seen: put what matters on its front. Rows of islands lie 14 apart in y and 11 in x.
+The first two films were drawn at an angle (`"view": "iso"` in `episode.json` keeps an old film as it was; do not use it for new ones).
 
 **Watch for:** labels hidden behind tall things (put them in front, at higher y); islands cut by the frame without reason; more than three
 tiles `on` at once; a window or a word cut by the top of the frame when the camera comes to rest.

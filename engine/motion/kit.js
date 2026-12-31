@@ -90,6 +90,11 @@ S.iso = (s = 60, ox = 0, oy = 0) => { const cx = Math.cos(Math.PI / 6), sy = .5,
       if (o.edge) { c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.lineTo(...C); c.strokeStyle = o.edge; c.lineWidth = o.edgeWidth ?? 1.5; c.stroke(); } },
     /** The dark where a block meets the ground, and its soft shadow. */
     shadow: (c, x, y, w, d, col = "#000", a = .5, far = .5) => { for (let i = 6; i >= 1; i--) { const g = far * i / 6; poly(c, [p(x - g * .3, y - g * .3), p(x + w + g, y - g * .3), p(x + w + g, y + d + g), p(x - g * .3, y + d + g)]); c.lineJoin = "round"; c.fillStyle = S.tone(col, 0, a / 6); c.fill(); } } }; return I; };
+/** The same blocks seen straight from the front and a little from above: x runs right, y comes towards you, z goes up. Same tools as S.iso; "left" is the front of a block, "right" cannot be seen. */
+S.front = (s = 60, tilt = .5) => { const I = S.iso(s), p = (x, y, z = 0) => [x * s, y * tilt * s - z * s], poly = I.poly; return Object.assign(I, { p, tilt, front: true,
+  on: (c, plane, x, y, z, fn) => { if (plane === "right") return; const [a, b] = p(x, y, z); c.save(); plane === "floor" ? c.transform(1, 0, 0, tilt, a, b) : c.transform(1, 0, 0, 1, a, b); fn(c); c.restore(); },
+  box: (c, x, y, z, w, d, h, col, o = {}) => { const k = typeof col === "string" ? { top: S.tone(col, .10), left: S.tone(col, 0) } : col, soft = o.soft ?? 3, A = p(x, y + d, z + h), B = p(x + w, y + d, z + h), C = p(x + w, y, z + h), D = p(x, y, z + h), E = p(x, y + d, z), F = p(x + w, y + d, z); c.lineJoin = "round"; c.lineWidth = soft; for (const [q, f] of [[[A, B, F, E], k.left], [[D, C, B, A], k.top]]) { poly(c, q); c.fillStyle = f; c.fill(); if (soft) { c.strokeStyle = f; c.stroke(); } } if (o.edge) { c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.strokeStyle = o.edge; c.lineWidth = o.edgeWidth ?? 1.5; c.stroke(); } },
+  shadow: (c, x, y, w, d, col = "#000", a = .5, far = .5) => { for (let i = 6; i >= 1; i--) { const g = far * i / 6; poly(c, [p(x - g, y - g * .3), p(x + w + g, y - g * .3), p(x + w + g, y + d + g), p(x - g, y + d + g)]); c.fillStyle = S.tone(col, 0, a / 6); c.fill(); } } }); };
 
 // ---------- words on screen
 /** Split a line into words for staggered entrances: returns the word elements. */

@@ -5,7 +5,7 @@ their topics, stories and scenes have nothing in common.
 
 | Sub-theme | In one line | Reach for it when the topic is |
 |---|---|---|
-| [tech-world](tech-world/LOOK.md) | Glowing machines on dark islands, minimal icons on tiles | Web, apps, servers, networks, AI, security, system design |
+| [tech-world](tech-world/LOOK.md) | Glowing machines on dark islands seen from the front, minimal icons on tiles | Web, apps, servers, networks, AI, security, system design |
 | [paper-atlas](paper-atlas/LOOK.md) | Ink and cut paper, one red, everything measured | Science, study concepts, geography, space, history, everyday machines |
 | [pop-theatre](pop-theatre/LOOK.md) | A pastel stage seen from the front, props and tickets | Ideas that need a comparison, business, money, services, beginners |
 | [soft-craft](soft-craft/LOOK.md) | Embroidery on yellow cotton, buttons and thread | Habits, health, learning, family, slow and human subjects |
