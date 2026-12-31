@@ -1,6 +1,6 @@
 """Voice, word timings and lip-sync cues for one episode. usage: speak.py <episode_dir>
 Reads the text from episode.json and the voice from the persona in characters/ (voice.wav is the sample, voice.txt its words). Writes voice.wav and speech.json into the episode folder."""
-import difflib, json, pathlib, re, subprocess, sys, unicodedata
+import difflib, json, pathlib, re, subprocess, sys
 import numpy as np, soundfile as sf
 from faster_whisper import WhisperModel
 
@@ -31,22 +31,14 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "_raw.wav", "-af", f"a
 pcm = ep / "_a.pcm"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
 a16 = np.fromfile(pcm, np.int16).astype(np.float32) / 32768
-segs, _ = WhisperModel("small" if UR else "base.en", compute_type="int8").transcribe(a16, word_timestamps=True, **({"language": "hi"} if UR else {"initial_prompt": text}))
+segs = [] if UR else WhisperModel("base.en", compute_type="int8").transcribe(a16, word_timestamps=True, initial_prompt=text)[0]          # Urdu has its own way: engine/align.py
 heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 # keep the script's own spelling; take only the timing from what was heard
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower()); words = text.split(); times = [None] * len(words)
-if UR:                                                     # Hindi spelling varies, so pair the words that sound most alike, in order
-    plain = lambda v: re.sub(r"[^\u0904-\u0939\u093e-\u094c]", "", unicodedata.normalize("NFD", v)); A = [plain(w) for w in spoken.split()]; B = [plain(h[0]) for h in heard]; G = np.zeros((len(A) + 1, len(B) + 1)); K = np.array([[difflib.SequenceMatcher(None, a, b, False).ratio() for b in B] for a in A])
-    for i in range(len(A)):
-        for j in range(len(B)): G[i + 1, j + 1] = max(G[i, j + 1], G[i + 1, j], G[i, j] + (K[i, j] if K[i, j] >= .5 else 0))
-    i, j = len(A), len(B)
-    while i and j:
-        if K[i - 1, j - 1] >= .5 and abs(G[i, j] - G[i - 1, j - 1] - K[i - 1, j - 1]) < 1e-9: i -= 1; j -= 1; times[i] = heard[j][1:]
-        elif G[i, j] == G[i - 1, j]: i -= 1
-        else: j -= 1
+if UR: import align; times, found = align.times(a16, spoken.split())
 for a, b, n in [] if UR else difflib.SequenceMatcher(None, [norm(w) for w in words], [norm(h[0]) for h in heard], False).get_matching_blocks():
     for i in range(n): times[a + i] = heard[b + i][1:]
-matched = sum(t is not None for t in times); end = len(audio) / sr; i = 0
+matched = found if UR else sum(t is not None for t in times); end = len(audio) / sr; i = 0
 while i < len(words):                                    # spread unmatched words over the gap around them
     if times[i] is None:
         j = i

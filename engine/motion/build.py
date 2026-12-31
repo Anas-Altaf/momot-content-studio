@@ -9,7 +9,8 @@ E, S = json.loads((ep / "episode.json").read_text()), json.loads((ep / "speech.j
 if SUB != "auto-subtheme":                                      # a fixed look: its fonts, icons and parts come with it
     if not (SUBS / SUB / "look.json").exists(): sys.exit(f"no sub-theme '{SUB}'. Use one of: auto-subtheme, {', '.join(sorted(q.parent.name for q in SUBS.glob('*/look.json')))}")
     LK = json.loads((SUBS / SUB / "look.json").read_text()); [E.__setitem__(k, LK.get(k, []) + [x for x in E.get(k, []) if x not in LK.get(k, [])]) for k in ("fonts", "libs")]
-UR = E.get("language") == "ur"; NQ = "@fontsource-variable/noto-nastaliq-urdu"
+LANG = E.get("language", "en"); SCR = E.get("screen", LANG); UR = SCR == "ur";          # what is spoken, and what is read
+NQ = "@fontsource/noto-nastaliq-urdu"
 lead = E.get("lead", .5); dur = round(lead + S["duration"] + E.get("tail", 1.5), 3)
 def pkg(x): p = x.split("/"); return "/".join(p[:2]) if x[0] == "@" else p[0]
 need = {"gsap"} | ({NQ} if UR else set()) | {pkg(x) for x in E.get("fonts", []) + E.get("libs", []) + list(E.get("data", {}).values())}; miss = [p for p in sorted(need) if not (NM / p).exists()]
@@ -26,13 +27,13 @@ for x in E.get("fonts", []):
     for u in set(re.findall(r"url\(\.?/?([^)]+?\.woff2)\)", keep)): (d / u).parent.mkdir(parents=True, exist_ok=True); shutil.copy(NM / pkg(x) / u, d / u)
     (d / pathlib.Path(css).name).write_text(keep); head.append(f'<link rel="stylesheet" href="fonts/{d.name}/{pathlib.Path(css).name}">')
 if UR:                                                           # every font of the look gets the Urdu letters it lacks, so no kit and no film has to name another font
-    f = next((NM / NQ / "files").glob("*arabic-wght-normal.woff2")); (M / "fonts").mkdir(exist_ok=True); shutil.copy(f, M / "fonts/urdu.woff2"); faces = set()
+    f = next((NM / NQ / "files").glob("*-arabic-700-normal.woff2")); (M / "fonts").mkdir(exist_ok=True); shutil.copy(f, M / "fonts/urdu.woff2"); faces = set()
     for b in [b for q in (M / "fonts").glob("*/*.css") for b in re.findall(r"@font-face\s*{.*?}", q.read_text(), re.S)]:          # with the weights of the font itself, or the browser takes one of the two for everything
         d = dict(re.findall(r"(font-(?:family|weight|stretch|style)):\s*([^;}]+)", b)); faces.add(";".join(f"{k}:{v.strip()}" for k, v in sorted(d.items())))
-    head.append("<style>" + "".join(f"@font-face{{{q};src:url(fonts/urdu.woff2) format('woff2');size-adjust:74%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}}" for q in sorted(faces)) + "</style>")
-data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(view=E.get("view"), lang=E.get("language", "en"), w=w, h=h, fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
+    head.append("<style>" + "".join(f"@font-face{{{q};src:url(fonts/urdu.woff2) format('woff2');size-adjust:88%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}}" for q in sorted(faces)) + "</style>")
+data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(view=E.get("view"), lang=SCR, tr=E.get("words", {}), marks=E.get("marks", {}), caps=E.get("captions"), w=w, h=h, fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
 body = ""
 if LK: shutil.copy(SUBS / SUB / "look.css", M / "lib/look.css"); head.append('<link rel="stylesheet" href="lib/look.css">'); [shutil.copy(a, M / "lib" / b) for a, b in ((SUBS / "icons.js", "icons.js"), (SUBS / "base.js", "base.js"), (SUBS / SUB / "look.js", "look.js"))]; body = "".join(f'<script src="lib/{q}.js"></script>' for q in ("icons", "base", "look"))
 if (ep / "assets").exists(): shutil.copytree(ep / "assets", M / "assets")
-(M / "index.html").write_text(f'<!doctype html><html lang="{E.get("language", "en")}"><head><meta charset="utf-8">{"".join(head)}<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;position:relative}}#subs{{position:absolute;inset:0;pointer-events:none}}#subs p{{position:absolute;visibility:hidden}}</style></head><body class="{fmt}">{body}{(ep / "film.html").read_text()}</body></html>')
+(M / "index.html").write_text(f'<!doctype html><html lang="{SCR}"><head><meta charset="utf-8">{"".join(head)}<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;position:relative}}#subs{{position:absolute;inset:0;pointer-events:none}}#subs p{{position:absolute;visibility:hidden}}</style></head><body class="{fmt}">{body}{(ep / "film.html").read_text()}</body></html>')
 print(f"film page ready: {dur}s, {w}x{h}")

@@ -19,3 +19,5 @@ episodes/*/*.mp4
 work/
 cues-*.json
 look-*.jpg
+# a film in a pair of languages is put together by engine/pair.py
+episodes/*/langs/*-*/

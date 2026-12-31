@@ -26,3 +26,8 @@ The approved script and Tano's recording of [Pakistan's bank hacks, explained](.
 | Ninety-two percent | 92 of 100 blocks |
 | Locks changed while the shop is open | The lock on the door changes while customers walk in |
 | Your move | Three rules, each with its own small picture |
+
+## In Urdu
+
+`langs/ur.json` holds the Urdu script, written the way Pakistanis talk, with Ellis as the voice (`langs/ur/`), the words on the screen and English captions. Two films come from it: `ur-en`, Urdu voice with
+English on the screen, and `ur-ur`, all Urdu, turned round to read from the right. Amounts are in crore. The facts are those of the English script. See `docs/LANGUAGES.md`.

@@ -1,6 +1,32 @@
 # Languages
 
-English is the default. A film in another language is written in that language from the first line, never translated word by word.
+English is the default. A script in another language is written in that language from the first line, never translated word by word.
+
+## Pairs: one film, any voice, any screen
+
+A film is drawn once. What is **spoken** and what is **read** are chosen apart, as a pair `<spoken>-<screen>`:
+
+| Pair | Voice | Words on the screen and subtitles | For |
+|---|---|---|---|
+| `en-en` | English | English | Everyone |
+| `ur-en` | Urdu | English | Pakistanis who read English more easily; also viewers who do not speak Urdu |
+| `ur-ur` | Urdu | Urdu, and the picture turns round to read from the right | A fully Urdu channel |
+| `en-ur` | English | Urdu | Possible the same way; needs `captions` in Urdu |
+
+```
+tools/pair.sh episodes/<film> ur-en vertical voice      # record Urdu once; every pair that speaks it shares the recording
+tools/pair.sh episodes/<film> ur-en vertical look 3,9,20 # look at some moments
+tools/pair.sh episodes/<film> ur-ur vertical render     # the film
+```
+
+**What a film needs**
+
+1. In `film.html`, every word on the screen goes through `tr("Your move")`; a value goes in like `tr("{m} min remaining", { m: 5 })`.
+2. For a screen read from the right, `S.mirror` is true: turn rows, sides and directions round with it. Example: `episodes/bank-hacks-on-the-board/film.html`.
+3. `langs/<language>.json` beside it, with `text`, `say` and `pauses` (the script), `marks` (which of its words stands for the word the film waits for), `screen` (the words on the screen)
+   and `captions` (the same sentences in another language, one for one). The tool stops and names what is missing.
+
+**A new language** is one file in `languages/` (name, direction, narrator, pace), a voice that can speak it, and letters if the fonts lack them.
 
 ## Urdu
 
@@ -20,13 +46,14 @@ Everything else works as in English: `S.at("بینک")` finds a word, `pauses` t
 
 **The words**
 
-- Write as an educated Pakistani speaks: short, direct, with the English words people really use (بینک، ایپ، سسٹم، ہیکر). Bookish Urdu and Hindi words (such as *समाचार*, *धन्यवाद*) both sound wrong.
+- **Write as Pakistanis really talk, not to show off Urdu.** English words stay English: سٹاف، ٹارگٹ، ٹرانسفر، پرسنٹ، کسٹمر، اپڈیٹ، ٹینشن، سمپل. Momot turned down a script with عملہ, نقاب, اعتراف and وضاحتیں.
+  "ٹینشن والی بات یہ ہے", not "اصل پریشانی کی بات یہ ہے". Hindi words that Pakistanis do not use sound just as wrong.
 - Money in **lakh and crore**, not million: 320 million is 32 کروڑ. Digits on screen stay 0 to 9.
 - The adult voice of `CRAFT.md` holds: names, dates, amounts, who says so.
 
 **The picture**
 
-- Every font of a sub-theme gets the letters of Noto Nastaliq Urdu by itself. Name no other font.
+- Every font of a sub-theme gets the letters of Noto Nastaliq Urdu, bold, by itself. Name no other font.
 - Nastaliq is tall and slants. Leave more room above and below than for English, use larger sizes, never letter-spacing, and never build a word letter by letter: Urdu letters join.
 - Code that lays out words one by one asks `S.rtl(text)`. In `night-board`, titles and panels turn round by themselves. **`pop-theatre` and `soft-craft` build their titles from single English letters and cannot write Urdu titles yet.**
 - Let a story run from right to left where it is a row of steps.

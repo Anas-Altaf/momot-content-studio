@@ -13,7 +13,7 @@ import numpy as np, soundfile as sf
 from scipy.signal import butter, fftconvolve, lfilter, sosfilt
 ROOT = pathlib.Path(__file__).resolve().parents[1]; ep, fmt = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]; E, SP, Q = (json.loads((ep / f).read_text()) for f in ("episode.json", "speech.json", f"cues-{fmt}.json"))
 SR = 48000; D = Q["dur"]; N = int(SR * D); LEAD = E.get("lead", .5); rng = np.random.default_rng(zlib.crc32(ep.name.encode())); tt = lambda d: np.arange(int(SR * d)) / SR; hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
+norm = lambda w: re.sub(r"[^\w\u064b-\u0652']|_", "", w.lower())
 def when(x):
     if isinstance(x, (int, float)): return float(x)
     m = re.fullmatch(r"(.+?)(?:#(\d+))?([+-][\d.]+)?", x); w, n, d = m[1], int(m[2] or 1), float(m[3] or 0)

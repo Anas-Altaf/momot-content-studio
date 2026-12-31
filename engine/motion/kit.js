@@ -15,6 +15,7 @@ S.tl = gsap.timeline({ paused: true });
 S.at = x => {
   if (typeof x === "number") return x;
   const m = x.match(/^(.+?)(?:#(\d+))?([+-][\d.]+)?$/), w = m[1], n = +(m[2] || 1), d = +(m[3] || 0); if (w === "end") return S.dur + d;
+  if (M.marks && w + (m[2] ? "#" + m[2] : "") in M.marks) { const k = M.marks[w + (m[2] ? "#" + m[2] : "")].match(/^(.+?)(?:#(\d+))?$/), q = words.filter(q => norm(q.w) === norm(k[1]))[(k[2] || 1) - 1]; if (!q) throw Error(`"${k[0]}", the mark for "${x}", is not in the script`); return q.s + M.lead + d - .06; }          // the film is spoken in another language
   const hit = words.filter(q => norm(q.w) === norm(w)), same = hit.filter(q => q.w.replace(/^[.,!?;:'"]+|[.,!?;:'"]+$/g, "") === w), q = !m[2] && same.length ? same[0] : hit[n - 1];
   if (!q) throw Error(`"${x}" is not in the script`); return q.s + M.lead + d - .06; };
 /** When a word has been said. */
@@ -101,13 +102,17 @@ S.axo = (s = 60, yaw = 24, pitch = 26) => { const Y = yaw * Math.PI / 180, P = p
 /** Split a line into words for staggered entrances: returns the word elements. */
 S.split = (sel, by = "words") => { const e = typeof sel === "string" ? document.querySelector(sel) : sel, s = new SplitText(e, { type: by === "chars" ? "words,chars" : "words" }); return s[by]; };
 /** Subtitles. The film styles #subs p and .now itself; most = words in a line. */
-S.subtitles = ({ most = S.tall ? 4 : 8, z = 80, skip = [] } = {}) => { const box = document.createElement("div"); box.id = "subs"; if (M.lang === "ur") box.dir = "rtl"; box.style.zIndex = z; document.body.append(box); let g = [], all = []; words.forEach((w, i) => { g.push({ ...w, i }); const n = words[i + 1], gap = n ? n.s - w.e : 9; if (/[.!?۔؟]$/.test(w.w) || gap > .4 || g.length >= most || (g.length >= 3 && /[,،؛]$/.test(w.w))) { all.push(g); g = []; } }); if (g.length) all.push(g);
+S.subtitles = ({ most = S.tall ? 4 : 8, z = 80, skip = [] } = {}) => { const box = document.createElement("div"); box.id = "subs"; if (M.lang === "ur") box.dir = "rtl"; box.style.zIndex = z; document.body.append(box); let g = [], all = []; const said = M.caps || words; said.forEach((w, i) => { g.push({ ...w, i }); const n = said[i + 1], gap = n ? n.s - w.e : 9; if (/[.!?۔؟]$/.test(w.w) || gap > .4 || g.length >= most || (g.length >= 3 && /[,،؛]$/.test(w.w))) { all.push(g); g = []; } }); if (g.length) all.push(g);
   for (let i = 1; i < all.length; i++) { const a = all[i - 1], b = all[i]; if (b.length === 1 && a.length > 2 && !/[.!?۔؟]$/.test(a[a.length - 1].w) && b[0].s - a[a.length - 1].e < .4) b.unshift(a.pop()); }                                   // no word stands alone
   const L = all.map(q => { const p = document.createElement("p"); q.forEach((w, i) => { const s = document.createElement("span"); s.textContent = w.w; w.el = s; i && p.append(" "); p.append(s); }); box.append(p); return { p, q }; });
-  S.frame(t => L.forEach(({ p, q }, i) => { const a = q[0].s + M.lead - .08, nx = L[i + 1] ? L[i + 1].q[0].s + M.lead - .08 : S.dur, b = Math.min(nx, q[q.length - 1].e + M.lead + .5), flows = nx <= b, now = q.filter(w => t >= w.s + M.lead - .03).pop(), on = t >= a && t < b && !skip.some(([x, y]) => t >= S.at(x) && t < S.at(y)); p.style.visibility = on ? "visible" : "hidden"; if (on) { p.style.opacity = Math.min(1, (t - a) / .12, flows ? 1 : (b - t) / .1 + .1); q.forEach(w => w.el.className = w === now && t < w.e + M.lead + .12 ? "now" : t >= w.s + M.lead ? "said" : ""); } })); return box; };
+  S.frame(t => L.forEach(({ p, q }, i) => { const a = q[0].s + M.lead - .08, nx = L[i + 1] ? L[i + 1].q[0].s + M.lead - .08 : S.dur, b = Math.min(nx, q[q.length - 1].e + M.lead + .5), flows = nx <= b, now = q.filter(w => t >= w.s + M.lead - .03).pop(), on = t >= a && t < b && !skip.some(([x, y]) => t >= S.at(x) && t < S.at(y)); p.style.visibility = on ? "visible" : "hidden"; if (on) { p.style.opacity = Math.min(1, (t - a) / .12, flows ? 1 : (b - t) / .1 + .1); q.forEach(w => w.el.className = M.caps ? "said" : w === now && t < w.e + M.lead + .12 ? "now" : t >= w.s + M.lead ? "said" : ""); } })); return box; };
 /** Text on a canvas with tracking, returns its width. */
 S.text = (c, s, x, y, { font, size = 40, weight = 500, col = "#000", align = "left", track = 0, stretch, a = 1 } = {}) => { c.save(); c.font = `${weight} ${size}px ${font}`; if (stretch) c.fontStretch = stretch; if (RTL.test(s)) c.direction = "rtl"; else c.letterSpacing = `${track * size}px`; c.textAlign = align; c.fillStyle = col; c.globalAlpha *= a; c.fillText(s, x, y); const w = c.measureText(s).width; c.restore(); return w; };
 /** Is this text written from right to left? Anything that lays out words or letters one by one must ask. */
 S.rtl = s => RTL.test(s);
+/** Is the screen read from right to left? */
+S.mirror = M.lang === "ur";
+/** The words of a film, in the language of its screen: tr("Your move"), tr("{n} min", { n: 5 }). Write every word on the screen this way, and the film can be shown in any language. */
+window.tr = S.tr = (s, v = {}) => ((M.tr || {})[s] ?? s).replace(/{(\w+)}/g, (_, k) => v[k]);
 S.fmt_n = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 })();
