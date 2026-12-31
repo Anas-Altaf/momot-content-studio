@@ -1,7 +1,7 @@
 # tech-world
 
-**Quiet, precise, alive.** Small machines on dark floating islands, **seen straight from the front** and a little from
-above. Never turned to the side. Minimal icons on standing tiles. The
+**Quiet, precise, alive.** Small machines on dark floating islands, **solid and three-dimensional, seen almost from
+the front by a low camera** (yaw 14, pitch 22, chosen by Momot). Every block shows its front, its top and a slice of its right side. Minimal icons on standing tiles. The
 light tells you how the system feels. Born in *Why websites crash*. The first film
 made with the kit is [What happens when you type a web address?](../../../../episodes/type-a-web-address/direction.md): a new story, the same hand.
 
@@ -39,9 +39,10 @@ whole network. **Does not:** people as characters, paper textures, bright or whi
 
 **Inside a window** a web page may have its own two or three colours, as real pages do: warm, muted, never purple.
 
-**Laying out a front view:** an island is about 11 wide and 9 deep and fills the frame at zoom 1.8. Things that stand hide what is behind them, so put words on the floor **in front**, at
-the largest y. Place things side by side, not one behind the other. The side of a block cannot be seen: put what matters on its front. Rows of islands lie 14 apart in y and 11 in x.
-The first two films were drawn at an angle (`"view": "iso"` in `episode.json` keeps an old film as it was; do not use it for new ones).
+**Laying out a scene:** an island is about 11 wide and 9 deep and fills the frame at zoom 1.7. Things that stand hide what is behind them, so put words on the floor **in front**, at
+the largest y. Place things side by side, not one behind the other. Put what matters on the front of a block; the side is only for depth, but **never lose it: without sides it looks flat and 2D**. Rows of islands lie 17 apart in
+y (and 4.25 in x, to keep columns straight) and 11 in x.
+The first two films were drawn from the corner (`"view": "iso"` in `episode.json` keeps an old film as it was; do not use it for new ones).
 
 **Watch for:** labels hidden behind tall things (put them in front, at higher y); islands cut by the frame without reason; more than three
 tiles `on` at once; a window or a word cut by the top of the frame when the camera comes to rest.
