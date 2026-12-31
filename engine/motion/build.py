@@ -9,6 +9,7 @@ E, S = json.loads((ep / "episode.json").read_text()), json.loads((ep / "speech.j
 if SUB != "auto-subtheme":                                      # a fixed look: its fonts, icons and parts come with it
     if not (SUBS / SUB / "look.json").exists(): sys.exit(f"no sub-theme '{SUB}'. Use one of: auto-subtheme, {', '.join(sorted(q.parent.name for q in SUBS.glob('*/look.json')))}")
     LK = json.loads((SUBS / SUB / "look.json").read_text()); [E.__setitem__(k, LK.get(k, []) + [x for x in E.get(k, []) if x not in LK.get(k, [])]) for k in ("fonts", "libs")]
+out = w; stage = LK.get("stage", {}).get(fmt, {}); w, h = stage.get("size", (w, h))          # a look may draw a shape on a larger board of the same shape: then its things keep their sizes and the picture is taken smaller
 LANG = E.get("language", "en"); SCR = E.get("screen", LANG); UR = SCR == "ur";          # what is spoken, and what is read
 NQ = "@fontsource/gulzar"
 lead = E.get("lead", .5); dur = round(lead + S["duration"] + E.get("tail", 1.5), 3)
@@ -41,7 +42,7 @@ def objects():
         for k, box in (json.loads((d / "index.json").read_text()) if (d / "index.json").exists() else {}).items(): shutil.copy(d / f"{k}.webp", M / "objects" / f"{k}.webp"); out[k] = box
     return out
 if (ep / "real").exists(): shutil.copytree(ep / "real", M / "real")
-data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(view=E.get("view"), lang=SCR, tr=E.get("words", {}), marks=E.get("marks", {}), caps=E.get("captions"), finish=E.get("finish", LK.get("finish", "line")), objects=objects(), real=sorted(q.stem for q in (ep / "real").glob("*.webp")) if (ep / "real").exists() else [], w=w, h=h, fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
+data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(view=E.get("view"), lang=SCR, tr=E.get("words", {}), marks=E.get("marks", {}), caps=E.get("captions"), finish=E.get("finish", LK.get("finish", "line")), objects=objects(), real=sorted(q.stem for q in (ep / "real").glob("*.webp")) if (ep / "real").exists() else [], w=w, h=h, px=out / w, tall=stage.get("tall", h > w), fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
 body = ""
 if LK: shutil.copy(SUBS / SUB / "look.css", M / "lib/look.css"); head.append('<link rel="stylesheet" href="lib/look.css">'); [shutil.copy(a, M / "lib" / b) for a, b in ((SUBS / "icons.js", "icons.js"), (SUBS / "base.js", "base.js"), (SUBS / SUB / "look.js", "look.js"))]; body = "".join(f'<script src="lib/{q}.js"></script>' for q in ("icons", "base", "look"))
 if (ep / "assets").exists(): shutil.copytree(ep / "assets", M / "assets")

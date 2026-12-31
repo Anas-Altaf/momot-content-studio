@@ -2,6 +2,7 @@
  "name": "night-board",
  "finish": "solid",
  "real": true,
+ "stage": { "square": { "size": [1600, 1600], "tall": true }, "portrait": { "size": [1340, 1675], "tall": true } },
  "fonts": ["@fontsource/permanent-marker", "@fontsource-variable/figtree", "@fontsource-variable/jetbrains-mono"],
  "narrator": "tano",
  "music": { "bpm": 98, "chords": ["Am9", "Fmaj7", "Dm9", "Em7"], "room": 0.18, "swing": 0.10, "pump": 0.25,

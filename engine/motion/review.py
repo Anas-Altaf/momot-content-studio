@@ -6,8 +6,9 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]; ep, fmt = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]; E, S = (json.loads((ep / f).read_text()) for f in ("episode.json", "speech.json")); lead = E.get("lead", .5); dur = lead + S["duration"]
 T = np.arange(.5, dur, 1.0); out = ep / "_review"; r = subprocess.run(["node", ROOT / "engine/motion/render.mjs", ep, fmt, "--audit", "--at", ",".join(f"{t:.1f}" for t in T), "--out", out, "--scale", ".15", "--workers", "4"], capture_output=True, text=True)
 if r.returncode: sys.exit(r.stderr[-500:])
-F = [np.asarray(Image.open(f).convert("RGB"), np.float32).max(2) for f in sorted(out.glob("*.png"))]; small = json.loads((out / "text.json").read_text()); shutil.rmtree(out); H, W = F[0].shape; tall = H > W
+F = [np.asarray(Image.open(f).convert("RGB"), np.float32).max(2) for f in sorted(out.glob("*.png"))]; A = json.loads((out / "text.json").read_text()); small, place = A["text"], A["place"]; shutil.rmtree(out); H, W = F[0].shape; tall = H > W
 top, floor, sub = (.07, .755, .80) if tall else (.05, .86, .905); found = []
+if place["top"] is not None: top, floor, sub = max(.02, place["top"] - .01), place["floor"], place["sub"]          # the look says where its stage is, whatever the shape
 def runs(flags, least, what):
     i = 0
     while i < len(flags):
