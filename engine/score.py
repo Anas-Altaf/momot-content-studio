@@ -30,7 +30,7 @@ class Bus:
 def filt(x, kind, f, order=2): return sosfilt(butter(order, np.clip(np.atleast_1d(f) / (SR / 2), 1e-4, .98) if np.ndim(f) else min(.98, f / (SR / 2)), kind, output="sos"), x, axis=0)
 def noise(d): return rng.normal(size=int(SR * d))
 def ad(t, a, k): return np.minimum(1, t / a) * np.exp(-t * k)
-def edges(x, a=.01, r=.05): n, m = int(a * SR), int(r * SR); x = np.array(x); s = (slice(None),) + (None,) * (x.ndim - 1); x[:n] *= np.linspace(0, 1, n)[s]; x[-m:] *= np.linspace(1, 0, m)[s]; return x
+def edges(x, a=.01, r=.05): x = np.array(x); n, m = min(int(a * SR), len(x)), min(int(r * SR), len(x)); s = (slice(None),) + (None,) * (x.ndim - 1); x[:n] *= np.linspace(0, 1, n)[s]; x[-m:] *= np.linspace(1, 0, m)[s]; return x
 _v = {}
 def verb(seconds):
     """A room: noise that dies away, darker as it goes."""
