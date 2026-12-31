@@ -1,0 +1,4 @@
+body { background: #0A0A0B; font-family: "Figtree Variable"; }
+#subs p { left: 50%; bottom: 46px; transform: translateX(-50%); white-space: nowrap; font: 600 38px "Figtree Variable"; color: #EDEDEA; text-shadow: 0 2px 10px #0A0A0B; }
+#subs .now { color: #FFB930; }
+.vertical #subs p { bottom: 300px; font-size: 50px; }

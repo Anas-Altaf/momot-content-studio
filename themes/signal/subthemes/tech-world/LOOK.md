@@ -12,7 +12,7 @@ made with the kit is [What happens when you type a web address?](../../../../epi
 | Ground | Petrol black `ground`; everything stands on an `L.island`. The island is brighter when things are well |
 | Colour roles | `slate` bodies · `paper` people and content · `mint` healthy, on, chosen · `amber` to `ember` stress, danger · grey `dead` is switched off |
 | Icons | Paper glyph with a mint detail, on a slate tile that stands on the floor. One tile per idea. `state: "on"` for the one that matters |
-| Type | Anybody, wide and heavy, painted on the floor. Schibsted Grotesk on cards. Martian Mono for code |
+| Type | Anybody at its natural width, as solid letters **standing upright** and facing the viewer; never lying on the floor, never stretched. Schibsted Grotesk on cards. Martian Mono for code |
 | Light | Soft glow around what is active. One light from the upper left. No glow on everything |
 | Movement | Things rise out of the floor. The camera travels over one world with `L.go`; when the next island is more than two islands away, cut to it (`jump` in *Pakistan's bank hacks*), never fly through empty dark. Many small things flow at an even pace |
 | Sound | Relays, blips, low hums, a pulse with bass. Narrator Mara unless asked otherwise |
@@ -20,7 +20,7 @@ made with the kit is [What happens when you type a web address?](../../../../epi
 **Coordinates are floor units**, not pixels: x runs right, y comes towards you, z goes up, a server is 2 wide. `L.go(x, y, z, zoom, when)`
 looks at a spot. Keep the way of travel along x: it reads from left to right.
 
-| Zoom | Shows about | Smallest floor text |
+| Zoom | Shows about | Smallest standing text |
 |---|---|---|
 | 0.5 | A whole world of islands | 1.1 |
 | 1 | 20 units along x | 0.6 |
@@ -39,7 +39,7 @@ whole network. **Does not:** people as characters, paper textures, bright or whi
 
 **Inside a window** a web page may have its own two or three colours, as real pages do: warm, muted, never purple.
 
-**Laying out a scene:** an island is about 11 wide and 9 deep and fills the frame at zoom 1.7. Things that stand hide what is behind them, so put words on the floor **in front**, at
+**Laying out a scene:** an island is about 11 wide and 9 deep and fills the frame at zoom 1.7. Things that stand hide what is behind them, so stand words **in front**, at
 the largest y. Place things side by side, not one behind the other. Put what matters on the front of a block; the side is only for depth, but **never lose it: without sides it looks flat and 2D**. Rows of islands lie 17 apart in
 y (and 4.25 in x, to keep columns straight) and 11 in x.
 The first two films were drawn from the corner (`"view": "iso"` in `episode.json` keeps an old film as it was; do not use it for new ones).

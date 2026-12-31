@@ -1,7 +1,7 @@
 """The studio's voices. Each persona has a recorded sample (characters/<name>/voice.wav) made once by design(); every script is then
 spoken in that same voice by say(). Runs on this computer with Qwen3-TTS (Apache 2.0), in its own Python in .studio/voice.
 
-usage: voice.py say <sample.wav> <sample text file> <script text file> <out.wav> [seed]
+usage: voice.py say <sample.wav> <sample text file> <script text file> <out.wav> [seed] [slot of]
        voice.py design <script text file> <description text file> <out.wav> [seed]"""
 import pathlib, re, sys
 import numpy as np, soundfile as sf, torch
@@ -28,10 +28,14 @@ def speak(make, text, seed):
         if d < lim * .97 and d > len(text) / 28: break
     return tidy(w[0], sr), sr
 if __name__ == "__main__":
-    cmd, *a = sys.argv[1:]; torch.set_num_threads(4); read = lambda f: pathlib.Path(f).read_text().strip(); seed = int(a[4 if cmd == "say" else 3]) if len(a) > (4 if cmd == "say" else 3) else 7
+    cmd, *a = sys.argv[1:]; torch.set_num_threads(2 if len(a) > 6 else 4); read = lambda f: pathlib.Path(f).read_text().strip(); seed = int(a[4 if cmd == "say" else 3]) if len(a) > (4 if cmd == "say" else 3) else 7
     if cmd == "design": m = load("VoiceDesign"); t = read(a[0]); w, sr = speak(lambda **k: m.generate_voice_design(text=t, language="English", instruct=read(a[1]), **k), t, seed); sf.write(a[2], w, sr); print(f"VOICE {len(w) / sr:.1f}s")
     else:
         m = load("Base"); p = m.create_voice_clone_prompt(ref_audio=a[0], ref_text=read(a[1]), x_vector_only_mode=False); parts = []
+        slot, of = (int(a[5]), int(a[6])) if len(a) > 6 else (0, 1)          # several processes can share one script: each takes every n-th piece
         for i, s in enumerate(pieces(read(a[2]))):
-            w, sr = speak(lambda **k: m.generate_voice_clone(text=s, language="English", voice_clone_prompt=p, **k), s, seed); parts += ([np.zeros(int(.22 * sr), np.float32)] if i else []) + [w]; print(f"VOICE {i + 1} {len(w) / sr:.1f}s", flush=True)
-        sf.write(a[3], np.concatenate(parts), sr)
+            if i % of != slot: continue
+            w, sr = speak(lambda **k: m.generate_voice_clone(text=s, language="English", voice_clone_prompt=p, **k), s, seed)
+            if of > 1: sf.write(f"{a[3]}.{i:03d}.wav", w, sr); print(f"VOICE {i + 1} {len(w) / sr:.1f}s", flush=True); continue
+            parts += ([np.zeros(int(.22 * sr), np.float32)] if i else []) + [w]; print(f"VOICE {i + 1} {len(w) / sr:.1f}s", flush=True)
+        if of == 1: sf.write(a[3], np.concatenate(parts), sr)

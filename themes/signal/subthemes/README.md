@@ -9,6 +9,7 @@ their topics, stories and scenes have nothing in common.
 | [paper-atlas](paper-atlas/LOOK.md) | Ink and cut paper, one red, everything measured | Science, study concepts, geography, space, history, everyday machines |
 | [pop-theatre](pop-theatre/LOOK.md) | A pastel stage seen from the front, props and tickets | Ideas that need a comparison, business, money, services, beginners |
 | [soft-craft](soft-craft/LOOK.md) | Embroidery on yellow cotton, buttons and thread | Habits, health, learning, family, slow and human subjects |
+| [night-board](night-board/LOOK.md) | Marker, dark panels and line icons on a black board | System design, cloud, AI, hacks, step-by-step processes, vertical shorts |
 | **auto-subtheme** | A new look invented for this one video | A one-off that should look like nothing else |
 
 ![The same scene in every sub-theme](overview.jpg)
@@ -31,8 +32,13 @@ L.frame(t => {
 L.say("appear", "phone"); L.say("send", "travels"); S.subtitles();
 ```
 
-Every kit has the same tools under the same names; the list is at the top of `base.js`. All 58 icons are in `icons.js` and in each
+Every kit has the same tools under the same names; the list is at the top of `base.js`. All icons are in `icons.js` and in each
 `sheet.jpg`. Start with the sheet: it shows everything the kit can draw.
+
+## A kit is a base
+
+A kit fixes the hand (line, light, type, colour roles, movement) and nothing else. It must carry a subject nobody has thought of yet. So: no subject words, no finished scenes, no typed positions in
+a kit; tools that take any content and any size; everything optional. `tools/range.sh <name>` draws a kit's `range.html`, unrelated subjects in both formats, as the test of that.
 
 ## The rules that keep it one studio
 

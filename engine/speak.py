@@ -14,7 +14,17 @@ for ref, _ in E.get("pauses", []):                         # before the long rec
     w, _, nth = ref.partition("#"); n = text.split().count(w)
     if n < int(nth or 1): sys.exit(f"pauses: '{w}' is in the text {n} times, not {nth or 1}. Write the word with its full stop or comma, as in the text")
 (ep / "_say.txt").write_text(spoken)
-subprocess.run([ROOT / ".studio/voice/bin/python", ROOT / "engine/voice.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"])], check=True, stderr=subprocess.DEVNULL)
+run = lambda *more: subprocess.Popen([ROOT / ".studio/voice/bin/python", ROOT / "engine/voice.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"]), *more], stderr=subprocess.DEVNULL)
+if any([q.wait() for q in [run("0", "2"), run("1", "2")]]): sys.exit("the voice could not be recorded")
+def tighten(w, sr, most=V.get("breath")):                      # "breath": 0.34 shortens every silence longer than that, for fast films
+    if not most: return w
+    q = np.convolve(np.abs(w), np.ones(int(.03 * sr)) / int(.03 * sr), "same") < .006; out = []; j = 0
+    while j < len(w):
+        k = j + (int(np.argmax(q[j:] != q[j])) or len(w) - j); h = int(most * sr / 2); out += [w[j:j + h], w[k - h:k]] if q[j] and k - j > (most + .06) * sr else [w[j:k]]; j = k
+    return np.concatenate(out)
+parts = sorted(ep.glob("_raw.wav.*.wav")); joined = []
+for f in parts: w, sr = sf.read(f); joined += ([np.zeros(int((.16 if V.get("breath") else .22) * sr))] if joined else []) + [tighten(w, sr)]; f.unlink()
+sf.write(ep / "_raw.wav", np.concatenate(joined), sr)
 # never shift the pitch: it is what makes a voice sound unnatural. A small change of pace is safe.
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "_raw.wav", "-af", f"atempo={V['speed']}", "-ac", "1", ep / "voice.wav"], check=True); (ep / "_raw.wav").unlink(); (ep / "_say.txt").unlink(); audio, sr = sf.read(ep / "voice.wav")
 pcm = ep / "_a.pcm"

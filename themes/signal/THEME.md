@@ -12,7 +12,7 @@ Signal has fixed looks, called **sub-themes**, and one way of inventing a look, 
 
 | Sub-theme | Use |
 |---|---|
-| [tech-world](subthemes/tech-world/LOOK.md) · [paper-atlas](subthemes/paper-atlas/LOOK.md) · [pop-theatre](subthemes/pop-theatre/LOOK.md) · [soft-craft](subthemes/soft-craft/LOOK.md) | When it is named, or the series already has it. **Same icons, same interface, same type, same movement, same sound, every time.** Read its `LOOK.md`, look at its sheet, draw with its kit, and skip step 2 |
+| [tech-world](subthemes/tech-world/LOOK.md) · [paper-atlas](subthemes/paper-atlas/LOOK.md) · [pop-theatre](subthemes/pop-theatre/LOOK.md) · [soft-craft](subthemes/soft-craft/LOOK.md) · [night-board](subthemes/night-board/LOOK.md) | When it is named, or the series already has it. **Same icons, same interface, same type, same movement, same sound, every time.** Read its `LOOK.md`, look at its sheet, draw with its kit, and skip step 2 |
 | **auto-subtheme** | When nothing is named. Invent the look with step 2. It must resemble none of the sub-themes and none of the earlier films |
 
 ![The same scene in every sub-theme](subthemes/overview.jpg)
