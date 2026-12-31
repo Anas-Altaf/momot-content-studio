@@ -17,6 +17,7 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 | Well-known apps shown as our own blank phones | The kit could draw a phone, so nobody asked how the real one looks | Who is named here, and what do their own users see every day? |
 | Every scene cut off and built from nothing | Scenes were planned one by one, from a table | What from this picture does the next sentence still talk about? Can it stay and change? |
 | One big red cross over five apps, for "no confirmed link" | The mark was put in the middle because there was room | What exactly is denied? Put the mark on that, and on nothing else |
+| A cross that was still being drawn when its scene left, only in Urdu | The timing was tuned on one language; the other speaks faster | Does it still fit when somebody says this in half the time? Tie things to moments, never to seconds that happened to work |
 | A cheerful "done" about something that had not started | The step was assumed, not checked | What have I seen with my own eyes? |
 
 **The habit behind all of them:** make, then step back and look as a stranger who owes us nothing. Then change the weakest thing and look again. A film is finished when the weakest thing is good.
