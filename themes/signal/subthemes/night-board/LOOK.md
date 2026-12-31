@@ -26,6 +26,16 @@ each was written once and drawn on a wide screen and on a phone from the same li
 Words fit themselves: titles, pills, blocks and panels shrink, cards wrap. If a tool is missing, add it to the kit in general terms, add a use of it to `range.html`, and run `tools/range.sh night-board`:
 if it only suits your film, it belongs in the film.
 
+## The picture is the sentence
+
+Go through the script sentence by sentence and write down **the one object that says it**. Then draw that, and nothing else.
+
+- **Cover the labels.** If the picture no longer says the sentence, it is decoration: find another object.
+- **A part of this kit is never a reason.** Layers mean layers, a cube means a volume, sixteen things mean sixteen of that thing. "How did they get in? Nobody says" is a report with the answer blacked out,
+  not a glass server rack. Sixteen attacks are sixteen tally strokes, not sixteen banks.
+- **Leave out** titles that repeat the voice, frames, tags, side panels and anything that is there to fill the board. Empty space is fine.
+- **If no icon fits, draw the object** (`L.define`, `L.sketch`): a plaster, a mask, a police report.
+
 ## The hand
 
 | Never changes | |
@@ -37,7 +47,7 @@ if it only suits your film, it belongs in the film.
 | Type | Permanent Marker for titles and names. Figtree for sentences. JetBrains Mono for data, times and pills. Three jobs, never mixed |
 | Light | None, except for lit points in solids |
 | Movement | Quick and quiet: things rise a little and are there. Titles are written word by word. Panels **slide and grow** into the next layout (`L.move`). No bounce, no spin, no camera |
-| Attention | One marching dashed frame (`L.mark`) at a time. One word block (`L.banner`) for the word of the scene |
+| Attention | Usually the object is enough. If the eye must be led: one dashed frame (`L.mark`) or one word block (`L.banner`), rarely |
 | Sound | Soft pops, ticks, scribbles; slow electric keys, bass and a dry beat. Narrator Tano |
 
 **Build one picture, not slides.** The main thing (a bank, a server, a customer) stays on the board, usually at the top, and the next idea grows out of it: a line, then a panel. Change the whole

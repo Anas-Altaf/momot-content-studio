@@ -40,6 +40,9 @@ Every kit has the same tools under the same names; the list is at the top of `ba
 A kit fixes the hand (line, light, type, colour roles, movement) and nothing else. It must carry a subject nobody has thought of yet. So: no subject words, no finished scenes, no typed positions in
 a kit; tools that take any content and any size; everything optional. `tools/range.sh <name>` draws a kit's `range.html`, unrelated subjects in both formats, as the test of that.
 
+**The kit never chooses the picture; the sentence does.** For each sentence, find the one object that says it, draw it in the hand of the kit, and leave the rest of the board empty. Cover the labels: if
+the picture no longer says the sentence, change the picture. See [night-board](night-board/LOOK.md#the-picture-is-the-sentence).
+
 ## The rules that keep it one studio
 
 1. **Draw with the kit.** If the kit has it, never draw your own version: no second kind of button, window, arrow, tick or phone.
