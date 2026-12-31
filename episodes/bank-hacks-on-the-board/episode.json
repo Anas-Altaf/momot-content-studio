@@ -3,49 +3,50 @@
  "subtheme": "night-board",
  "narrator": "tano",
  "voice": {
-  "speed": 1.2
+  "speed": 1.0,
+  "breath": 0.42
  },
  "title": "Pakistan's bank hacks, explained",
- "text": "On December seventh, hackers robbed a Pakistani bank in two hours. No masks. No getaway car. The target: Bank of Khyber, seventy percent owned by a provincial government. Between eight and ten in the morning, staff saw unusually large transfers leaving. So they did what every engineer does in a crisis. They unplugged it. Then came the status update. Quote, system maintenance. Later, that became, malicious activity. How much is gone? The bank says a hundred and twenty to a hundred and fifty million rupees. Federal cybercrime investigators say three hundred and twenty. That's quite a rounding error. The money went to accounts at another bank, and to digital wallets. Six days later, one suspect was arrested in Multan, trying to withdraw cash. The bank says customers got their money back within a week. So how did they get in? The public still doesn't know. No exploit has been named. And investigators are checking whether somebody in the bank's own IT department helped. But here's what should bother you. Since twenty twenty-three, State Bank rules require software that flags strange transfers in real time. By the bank's own account, it was staff who noticed. Then it got worse. In the second half of December, the State Bank logged around sixteen more attacks. It says no customer lost a rupee. It won't say which banks. And in the last days of the year, apps started dropping like a bad deploy. Easypaisa, precautionary maintenance. MCB, paused as a precaution. Dubai Islamic, security updates. Standard Chartered, a technical fault, not an attack. JazzCash, a busy day after an update. Five disruptions, five explanations, and no confirmed link. So why pull the plug? Patching. The State Bank says services may go offline while banks install security fixes. And they have until January fifteenth to let outside testers try to break in. That's good news. It's also an admission. Ninety-two percent of retail payments here are digital, and the locks are being changed while the shop is open. Your move is boring. Never share a code. Turn on alerts. And if your bank says system maintenance, check your balance.",
+ "text": "On December seventh, hackers robbed a Pakistani bank in two hours. No masks. No getaway car. The bank was Bank of Khyber, and seventy percent of it belongs to the provincial government. So it's morning, somewhere between eight and ten, and the staff notice some really big transfers going out. And they do what every engineer does in a crisis. They pull the plug. Then the bank puts out a status update. System maintenance. And later, that same maintenance turns into malicious activity. So how much money is gone? The bank says a hundred and twenty to a hundred and fifty million rupees. The cybercrime guys say three hundred and twenty. You know, just a small difference in the math. The money went into accounts at another bank, and into digital wallets. Six days later, a suspect gets caught in Multan, trying to pull out cash. And the bank says customers got their money back within a week. Okay, so how did the hackers get in? Nobody has told us. Nobody has even said what the loophole was. And investigators are also checking if someone in the bank's own IT department helped. But here's the part that should worry you. Since twenty twenty-three, the State Bank wants every bank to have software that catches weird transfers right away. And the bank itself says it was the staff who caught it. Then things got worse. In the second half of December, the State Bank counted around sixteen more attacks. They say not one customer lost a single rupee. Which banks? That, they didn't say. And in the last few days of the year, apps start going down, one by one. Easypaisa, maintenance, just as a precaution. MCB, paused, also a precaution. Dubai Islamic, security updates. Standard Chartered, a technical fault, not an attack. And JazzCash, just a busy day after an update. Five apps, five different reasons, and no confirmed link. So why are they pulling the plug? Patching. The State Bank says services can go offline while the security fixes go in. And by January fifteenth, banks have to let outside testers try to hack them. Which is good. But it also means there's a problem. Ninety-two percent of retail payments here are digital. So the shop is open, and they're still changing the locks. What should you do? Simple. Don't give your code to anyone. Keep your alerts on. And if your bank ever says system maintenance, go check your balance.",
  "pauses": [
   [
    "car.",
-   0.25
-  ],
-  [
-   "it.",
-   0.55
-  ],
-  [
-   "maintenance.",
-   0.35
-  ],
-  [
-   "activity.",
-   0.35
-  ],
-  [
-   "error.",
    0.3
   ],
   [
-   "helped.",
-   0.4
-  ],
-  [
-   "noticed.",
+   "plug.",
    0.6
   ],
   [
-   "banks.",
-   0.35
+   "activity.",
+   0.4
+  ],
+  [
+   "math.",
+   0.4
+  ],
+  [
+   "helped.",
+   0.45
+  ],
+  [
+   "it.",
+   0.6
+  ],
+  [
+   "say.",
+   0.4
   ],
   [
    "link.",
-   0.5
+   0.55
   ],
   [
-   "open.",
+   "problem.",
+   0.4
+  ],
+  [
+   "locks.",
    0.5
   ]
  ],
@@ -62,31 +63,31 @@
     0.55
    ],
    [
-    "unplugged",
+    "plug",
     0.6
    ],
    [
-    "unplugged+0.12",
+    "plug+0.12",
     0
    ],
    [
-    "Then-0.1",
+    "upd-0.1",
     0
    ],
    [
-    "Then",
+    "upd",
     0.3
    ],
    [
-    "malicious",
+    "mal",
     0.45
    ],
    [
-    "How",
+    "how",
     0.4
    ],
    [
-    "three",
+    "n320",
     0.6
    ],
    [
@@ -102,7 +103,7 @@
     0.25
    ],
    [
-    "But",
+    "bother",
     0.35
    ],
    [
@@ -110,8 +111,16 @@
     0.45
    ],
    [
-    "Then#2",
+    "worse",
     0.6
+   ],
+   [
+    "count",
+    0.8
+   ],
+   [
+    "which",
+    0.5
    ],
    [
     "last",
@@ -126,15 +135,15 @@
     0.45
    ],
    [
-    "Patching",
-    0.65
+    "patch",
+    0.6
    ],
    [
-    "Ninety-two",
+    "nine",
     0.8
    ],
    [
-    "open",
+    "change",
     0.7
    ],
    [
@@ -142,7 +151,7 @@
     0.6
    ],
    [
-    "balance",
+    "bal",
     0.7
    ],
    [
@@ -154,5 +163,66 @@
     0
    ]
   ]
+ },
+ "finish": "solid",
+ "marks": {
+  "masks": "masks",
+  "car": "car",
+  "target": "Khyber",
+  "own": "seventy",
+  "log": "morning",
+  "big": "big",
+  "so": "engineer",
+  "plug": "pull",
+  "upd": "Then",
+  "sys": "System",
+  "mal": "malicious",
+  "how": "much",
+  "b120": "hundred",
+  "inv": "cybercrime",
+  "n320": "three",
+  "round": "small",
+  "went": "went",
+  "wal": "wallets",
+  "six": "Six",
+  "cash": "cash",
+  "arr": "caught",
+  "back": "customers",
+  "week": "week",
+  "get": "Okay",
+  "pub": "Nobody",
+  "expl": "loophole",
+  "it": "someone",
+  "bother": "But",
+  "soft": "software",
+  "staff": "staff#2",
+  "noticed": "caught#2",
+  "worse": "Then#2",
+  "second": "second",
+  "count": "counted",
+  "rupee": "single",
+  "which": "Which",
+  "last": "last",
+  "E": "Easypaisa",
+  "M": "MCB",
+  "D": "Dubai",
+  "S": "Standard",
+  "J": "JazzCash",
+  "link": "confirmed",
+  "why": "why",
+  "patch": "Patching",
+  "install": "fixes",
+  "until": "January",
+  "test": "testers",
+  "good": "good",
+  "nine": "Ninety-two",
+  "locks": "shop",
+  "change": "changing",
+  "move": "What",
+  "code": "code",
+  "alerts": "alerts",
+  "mnt": "maintenance#4",
+  "chk": "check",
+  "bal": "balance"
  }
 }

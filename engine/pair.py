@@ -3,7 +3,7 @@ usage: pair.py <episode_dir> <pair>            puts the pair together and prints
        pair.py <episode_dir> <spoken> voice    prepares the folder in which that language is recorded, and prints it
 The film is written once, in English. langs/<language>.json in the episode holds everything another language needs:
   text, say, pauses   the script in that language, see docs/LANGUAGES.md
-  marks               which word of this script stands for the word the film waits for: {"masks": "ماسک", "Then#2": "پھر#2"}
+  marks               which word of this script stands for each moment the film names, the same names as in episode.json: {"plug": "نکال", "worse": "پھر#2"}
   screen              the words on the screen: {"Your move": "اب آپ"}
   captions            {"en": [...]} the script's sentences in another language, one for one, for a pair whose screen is not in the spoken language"""
 import json, pathlib, re, shutil, sys
@@ -12,13 +12,9 @@ spoken, _, screen = pair.partition("-"); screen = screen or spoken
 for q in {spoken, screen}:
     if not (ROOT / f"languages/{q}.json").exists(): stop(f"no language '{q}'. Ready: {', '.join(sorted(f.stem for f in (ROOT / 'languages').glob('*.json')))}")
     if q != "en" and not (ep / f"langs/{q}.json").exists(): stop(f"this film has no {ep.name}/langs/{q}.json yet")
-own = lambda q: {} if q == "en" else read(ep / f"langs/{q}.json"); V, W = own(spoken), own(screen); P = read(ROOT / f"languages/{spoken}.json"); marks = V.get("marks", {})
-def ref(x):
-    """A moment of the English film, in the words of the spoken language."""
-    if spoken == "en" or not isinstance(x, str): return x
-    m = re.match(r"^(.+?(?:#\d+)?)([+-][\d.]+)?$", x); return x if m[1] == "end" else marks[m[1]] + (m[2] or "") if m[1] in marks else stop(f"langs/{spoken}.json: marks has no '{m[1]}'")
+own = lambda q: {} if q == "en" else read(ep / f"langs/{q}.json"); V, W = own(spoken), own(screen); P = read(ROOT / f"languages/{spoken}.json"); marks = V.get("marks", {}) if spoken != "en" else E.get("marks", {})
 if spoken != "en":
-    E.update({k: V[k] for k in ("text", "say", "title") if k in V}, pauses=V.get("pauses", []), narrator=V.get("narrator", P["narrator"]), voice={**P["voice"], **V.get("voice", {})}); E["music"] = {**E.get("music", {}), "energy": [[ref(a), b] for a, b in E.get("music", {}).get("energy", [[0, 1]])]}
+    E.update({k: V[k] for k in ("text", "say", "title") if k in V}, pauses=V.get("pauses", []), narrator=V.get("narrator", P["narrator"]), voice={**P["voice"], **V.get("voice", {})})
 E.update(language=spoken, screen=screen, marks=marks); home = ep / "langs" / spoken
 if len(sys.argv) > 3:
     home.mkdir(parents=True, exist_ok=True); (home / "episode.json").write_text(json.dumps(E, ensure_ascii=False, indent=1)); print(home); sys.exit()
@@ -28,7 +24,7 @@ film = (ep / "film.html").read_text(); used = set(re.findall(r'\btr\("((?:[^"\\]
 if screen != "en":
     if miss := sorted(used - set(W["screen"])): stop(f"langs/{screen}.json: screen has no words for {miss}")
     E["words"] = W["screen"]
-if spoken != "en" and (miss := sorted(set(re.findall(r'\bat\("([^"]+)"\)', film)) - set(marks))): stop(f"langs/{spoken}.json: marks has no {miss}")
+if miss := sorted(set(read(ep / "episode.json").get("marks", {})) - set(marks)): stop(f"langs/{spoken}.json: marks has no {miss}")
 S = read(src / "speech.json")
 if spoken != screen:                                          # captions: each sentence keeps its time, its words share it by length
     cut, cap = [[]], V["captions"][screen] if spoken != "en" else W["captions"][spoken]

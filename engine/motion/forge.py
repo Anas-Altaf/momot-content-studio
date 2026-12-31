@@ -8,7 +8,7 @@ from svgelements import Path, Line, Move, Close
 def rgb(h): return tuple(((int(h[i:i + 2], 16) / 255) + .055) ** 2.4 / 1.055 ** 2.4 if int(h[i:i + 2], 16) > 10 else int(h[i:i + 2], 16) / 255 / 12.92 for i in (1, 3, 5)) + (1,)
 def rich(h):
     """The colour of a light: deeper than its name, because a bright line looks paler than it is."""
-    r = rgb(h)[:3]; m = max(r); return tuple(m * (v / m) ** 1.75 for v in r) + (1,)
+    r = rgb(h)[:3]; m = max(r); return tuple(m * (v / m) ** 2.2 for v in r) + (1,)
 class Forge:
     def __init__(f, col, px, samples=48):
         bpy.ops.wm.read_factory_settings(use_empty=True); s = f.s = bpy.context.scene; f.col = col; f.mats = {}
@@ -35,6 +35,8 @@ class Forge:
         elif kind == "stone": put((.115, .125, .150, 1), .15, .42, .35); texture(30, .22, .30, .58)
         elif kind == "glass": put((.004, .005, .008, 1), 0, .06, 1)
         elif kind == "gold": put(tuple(v ** .8 for v in rgb(f.col)[:3]) + (1,), 1, .22); texture(14, .04, .16, .30)
+        elif kind == "cash": put((.95, .52, .12, 1), .2, .45)
+        elif kind == "tube": put(rgb(f.col), 0, .25, .6); I["Emission Color"].default_value = rich(f.col); I["Emission Strength"].default_value = .75
         elif kind == "warm": put((0, 0, 0, 1), 0, .4); I["Emission Color"].default_value = (1, .40, .10, 1); I["Emission Strength"].default_value = 1.05
         elif kind in ("glow", "dim"): put((0, 0, 0, 1), 0, .4); I["Emission Color"].default_value = rich(f.col); I["Emission Strength"].default_value = 2.6 if kind == "glow" else .6
         return m
@@ -122,8 +124,27 @@ def gold(f):
     b = bmesh.new(); bmesh.ops.create_cube(b, size=1); [setattr(v, "co", Vector((v.co.x * (3.0 if v.co.z < 0 else 2.6), v.co.y * (1.7 if v.co.z < 0 else 1.32), v.co.z * .86))) for v in b.verts]; me = bpy.data.meshes.new("g"); b.to_mesh(me); b.free(); o = f.add(me, "gold", (0, 0, 0), .10, 6); o.rotation_euler = (math.radians(52), 0, math.radians(0))
     e = bpy.data.objects.new("e", None); f.s.collection.objects.link(e); e.rotation_euler = (math.radians(52), 0, 0)
     for w, h, k, z in ((2.1, .86, "gold", .425), (1.9, .68, "gold", .43)): q = f.box(0, 0, 0, w, h, .02, k, .01); q.location = (0, 0, z); q.parent = e
-MODELS = {"bank": bank, "gold": gold}
+def atm(f):
+    """A cash machine in a wall: lit screen, keys, a slot with notes coming out."""
+    f.box(0, -.10, -1.5, 2.3, .7, 3.0, "metal", .07); f.box(0, -.16, -1.36, 2.02, .1, 2.72, "stone", .05); f.box(0, -.21, .28, 1.62, .1, .98, "metal", .04); f.box(0, -.235, .36, 1.44, .06, .82, "dim", .02)
+    for x, y, w in ((-.36, .92, .54), (-.24, .74, .78), (-.42, .56, .42)): f.box(x, -.25, y, w, .02, .055, "glow", 0)
+    f.box(.44, -.25, .52, .30, .02, .30, "glow", .01)
+    for i in range(3):
+        for j in range(4): f.box(-.56 + i * .21, -.30, -.06 - j * .155, .16, .12, .11, "steel", .02)
+    f.box(.42, -.26, -.16, .62, .12, .10, "metal", .02); f.box(.42, -.275, -.125, .50, .02, .03, "glow", 0)
+    f.box(0, -.27, -1.02, 1.36, .16, .20, "steel", .03); f.box(0, -.285, -.955, 1.18, .02, .07, "glass", 0)
+    for i in range(3): o = f.box(0, -.62 - i * .015, -.945 + i * .022, 1.02, .40, .014, "cash", .004); o.rotation_euler = (math.radians(-9), 0, 0)
+def pillars(f):
+    """A bank front with ten columns, seen from straight ahead. In its own colour the columns are lit from inside; in white they are stone: show a share of ten by laying one over the other."""
+    lit = f.col.upper() != "#F4F4F1"; z = -1.28
+    for w, h in ((3.2, .11), (3.06, .11)): f.box(0, -.42, z, w, 1.1, h, "stone", .016); z += h
+    for i in range(10):
+        x = -1.35 + i * .30; f.box(x, -.30, z, .24, .28, .06, "stone", .01); f.turned(x, -.16, z + .06, [(.105, 0), (.105, .03), (.09, .05), (.085, .08), (.075, 1.18), (.08, 1.21), (.10, 1.24), (.10, 1.27)], "tube" if lit else "stone", flutes=0 if lit else 14, n=36); f.box(x, -.31, z + 1.33, .25, .29, .08, "stone", .01)
+    f.box(0, .16, z, 2.96, .2, 1.42, "metal", .01); top = z + 1.41; f.box(0, -.36, top, 3.06, .8, .15, "stone", .014); f.box(0, -.40, top + .15, 3.18, .88, .06, "stone", .012)
+    for i in range(30): f.box(-1.47 + i * .1014, -.385, top + .095, .05, .05, .05, "stone", .005)
+    b = top + .21; f.curve([([(-1.6, b), (1.6, b), (0, b + .72)], True)], "stone", -.41, .85, .02); f.curve([([(-1.28, b + .07), (1.28, b + .07), (0, b + .62)], True)], "metal", -.422, .05, .008); f.curve([([(-1.28, b + .07), (1.28, b + .07), (0, b + .62)], True)], "glow", -.432, tube=.011)
+MODELS = {"bank": bank, "gold": gold, "atm": atm, "pillars": pillars}
 if __name__ == "__main__":
     import time; out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     for j in json.loads(pathlib.Path(sys.argv[1]).read_text()):
-        t = time.time(); f = Forge(j["col"], j.get("px", 640), j.get("samples", 48)); MODELS[j["name"]](f) if j["name"] in MODELS and not j.get("flat") else f.icon(j["parts"]); f.turn(j.get("turn", -16)); name = f"{j['name']}-{j['col'][1:].upper()}"; f.shoot(out / f"{name}.png"); im = Image.open(out / f"{name}.png"); box = im.getchannel("A").point(lambda v: 255 * (v > 24)).getbbox() or (0, 0, *im.size); im.save(out / f"{name}.webp", quality=92, method=4); (out / f"{name}.png").unlink(); I = out / "index.json"; D = json.loads(I.read_text()) if I.exists() else {}; D[name] = [round(v / im.width, 4) for v in box]; I.write_text(json.dumps(D, indent=0, sort_keys=True)); print(f"MADE {j['name']} {time.time() - t:.1f}s", flush=True)
+        t = time.time(); f = Forge(j["col"], j.get("px", 640), j.get("samples", 48)); MODELS[j["name"]](f) if j["name"] in MODELS and not j.get("flat") else f.icon(j["parts"]); f.turn(j.get("turn", 0 if j["name"] in ("pillars", "store", "atm", "scanner", "phone", "screen") else -16)); name = f"{j['name']}-{j['col'][1:].upper()}"; f.shoot(out / f"{name}.png"); im = Image.open(out / f"{name}.png"); box = im.getchannel("A").point(lambda v: 255 * (v > 24)).getbbox() or (0, 0, *im.size); im.save(out / f"{name}.webp", quality=92, method=4); (out / f"{name}.png").unlink(); I = out / "index.json"; D = json.loads(I.read_text()) if I.exists() else {}; D[name] = [round(v / im.width, 4) for v in box]; I.write_text(json.dumps(D, indent=0, sort_keys=True)); print(f"MADE {j['name']} {time.time() - t:.1f}s", flush=True)

@@ -18,6 +18,7 @@ def when(x):
     if isinstance(x, (int, float)): return float(x)
     m = re.fullmatch(r"(.+?)(?:#(\d+))?([+-][\d.]+)?", x); w, n, d = m[1], int(m[2] or 1), float(m[3] or 0)
     if w == "end": return D + d
+    if (k := w + (f"#{m[2]}" if m[2] else "")) in E.get("marks", {}): w, _, n = E["marks"][k].partition("#"); n = int(n or 1); m = re.fullmatch(r"(.+?)(?:#(\d+))?([+-][\d.]+)?", E["marks"][k] + (m[3] or ""))
     hit = [q for q in SP["words"] if norm(q["w"]) == norm(w)]; same = [q for q in hit if q["w"].strip(".,!?;:'\"") == w]; q = same[0] if same and not m[2] else hit[n - 1] if len(hit) >= n else sys.exit(f"'{x}' is not in the script"); return q["s"] + LEAD + d - .06
 class Bus:
     def __init__(self): self.b = np.zeros((N + SR * 6, 2))

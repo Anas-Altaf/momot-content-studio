@@ -10,7 +10,7 @@ if SUB != "auto-subtheme":                                      # a fixed look: 
     if not (SUBS / SUB / "look.json").exists(): sys.exit(f"no sub-theme '{SUB}'. Use one of: auto-subtheme, {', '.join(sorted(q.parent.name for q in SUBS.glob('*/look.json')))}")
     LK = json.loads((SUBS / SUB / "look.json").read_text()); [E.__setitem__(k, LK.get(k, []) + [x for x in E.get(k, []) if x not in LK.get(k, [])]) for k in ("fonts", "libs")]
 LANG = E.get("language", "en"); SCR = E.get("screen", LANG); UR = SCR == "ur";          # what is spoken, and what is read
-NQ = "@fontsource/noto-nastaliq-urdu"
+NQ = "@fontsource/gulzar"
 lead = E.get("lead", .5); dur = round(lead + S["duration"] + E.get("tail", 1.5), 3)
 def pkg(x): p = x.split("/"); return "/".join(p[:2]) if x[0] == "@" else p[0]
 need = {"gsap"} | ({NQ} if UR else set()) | {pkg(x) for x in E.get("fonts", []) + E.get("libs", []) + list(E.get("data", {}).values())}; miss = [p for p in sorted(need) if not (NM / p).exists()]
@@ -27,10 +27,10 @@ for x in E.get("fonts", []):
     for u in set(re.findall(r"url\(\.?/?([^)]+?\.woff2)\)", keep)): (d / u).parent.mkdir(parents=True, exist_ok=True); shutil.copy(NM / pkg(x) / u, d / u)
     (d / pathlib.Path(css).name).write_text(keep); head.append(f'<link rel="stylesheet" href="fonts/{d.name}/{pathlib.Path(css).name}">')
 if UR:                                                           # every font of the look gets the Urdu letters it lacks, so no kit and no film has to name another font
-    f = next((NM / NQ / "files").glob("*-arabic-700-normal.woff2")); (M / "fonts").mkdir(exist_ok=True); shutil.copy(f, M / "fonts/urdu.woff2"); faces = set()
+    f = next((NM / NQ / "files").glob("*-arabic-400-normal.woff2")); (M / "fonts").mkdir(exist_ok=True); shutil.copy(f, M / "fonts/urdu.woff2"); faces = set()
     for b in [b for q in (M / "fonts").glob("*/*.css") for b in re.findall(r"@font-face\s*{.*?}", q.read_text(), re.S)]:          # with the weights of the font itself, or the browser takes one of the two for everything
         d = dict(re.findall(r"(font-(?:family|weight|stretch|style)):\s*([^;}]+)", b)); faces.add(";".join(f"{k}:{v.strip()}" for k, v in sorted(d.items())))
-    head.append("<style>" + "".join(f"@font-face{{{q};src:url(fonts/urdu.woff2) format('woff2');size-adjust:88%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}}" for q in sorted(faces)) + "</style>")
+    head.append("<style>" + "".join(f"@font-face{{{q};src:url(fonts/urdu.woff2) format('woff2');size-adjust:106%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}}" for q in sorted(faces)) + "</style>")
 STORES = [SUBS / SUB / "objects", ep / "objects"]
 def objects():
     """Solid things already made, for a kit whose finish is solid."""
