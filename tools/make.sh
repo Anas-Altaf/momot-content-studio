@@ -9,7 +9,11 @@ if [ "$STEP" = voice ] || [ "$STEP" = all ]; then "$PY" "$ROOT/engine/speak.py" 
 if [ "$STEP" = draft ] && [ ! -f "$EP/speech.json" ]; then "$PY" "$ROOT/engine/speak.py" "$EP" 2>&1 | tail -1; fi
 mix() { # mix <seconds> <loudness> <peak> <lead in ms>: voice, music and effects into _mix.wav
   local DUR=$1 LUFS=$2 TP=$3 LEADMS=$4
-  ffmpeg -v error -y -i "$EP/voice.wav" -i "$EP/music.wav" -i "$EP/sfx.wav" -filter_complex "[0:a]aresample=48000,adelay=$LEADMS,apad=whole_dur=$DUR,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:makeup=2,pan=stereo|c0=c0|c1=c0,asplit=3[v][k][k2];[1:a]volume=0.42[m];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=300[d];[2:a]volume=1.0[x];[x][k2]sidechaincompress=threshold=0.06:ratio=2:attack=10:release=200[y];[v][d][y]amix=inputs=3:normalize=0,loudnorm=I=$LUFS:TP=$TP:LRA=11[a]" -map "[a]" -t "$DUR" -ar 48000 "$EP/_mix.wav"
+  local MV G; MV="$("$PY" -P "$ROOT/engine/music.py" level "$EP")" || exit 1
+  ffmpeg -v error -y -i "$EP/voice.wav" -i "$EP/music.wav" -i "$EP/sfx.wav" -filter_complex "[0:a]aresample=48000,adelay=$LEADMS,apad=whole_dur=$DUR,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:makeup=2,pan=stereo|c0=c0|c1=c0,asplit=3[v][k][k2];[1:a]volume=$MV[m];[m][k]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=300[d];[2:a]volume=1.0[x];[x][k2]sidechaincompress=threshold=0.06:ratio=2:attack=10:release=200[y];[v][d][y]amix=inputs=3:normalize=0[a]" -map "[a]" -t "$DUR" -ar 48000 -c:a pcm_f32le "$EP/_pre.wav"
+  # one gain for the whole film: a loudness filter that follows the sound would lift the music in every gap
+  G="$(ffmpeg -hide_banner -i "$EP/_pre.wav" -af ebur128 -f null - 2>&1 | awk -v want="$LUFS" '/^ +I:/{v=$2} END{print want-v}')"
+  ffmpeg -v error -y -i "$EP/_pre.wav" -af "volume=${G}dB,alimiter=limit=$(awk -v t="$TP" 'BEGIN{print 10^((t-.3)/20)}'):level=0:attack=3:release=60" -ar 48000 "$EP/_mix.wav"; rm -f "$EP/_pre.wav"
 }
 deliver() { # join picture and sound, then report length and loudness
   OUT="$EP/$(basename "$EP")-$F$D.mp4"; ffmpeg -v error -y -i "$EP/_v.mp4" -i "$EP/_mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -t "$DUR" "$OUT"; rm -f "$EP"/_v.mp4 "$EP"/_mix.wav "$EP"/_render.log

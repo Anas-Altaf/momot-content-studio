@@ -53,10 +53,10 @@
  "lead": 0.3,
  "tail": 2.5,
  "music": {
-  "track": {
-   "file": "assets/music/someones-in-the-attic.mp3",
-   "from": 0,
-   "bpm": 80
+  "want": {
+   "pace": 85,
+   "feel": "dark",
+   "drive": 0.4
   },
   "energy": [
    [

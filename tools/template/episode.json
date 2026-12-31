@@ -7,5 +7,5 @@
  "pauses": [["waits.", 0.4]],
  "lead": 0.3,
  "tail": 1.5,
- "music": { "energy": [[0, 0.4], ["asks", 0.7], ["end", 0]] }
+ "music": { "want": { "pace": 85, "feel": "bright", "drive": 0.4 }, "energy": [[0, 0.4], ["asks", 0.7], ["end", 0]] }
 }

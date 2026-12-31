@@ -18,7 +18,7 @@
 
 | Track | By | Licence | From |
 |---|---|---|---|
-| Someones In The Attic (`assets/music/someones-in-the-attic.mp3`) | HoliznaCC0 | CC0 1.0, free for any use, no credit required | [Free Music Archive](https://freemusicarchive.org/music/holiznacc0/beats-from-the-crypt) |
+| Moon Unit, Ghost Town, Fractured, Calm Currents, Still Life (`assets/music/`) | HoliznaCC0 | CC0 1.0, free for any use, no credit required | [Free Music Archive](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi) |
 
 ## Real logos, app icons and app screens
 

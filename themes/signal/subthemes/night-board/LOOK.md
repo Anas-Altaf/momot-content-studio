@@ -58,7 +58,7 @@ you only write `L.icon("bank", x, y, size, { col: C.cyan })`.
 | Colours | `yellow` money · `cyan` the main actor · `purple` those who check · `red` wrong · `green` fine · `white` everyone else. A colour is a name and never changes in a film |
 | Letters | Permanent Marker for a few big words · Figtree for text · JetBrains Mono for time and amounts · Urdu: Gulzar, by itself |
 | Voice | Tano in English, Ellis in Urdu. Breath only where a thought ends: `engine/breath.py` does it with every recording |
-| Music | A track made by a person beats a computed one: `"music": {"track": {"file", "from", "bpm"}, "energy"}`. Only CC0 or a licence that allows business use, written into CREDITS.md. The energy leads it: dull and far when calm, open when it rises, silent for the best moment. Sounds only for what is seen |
+| Music | Say what the film wants, not which track: `"music": {"want": {"pace": 85, "feel": "dark", "drive": 0.4}, "energy": [...]}`. The studio takes the best clean track of its library (`./studio music <film>` shows the order), and measures how loud it may be: the voice stays 22 dB above it. Nothing fits? Add a track: `engine/music.py add`; it refuses noisy ones. Only CC0 or a licence that allows business use. The energy leads it: dull and far when calm, open when it rises, silent for the best moment. Sounds only for what is seen |
 
 ## The tools
 

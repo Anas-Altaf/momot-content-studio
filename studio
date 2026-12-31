@@ -10,6 +10,7 @@ help() { cat <<'T'
     real <film>                         fetch the real logos, app icons and screens of everybody the script names
     assets <film>                       make the things it shows and lay them on one sheet: look at every one
     voice <film> [language]             record the script: en (default) or ur
+    music <film> [--clip out.mp4]       which tracks of the library suit this film; the best is taken by itself
     look <film> <3,9.5,20> [pair] [fmt] draw some moments, in seconds
     review <film> [pair] [fmt]          let the machine look for known mistakes
     render <film> [pair] [fmt]          the finished film. It is reviewed first, and stops if something is wrong
@@ -35,6 +36,7 @@ case "$c" in
   real) ready; f="$(film "$@")"; exec "$PY" -P engine/motion/real.py "$f" "${@:2}" ;;
   assets) ready; f="$(film "$@")"; exec tools/assets.sh "$f" "${@:2}" ;;
   voice) ready; f="$(film "$@")"; l="${2:-en}"; if [ "$l" = en ]; then exec "$PY" engine/speak.py "$f"; else exec tools/pair.sh "$f" "$l-$l" vertical voice; fi ;;
+  music) ready; f="$(film "$@")"; exec "$PY" -P engine/music.py for "$f" "${@:2}" ;;
   look) ready; f="$(film "$@")"; exec tools/pair.sh "$f" "${3:-en-en}" "${4:-vertical}" look "${2:?which seconds? such as 3,9.5,20}" ;;
   review) ready; f="$(film "$@")"; d="$(place "$f" "${2:-en-en}")"; exec tools/review.sh "$d" "${3:-vertical}" ;;
   render) ready; f="$(film "$@")"; exec tools/pair.sh "$f" "${2:-en-en}" "${3:-vertical}" render ;;
