@@ -1,0 +1,130 @@
+{
+ "theme": "signal",
+ "subtheme": "paper-atlas",
+ "narrator": "tano",
+ "voice": {
+  "speed": 1.2,
+  "breath": 0.34
+ },
+ "title": "Where stolen bank money goes",
+ "text": "Rob a bank in nineteen ninety-five, and your problem is carrying the money. Rob one today, and your problem is thirty minutes. Here's why. Every second, Pakistan's instant payment system moves about a hundred payments. It's called Raast. It's very fast, and it doesn't care whose money it is. So stolen money never waits in one account. It's split, sent on, and split again. Banks call this layering. The last stop is cash, because cash has no undo button. Take a real case, from the banking ombudsman's files. A man lives abroad. His account is dormant. His old phone number now belongs to somebody else, and the bank never properly removed it. Then the bank switches on digital banking, without his consent. In thirty-five days, thirty-eight million rupees leave. Some to accounts in the same bank. The rest to three others. No alert was sent. And most of it was gone before anyone put a hold on it. December's Bank of Khyber hack follows the same map. Another bank, then digital wallets, then cash. Investigators say three hundred and twenty million left. About twenty million was frozen. That's six percent. But the banks have a clock too. When you report a fraud, your bank has thirty minutes to flag it. The receiving bank has thirty minutes to freeze it. Miss that, and the late bank pays. In the dormant account, the ombudsman held the bank liable for all of it. The bank has appealed. So the thieves have a system, and the banks have a system. The only clock with no deadline is yours. It starts when you notice. So turn on alerts, and notice fast.",
+ "pauses": [
+  [
+   "minutes.",
+   0.5
+  ],
+  [
+   "button.",
+   0.5
+  ],
+  [
+   "consent.",
+   0.5
+  ],
+  [
+   "it.#2",
+   0.4
+  ],
+  [
+   "percent.",
+   0.6
+  ],
+  [
+   "pays.",
+   0.5
+  ],
+  [
+   "appealed.",
+   0.5
+  ]
+ ],
+ "lead": 0.3,
+ "tail": 2.0,
+ "music": {
+  "bpm": 82,
+  "chords": [
+   "Am9",
+   "Fmaj9",
+   "Dm9",
+   "E7"
+  ],
+  "energy": [
+   [
+    0,
+    0.72
+   ],
+   [
+    "Every",
+    0.66
+   ],
+   [
+    "Banks",
+    0.72
+   ],
+   [
+    "button.",
+    0.45
+   ],
+   [
+    "Take",
+    0.52
+   ],
+   [
+    "thirty-five",
+    0.74
+   ],
+   [
+    "No-0.15",
+    0
+   ],
+   [
+    "most-0.5",
+    0
+   ],
+   [
+    "most-0.2",
+    0.6
+   ],
+   [
+    "December's",
+    0.74
+   ],
+   [
+    "percent.",
+    0.45
+   ],
+   [
+    "But",
+    0.66
+   ],
+   [
+    "pays",
+    0.72
+   ],
+   [
+    "dormant#2",
+    0.5
+   ],
+   [
+    "thieves",
+    0.72
+   ],
+   [
+    "yours",
+    0.4
+   ],
+   [
+    "alerts",
+    0.74
+   ],
+   [
+    "end-0.8",
+    0.72
+   ],
+   [
+    "end",
+    0
+   ]
+  ]
+ }
+}
