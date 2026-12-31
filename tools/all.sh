@@ -2,7 +2,8 @@
 # One film in every shape and language you ask for, one after another. usage: all.sh <episode_dir> <vertical,landscape,square,portrait> [pairs...]
 # For each: the finished film, a smaller one to send (-share), and a sheet with every second (-sheet.jpg) to look at before anybody else does. The single frames are thrown away.
 set -uo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"; EP="$(realpath "$1")"; N="$(basename "$EP")"; IFS=, read -ra F <<<"$2"; shift 2; bad=0
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; EP="$(realpath "$1")"; N="$(basename "$EP")"; IFS=, read -ra F <<<"$2"; shift 2; bad=0; mkdir -p "$ROOT/work"
+exec 8>"$ROOT/work/_queue"; flock 8          # one film after another: started together, they wait for their turn
 for f in "${F[@]}"; do for p in "${@:-en-en}"; do
   D="$EP/langs/$N-$p"; O="$D/$N-$p-$f"
   if ! "$ROOT/tools/pair.sh" "$EP" "$p" "$f" render >"$ROOT/work/all-$N-$p-$f.log" 2>&1; then echo "FAILED $f $p"; grep -E 'to fix|^ +[0-9.]+ s|rror|not made|names' "$ROOT/work/all-$N-$p-$f.log" | head -8; bad=1; continue; fi

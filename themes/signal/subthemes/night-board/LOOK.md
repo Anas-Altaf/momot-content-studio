@@ -70,7 +70,7 @@ you only write `L.icon("bank", x, y, size, { col: C.cyan })`.
 | Money, data, people moving | `L.flowing(t, from, to, {bow, n, t0, t1, col})` |
 | Amounts | `L.pile` bars on the floor · `L.ring` a share, or steps with `parts` · `L.graph` a live line · `L.count`, `L.bars` for tables |
 | Real things | `L.real("name", x, y, size, {on: "plate" \| "disc"})`: dark logos need a lit ground · `L.phone(x, y, size, {app, off})`: a phone with the real app open, `off` lets it go dark |
-| From one scene to the next | `L.scene(..., {to: "next" \| "back" \| "up" \| "down" \| "stay"})` · `L.carry(moment, [x, y, size], [x, y, size], draw)`: one thing stays and changes while the board moves on. Both scenes leave it out while `on(t)` |
+| From one scene to the next | `L.scene(..., {to: "next" \| "back" \| "up" \| "down" \| "stay"})` · `L.carry(moment, [x, y, size], [x, y, size], draw)`: one thing stays and changes while the board moves on. Both scenes leave it out while `on(t)` · A thing that waits outside the picture is drawn only from its moment on: while the view travels, outside is inside |
 | Drawn by hand | `const m = L.mark("check", T.good, {col})`, then `m(t, x, y, size)`: the pen is seen **and heard**. Known: check, cross, question, exclaim, circle, under, strike, arrow; or give your own strokes as paths. For a judgement, a doubt, a stress: not decoration |
 | Hits, safety, notices | `L.strike` · `L.dome` · `L.sign` (hangs, swings, turns over) |
 | Frames for real screens only | `L.box`, `L.window`, `L.card`, `L.slab` |

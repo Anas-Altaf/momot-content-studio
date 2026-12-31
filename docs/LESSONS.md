@@ -19,6 +19,8 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 | One big red cross over five apps, for "no confirmed link" | The mark was put in the middle because there was room | What exactly is denied? Put the mark on that, and on nothing else |
 | A cross that was still being drawn when its scene left, only in Urdu | The timing was tuned on one language; the other speaks faster | Does it still fit when somebody says this in half the time? Tie things to moments, never to seconds that happened to work |
 | Background music, tried three times, disturbed every time | It was added because films usually have it, by somebody who cannot hear it | Does this film need it, or do I only expect it? What is not there cannot disturb |
+| A ship sailing through the scene before its own | It waited just outside the picture, and the view travelled over it | Where is each thing before its moment? If it can be seen, it is not waiting |
+| Two scenes in the same place, with a journey between them | Every sentence got its own scene | Is this still the same place? Then let it stay, and change only what the sentence changes |
 | A cheerful "done" about something that had not started | The step was assumed, not checked | What have I seen with my own eyes? |
 
 **The habit behind all of them:** make, then step back and look as a stranger who owes us nothing. Then change the weakest thing and look again. A film is finished when the weakest thing is good.

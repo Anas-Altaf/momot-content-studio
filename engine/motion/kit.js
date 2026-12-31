@@ -22,7 +22,7 @@ const lab2hex = v => { const x = document.createElement("canvas").getContext("2d
 S.at = x => {
   if (typeof x === "number") return x;
   const m = x.match(/^(.+?)(?:#(\d+))?([+-][\d.]+)?$/), w = m[1], n = +(m[2] || 1), d = +(m[3] || 0); if (w === "end") return S.dur + d;
-  if (M.marks && w + (m[2] ? "#" + m[2] : "") in M.marks) { const k = M.marks[w + (m[2] ? "#" + m[2] : "")].match(/^(.+?)(?:#(\d+))?$/), q = words.filter(q => norm(q.w) === norm(k[1]))[(k[2] || 1) - 1]; if (!q) throw Error(`"${k[0]}", the mark for "${x}", is not in the script`); return q.s + M.lead + d - .06; }          // the film is spoken in another language
+  if (M.marks && w + (m[2] ? "#" + m[2] : "") in M.marks) { const k = M.marks[w + (m[2] ? "#" + m[2] : "")].match(/^(.+?)(?:#(\d+))?$/), all = words.filter(q => norm(q.w) === norm(k[1])), same = all.filter(q => q.w.replace(/^[.,!?;:'"]+|[.,!?;:'"]+$/g, "") === k[1]), q = !k[2] && same.length ? same[0] : all[(k[2] || 1) - 1]; if (!q) throw Error(`"${k[0]}", the mark for "${x}", is not in the script`); return q.s + M.lead + d - .06; }          // the film is spoken in another language
   const hit = words.filter(q => norm(q.w) === norm(w)), same = hit.filter(q => q.w.replace(/^[.,!?;:'"]+|[.,!?;:'"]+$/g, "") === w), q = !m[2] && same.length ? same[0] : hit[n - 1];
   if (!q) throw Error(`"${x}" is not in the script`); return q.s + M.lead + d - .06; };
 /** The moments of a film by name: S.marks({ plug: .1, sys: -.1 }) gives T.plug, T.sys in seconds, with a small shift each. Which word a name stands for is in "marks" of episode.json and of each langs/*.json. */
