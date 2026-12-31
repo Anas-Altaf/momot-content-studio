@@ -8,7 +8,7 @@ from svgelements import Path, Line, Move, Close
 def rgb(h): return tuple(((int(h[i:i + 2], 16) / 255) + .055) ** 2.4 / 1.055 ** 2.4 if int(h[i:i + 2], 16) > 10 else int(h[i:i + 2], 16) / 255 / 12.92 for i in (1, 3, 5)) + (1,)
 def rich(h):
     """The colour of a light: deeper than its name, because a bright line looks paler than it is."""
-    r = rgb(h)[:3]; m = max(r); return tuple(m * (v / m) ** 2.2 for v in r) + (1,)
+    r = rgb(h)[:3]; m = max(r); e = 1.25 if r[0] == m and r[1] > .3 * m else 2.2; return tuple(m * (v / m) ** e for v in r) + (1,)          # yellow must not turn orange
 class Forge:
     def __init__(f, col, px, samples=48):
         bpy.ops.wm.read_factory_settings(use_empty=True); s = f.s = bpy.context.scene; f.col = col; f.mats = {}
@@ -35,6 +35,7 @@ class Forge:
         elif kind == "stone": put((.115, .125, .150, 1), .15, .42, .35); texture(30, .22, .30, .58)
         elif kind == "glass": put((.004, .005, .008, 1), 0, .06, 1)
         elif kind == "gold": put(tuple(v ** .8 for v in rgb(f.col)[:3]) + (1,), 1, .22); texture(14, .04, .16, .30)
+        elif kind == "screen": put((.004, .006, .010, 1), 0, .62); I["Emission Color"].default_value = rich(f.col); I["Emission Strength"].default_value = .035
         elif kind == "cash": put((.95, .52, .12, 1), .2, .45)
         elif kind == "tube": put(rgb(f.col), 0, .25, .6); I["Emission Color"].default_value = rich(f.col); I["Emission Strength"].default_value = .75
         elif kind == "warm": put((0, 0, 0, 1), 0, .4); I["Emission Color"].default_value = (1, .40, .10, 1); I["Emission Strength"].default_value = 1.05
@@ -143,7 +144,13 @@ def pillars(f):
     f.box(0, .16, z, 2.96, .2, 1.42, "metal", .01); top = z + 1.41; f.box(0, -.36, top, 3.06, .8, .15, "stone", .014); f.box(0, -.40, top + .15, 3.18, .88, .06, "stone", .012)
     for i in range(30): f.box(-1.47 + i * .1014, -.385, top + .095, .05, .05, .05, "stone", .005)
     b = top + .21; f.curve([([(-1.6, b), (1.6, b), (0, b + .72)], True)], "stone", -.41, .85, .02); f.curve([([(-1.28, b + .07), (1.28, b + .07), (0, b + .62)], True)], "metal", -.422, .05, .008); f.curve([([(-1.28, b + .07), (1.28, b + .07), (0, b + .62)], True)], "glow", -.432, tube=.011)
-MODELS = {"bank": bank, "gold": gold, "atm": atm, "pillars": pillars}
+def phone(f):
+    """A phone of today: thin steel frame, a screen that is on, so that words can stand on it."""
+    def slab(w, h, q): return [([(sx * (w / 2 - q) + q * math.cos(a), sy * (h / 2 - q) + q * math.sin(a)) for sx, sy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in [math.radians(a0 + d) for d in range(0, 91, 9)]], True)]
+    f.curve(slab(1.52, 3.14, .27), "metal", -.12, .24, .035); f.curve(slab(1.50, 3.12, .26), "glow", -.124, tube=.016); f.curve(slab(1.40, 3.02, .21), "screen", -.135, .02, .004); f.curve([([(x, y + 1.36) for x, y in slab(.42, .115, .057)[0][0]], True)], "glass", -.15, .02, .004)
+    for y, h in ((.62, .22), (.30, .22)): f.box(-.775, -.05, y, .03, .10, h, "steel", .01)
+    f.box(.775, -.05, .34, .03, .10, .40, "steel", .01)
+MODELS = {"phone": phone, "bank": bank, "gold": gold, "atm": atm, "pillars": pillars}
 if __name__ == "__main__":
     import time; out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     for j in json.loads(pathlib.Path(sys.argv[1]).read_text()):

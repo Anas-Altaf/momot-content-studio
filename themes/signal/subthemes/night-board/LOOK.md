@@ -1,66 +1,80 @@
 # night-board
 
-**Calm, exact, dark.** An explainer at a black board: marker titles, dark panels, thin line icons, amounts made of small blocks. Nothing moves that does not mean something. First film:
-[Bank hacks on the board](../../../../episodes/bank-hacks-on-the-board/direction.md). Momot asked for it with four clips of cloud and system-design explainers; the look is ours, with no logos
-or artwork of theirs.
-
-![Sheet](sheet.jpg)
-
-## A base, not a template
-
-The kit knows **how things are drawn**. It knows nothing about banks, servers or any other subject, and no scene, layout or list of ingredients is prescribed. The four subjects below share nothing;
-each was written once and drawn on a wide screen and on a phone from the same lines ([source](range.html)).
+**Real things on a polished black board, at night.** One large object stands in the light and does what the sentence says. Calm, exact, expensive. For technology, money, news and how things work.
+First film: [bank hacks on the board](../../../../episodes/bank-hacks-on-the-board/direction.md), in three language pairs from one source.
 
 ![Four subjects, two formats, one base](range.jpg)
 
-| The film decides | With |
+This page is everything a new session needs. Read it once, then work down **How a film is made**. The base carries any subject; nothing in it knows about banks.
+
+## How a film is made
+
+1. **Facts** first, each with its source, in `direction.md`.
+2. **Script**, by the rules of [CRAFT](../../../../docs/CRAFT.md) (the adult voice): somebody telling a friend what happened. English about 145 to 155 words a minute, Urdu as Pakistanis talk ([LANGUAGES](../../../../docs/LANGUAGES.md)).
+   If the film will be shown in two languages, write both scripts now: same order of ideas, same named moments.
+3. **Table**: every sentence, the one object that says it, how it moves. Cover the words: does the picture still say the sentence? If not, find another object. Do this before any code.
+4. **Record**, then write `film.html` with named moments: `S.marks({ plug: .1 })`, and in `episode.json` `"marks": { "plug": "pull" }`. Every word on the screen through `tr("...")`.
+5. **Look**: `tools/look.sh` (or `tools/pair.sh ... look`) at two moments of every scene. Go through **Before a render** below.
+6. **Render**, look at the whole file one frame a second, listen, send.
+
+## The picture
+
+| | Rule |
 |---|---|
-| Who is in it, and so which colour means what | `L.cast({ kitchen: { icon: "fire" }, rider: { icon: "truck", col: "orange" } })`, then `who: "kitchen"` |
-| The composition | `L.area` is the free part of the board. Cut it: `L.rows`, `L.cols`, `L.tiles(place, n)`, `L.flow` (down on a phone, to the right on a wide screen). `L.box(place, {...})` fills it. **Never type positions**, and the film works in both formats |
-| What is connected | `L.join(a, b)` finds the sides and the bend; `L.stream(route)` sends packets |
-| How an amount looks | `L.count(place, n, {of})` blocks · `L.curve` the shape of a change · `L.bars` · `L.dots` · `L.number`. Take the one that makes the point |
-| Its own objects | `L.define(name, parts)` for a new icon, `L.sketch(x, y, size, paths)` for any line drawing, both in the hand of the kit |
-| Its own solids | `L.solid(x, y, size, L.shape.ball() \| helix() \| net() \| sheet(), {lit})`, or your own points and edges. `L.cube` for layers. **Only if the subject has a depth worth seeing**: many films need none |
-| Which tools it leaves out | All of them are optional. A film with three panels and no blocks is as much night-board as one with everything |
+| **One hero** | One thing per scene, large: 60 to 100% of the width on a phone. If it looks small, make it larger; never add things to fill the board |
+| **In the middle** | The hero and its label fill `L.area`. Nothing hangs at the top over an empty half. Subtitles have their own place below |
+| **On the floor** | A standing thing has a reflection (by itself) and a pool of light, `L.pool`. A flying one has neither |
+| **Always alive** | `L.scene` pushes in slowly. Inside a scene something changes at least every 3 seconds: a thing arrives, turns, fills, goes dark |
+| **On the word** | A thing appears when it is named, not before and not after. If the voice says three things, three things happen |
+| **The right object** | There are thousands of things in the world. Do not reach for a box, a panel or a grid because the kit has one. An arrest is handcuffs, a notice is a sign on the door, amounts are piles of gold, a week is a ring of seven days |
+| **True** | A picture must not say more than the source: a suspect is not behind bars, an outage is not an attack. Say "example" in `direction.md` when a number on the screen is invented |
+| **Never** | Tally marks and other childish counting; clip art; two devices for one idea; a title that repeats the voice; plasters, mascots and jokes in a serious story |
 
-Words fit themselves: titles, pills, blocks and panels shrink, cards wrap. If a tool is missing, add it to the kit in general terms, add a use of it to `range.html`, and run `tools/range.sh night-board`:
-if it only suits your film, it belongs in the film.
+## The finish
 
-## The picture is the sentence
+`"finish": "solid"` is the default. Every icon becomes a real object by itself: dark metal with a lit edge, made once by `engine/motion/forge.py` in Cycles on this computer and kept in `objects/`. The film page asks for what it
+needs; you only write `L.icon("bank", x, y, size, { col: C.cyan })`.
 
-Go through the script sentence by sentence and write down **the one object that says it**. Then draw that, and nothing else.
+- **Needs a new object?** Best: add its paths to [`icons.js`](../icons.js), and every sub-theme has it. Only for one film: `L.define("name", [["m", "M..."], ...])`. Worth real detail: model it by hand in `MODELS` of `forge.py`
+  (`bank`, `atm`, `pillars` and `gold` are examples: about ten lines each).
+- **Glow** comes only from things that give light: lit edges, screens, sparks, windows. Never raise it. White text and paper must stay clean.
+- **Reflections** belong to things that stand. **Detail** belongs to the hero; things under 100 px stay simple line icons.
+- `"finish": "line"` gives the first, flat edition.
 
-- **Cover the labels.** If the picture no longer says the sentence, it is decoration: find another object.
-- **A part of this kit is never a reason.** Layers mean layers, a cube means a volume, sixteen things mean sixteen of that thing. "How did they get in? Nobody says" is a report with the answer blacked out,
-  not a glass server rack. Sixteen attacks are sixteen tally strokes, not sixteen banks.
-- **Leave out** titles that repeat the voice, frames, tags, side panels and anything that is there to fill the board. Empty space is fine.
-- **If no icon fits, draw the object** (`L.define`, `L.sketch`): a plaster, a mask, a police report.
-
-## The hand
-
-| Never changes | |
+| | |
 |---|---|
-| Ground | `board`, almost black. `L.deep = t => 0..1` turns it to deep blue for 3D moments only |
-| Panels | `panel`, then `raised`, then `inset`: each level is one step apart. Round corners, a hairline, no shadows, no glass |
-| **A colour is a name** | Give each actor of the film one colour (yellow, cyan, purple, orange, pink) and keep it from the first second to the last: its title, icon, blocks and packets. Green is always "fine", red is always "wrong" |
-| Icons | One thin outline in the actor's colour. Never filled, never two colours |
-| Type | Permanent Marker for titles and names. Figtree for sentences. JetBrains Mono for data, times and pills. Three jobs, never mixed |
-| Light | None, except for lit points in solids |
-| Movement | Quick and quiet: things rise a little and are there. Titles are written word by word. Panels **slide and grow** into the next layout (`L.move`). No bounce, no spin, no camera |
-| Attention | Usually the object is enough. If the eye must be led: one dashed frame (`L.mark`) or one word block (`L.banner`), rarely |
-| Sound | Soft pops, ticks, scribbles; slow electric keys, bass and a dry beat. Narrator Tano |
+| Colours | `yellow` money · `cyan` the main actor · `purple` those who check · `red` wrong · `green` fine · `white` everyone else. A colour is a name and never changes in a film |
+| Letters | Permanent Marker for a few big words · Figtree for text · JetBrains Mono for time and amounts · Urdu: Gulzar, by itself |
+| Voice | Tano in English, Ellis in Urdu · music and sounds come with the kit; a sound only for what is seen |
 
-**Build one picture, not slides.** The main thing (a bank, a server, a customer) stays on the board, usually at the top, and the next idea grows out of it: a line, then a panel. Change the whole
-board only when the subject changes. In a system film, keep the whole path from top to bottom on screen and send packets through it.
+## The tools
 
-**Show amounts you can count.** One block is a fixed amount, and say which. 320 million is 32 blocks. Use `L.grid`, `L.dots`, `L.bars`.
+| For | Use |
+|---|---|
+| A scene | `L.scene(t, T.a, T.b, d => {...})`: leaves before the next one comes; `d` is its own time |
+| Places | `L.area`, `L.rows`, `L.cols`, `L.flow` (down on a phone, across on a wide screen), `L.tiles`. No typed positions: say them from `A.x`, `A.y`, `A.h` |
+| Things | `L.icon(name, x, y, size, {k, col, state, label})` · `L.thing` (also `turn`, `off`, `floor`) · `L.pool` · `L.float` |
+| Money, data, people moving | `L.flowing(t, from, to, {bow, n, t0, t1, col})` |
+| Amounts | `L.pile` bars on the floor · `L.ring` a share, or steps with `parts` · `L.graph` a live line · `L.count`, `L.bars` for tables |
+| Hits, safety, notices | `L.strike` · `L.dome` · `L.sign` (hangs, swings, turns over) |
+| Frames for real screens only | `L.box`, `L.window`, `L.card`, `L.slab` |
+| Right to left | `S.mirror` is true for Urdu: turn rows and directions round |
 
-**Formats.** Written with places, a film serves both. The first film was laid out by hand for vertical, before the places existed; do not copy its numbers.
+## Before a render
 
-**Parts:** `L.panel(x, y, w, h, {who, title, icon, col, right, badge, draw})` · `L.inset` · `L.grid(x, y, cols, rows, cell, {one})` · `L.dots` · `L.mark` · `L.banner(text, x, y, size, {col})` ·
-`L.steps(x, y, n, i)` · `L.people` · `L.move(t, [[when, {x, y, w, h}], ...])` · `L.cube(x, y, size, {layers, n, turn, open, lit, labels})`.
+Every line must be true. If one is not, fix it; do not explain it.
 
-**Belongs here:** system design, cloud, AI, how a payment or a hack works, step-by-step processes, news with numbers. **Does not:** photos, gradients on panels, glow on text, emoji, stock logos,
-filled icons, more than five colours.
+- [ ] With the words covered, each picture says its sentence.
+- [ ] No scene leaves half of the frame empty. The hero is large and in the middle.
+- [ ] Each thing named by the voice appears on its word. No picture stands still for more than 3 seconds.
+- [ ] No two scenes in a row use the same device (two lists, two counters, two rows of boxes).
+- [ ] Nothing touches or covers something else by accident; no word is under 40 px on a phone.
+- [ ] Nothing on the screen says more than the source.
+- [ ] The script, read aloud, sounds like a person. English is 160 words a minute at most.
+- [ ] Every language pair was looked at, not only the first.
+- [ ] Seen once more as a stranger: would I watch it twice?
 
-**Watch for:** an empty lower half (move or enlarge the main panel); a panel that repeats what is said; text under 34 px in a vertical film; two dashed frames at once.
+## What the client turned down, and why
+
+Glass racks for "how did they get in" (a shape without a meaning) · tally marks for attacks (looks like a joke) · one small icon at the top and nothing below · English at 190 words a minute that sounds read from a book ·
+everything made of small squares · Urdu that shows off · a cheap 3D effect. What was praised: the look and feel, the Urdu script with everyday English words, Ellis, the solid objects.

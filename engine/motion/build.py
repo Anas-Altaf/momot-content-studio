@@ -45,9 +45,7 @@ body = ""
 if LK: shutil.copy(SUBS / SUB / "look.css", M / "lib/look.css"); head.append('<link rel="stylesheet" href="lib/look.css">'); [shutil.copy(a, M / "lib" / b) for a, b in ((SUBS / "icons.js", "icons.js"), (SUBS / "base.js", "base.js"), (SUBS / SUB / "look.js", "look.js"))]; body = "".join(f'<script src="lib/{q}.js"></script>' for q in ("icons", "base", "look"))
 if (ep / "assets").exists(): shutil.copytree(ep / "assets", M / "assets")
 (M / "index.html").write_text(f'<!doctype html><html lang="{SCR}"><head><meta charset="utf-8">{"".join(head)}<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;position:relative}}#subs{{position:absolute;inset:0;pointer-events:none}}#subs p{{position:absolute;visibility:hidden}}</style></head><body class="{fmt}">{body}{(ep / "film.html").read_text()}</body></html>')
-if E.get("finish", LK.get("finish")) == "solid" and "--again" not in sys.argv:          # what does this film show that nobody has made yet?
+if E.get("finish", LK.get("finish")) == "solid":          # a film shows only things that were chosen, made and looked at first
     q = subprocess.run(["node", ROOT / "engine/motion/render.mjs", ep, fmt, "--needs"], capture_output=True, text=True); miss = json.loads(q.stdout.strip().split("\n")[-1]) if q.returncode == 0 else sys.exit(q.stderr[-600:])
-    for own, d in ((False, STORES[0]), (True, STORES[1])):
-        if J := [j for j in miss if j["own"] == own]: print("making", *[f"{j['name']} {j['col']}" for j in J]); (M / "jobs.json").write_text(json.dumps(J)); subprocess.run([ROOT / ".studio/py/bin/python", "-P", ROOT / "engine/motion/forge.py", M / "jobs.json", d], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if miss: subprocess.run([sys.executable, "-P", *sys.argv, "--again"], check=True); sys.exit()
+    if miss: sys.exit("not made yet: " + ", ".join(f"{j['name']} {j['col']}" for j in miss) + ". Add each to assets.json with what it says, run tools/assets.sh and look at the sheet")
 print(f"film page ready: {dur}s, {w}x{h}")

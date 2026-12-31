@@ -146,7 +146,10 @@
   "Never share a code": "کوڈ کسی کو نہیں دینا",
   "Turn on alerts": "الرٹس آن رکھیں",
   "“System maintenance”": "”سسٹم مینٹیننس“",
-  "Check your balance": "بیلنس چیک کریں"
+  "Check your balance": "بیلنس چیک کریں",
+  "offline": "آف لائن",
+  "outside testers": "باہر کے ٹیسٹرز",
+  "technical fault, not an attack": "ٹیکنیکل فالٹ، اٹیک نہیں"
  },
  "captions": {
   "en": [

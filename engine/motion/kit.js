@@ -119,6 +119,6 @@ S.rtl = s => RTL.test(s);
 /** Is the screen read from right to left? */
 S.mirror = M.lang === "ur";
 /** The words of a film, in the language of its screen: tr("Your move"), tr("{n} min", { n: 5 }). Write every word on the screen this way, and the film can be shown in any language. */
-window.tr = S.tr = (s, v = {}) => ((M.tr || {})[s] ?? s).replace(/{(\w+)}/g, (_, k) => v[k]);
+window.tr = S.tr = (s, v = {}) => (M.tr && Object.keys(M.tr).length ? M.tr[s] ?? (() => { throw Error(`no word for "${s}" in this language`); })() : s).replace(/{(\w+)}/g, (_, k) => v[k]);
 S.fmt_n = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 })();
