@@ -27,5 +27,5 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 ## What the machine watches
 
 `tools/review.sh <episode>` looks at a film once a second, and `render` runs it first. It reports, with the second it happens: half of the stage empty · a picture that stands still · something in the place of the
-subtitles · words too small to read · speech too fast. It stops the render. If a finding is on purpose, say why in `episode.json`: `"accept": [{"at": 21, "why": "the joke needs a second of black"}]`.
+subtitles · words too small to read · words that run into each other · speech too fast. It stops the render. If a finding is on purpose, say why in `episode.json`: `"accept": [{"at": 21, "why": "the joke needs a second of black"}]`.
 It cannot see meaning, truth or beauty. That stays with you.

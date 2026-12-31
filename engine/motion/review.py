@@ -20,7 +20,7 @@ words = [m.any(1) for m in lit]; middle = [m[int(h * .30):int(h * .70)].mean() >
 runs([half(m) and not c for m, c in zip(lit, middle)], 3, "half of the stage is empty"); runs([m.mean() < .002 for m in lit], 2, "the stage is black")
 runs([False] + [np.abs(a - b).mean() < .35 for a, b in zip(stage, stage[1:])], 4, "the picture stands still")
 runs([(f[int(H * sub):int(H * (sub + .06))] > 120).mean() > .004 for f in F], 2, "something stands where the subtitles go")
-for t, s, px in small: found.append((t, t, f"too small to read: \"{s}\" is {px:.0f} px"))
+for t, s, px, kind in small: found.append((t, t, f"too small to read: \"{s}\" is {px:.0f} px" if kind == "small" else f"words run into each other: \"{s}\""))
 n = len(S["words"]); fast = {"en": 162, "ur": 185}.get(E.get("language", "en"), 165); wpm = n / S["duration"] * 60
 if wpm > fast: found.append((0, dur, f"speech is too fast: {wpm:.0f} words a minute, {fast} at most"))
 ok = E.get("accept", []); left = [q for q in sorted(found) if not any(q[0] - 1 <= a["at"] <= q[1] + 1 and a.get("why") for a in ok)]
