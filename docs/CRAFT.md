@@ -83,6 +83,18 @@ Rules for the words:
 - End on a thought or a small action, never on "like and subscribe".
 - Read it aloud. Rewrite anything you trip on.
 
+### News, technology, business: the adult voice
+
+For real events and anything for a grown-up audience, do not teach and do not tell a gentle parable. The reference Momot gives is Fireship: fast, dry, exact.
+
+- **Name things.** Which bank, which date, how much, who says so. The viewer came for what happened, how and why.
+- **Every sentence is a fact, or a joke about a fact.** No metaphors that need explaining, no "imagine", no morals, no life lessons.
+- **About 3 words a second:** `"voice": {"speed": 1.12}`, pauses of 0.3 to 0.6 s, a new picture every two to three seconds.
+- **Say what is not known.** "No exploit has been named" is news. Attribute claims, show figures that disagree side by side, never link events no source links.
+- **Joke about institutions and bugs,** never about victims. End on one useful line.
+
+Example: `episodes/pakistan-bank-hacks`.
+
 ## 4. Draw the storyboard
 
 One row for every phrase. If the "seen" column says only "Milo talks", there is no shot yet.

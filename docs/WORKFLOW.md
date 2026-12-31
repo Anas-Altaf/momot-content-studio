@@ -162,6 +162,10 @@ Fonts and libraries are npm packages, fetched the first time they are used. In C
 | Final film | `tools/make.sh episodes/<name> landscape render` |
 | Only the sound or export again | `tools/make.sh episodes/<name> landscape finish` |
 
+### Fixing a few seconds
+
+Changed something small in a rendered film? `tools/patch.sh episodes/<name> landscape 62 71` redraws only seconds 62 to 71 and makes the sound again.
+
 ### Sub-themes
 
 `"subtheme": "tech-world"` loads a fixed look: `S.look` draws with it. Tools and rules:

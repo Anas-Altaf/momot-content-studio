@@ -10,6 +10,9 @@ who = ROOT / "characters" / E["character"] if "character" in E else ROOT / "narr
 V = {"speed": 1, "seed": 7, **json.loads(next(who.glob("*.json")).read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
 for word, say in json.loads((theme / "pronunciation.json").read_text()).items():
     spoken = re.sub(rf"\b{re.escape(word)}\b", say, spoken)
+for ref, _ in E.get("pauses", []):                         # before the long recording, not after it
+    w, _, nth = ref.partition("#"); n = text.split().count(w)
+    if n < int(nth or 1): sys.exit(f"pauses: '{w}' is in the text {n} times, not {nth or 1}. Write the word with its full stop or comma, as in the text")
 (ep / "_say.txt").write_text(spoken)
 subprocess.run([ROOT / ".studio/voice/bin/python", ROOT / "engine/voice.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"])], check=True, stderr=subprocess.DEVNULL)
 # never shift the pitch: it is what makes a voice sound unnatural. A small change of pace is safe.

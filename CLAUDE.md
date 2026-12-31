@@ -23,6 +23,7 @@ cast, a voice and a standard. They never hold the video. Read, in this order:
 - **People have real bodies.** Natural proportions, clothes that fold, hands with purpose. Never tubes for limbs.
 - Three themes exist: Canopy (storybook), Everyday (real places) and Signal (motion graphics, no characters). Never mix the casts,
   and never put a character in Signal.
+- **Real events and tech topics get the adult voice:** fast, dry, named facts, no lessons and no parables. See "the adult voice" in `docs/CRAFT.md`.
 - **Signal has sub-themes.** A named one (`tech-world`, `paper-atlas`, `pop-theatre`, `soft-craft`) is a fixed look: use its kit and
   nothing else, so that all its videos look like one hand. With `auto-subtheme`, or when none is named, invent a new look and write the
   reasons in `direction.md`. See `themes/signal/subthemes/README.md`.
