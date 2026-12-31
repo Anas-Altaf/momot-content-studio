@@ -11,3 +11,5 @@
 | Real places, light and scanned fabrics | Poly Haven | CC0 | No, but kind |
 | Momo, Tano, Pip, Orbi, and all hair, hoodies, places and props | Made by Momot | Ours | No |
 | Voices: designed with Qwen3-TTS; no real person was copied | Alibaba Qwen | Apache 2.0 | No |
+| Urdu speech: Chatterbox Multilingual, Hindi model | Resemble AI | MIT | No |
+| Urdu letters: Noto Nastaliq Urdu | Google | OFL 1.1 | No |

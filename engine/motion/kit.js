@@ -5,7 +5,7 @@
      S.tl.to(thing, {...}, S.at("word"))        GSAP on elements, or on plain objects that hold the state of the drawing
      S.frame(t => { draw(state, t) })           called for every frame, after the timeline has moved                                   */
 (() => {
-const M = window.META, W = M.w, H = M.h, words = M.words, norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+const M = window.META, W = M.w, H = M.h, words = M.words, norm = w => w.toLowerCase().replace(/[^\p{L}\p{M}\p{N}']/gu, ""), RTL = /[\u0600-\u06ff]/;
 const S = window.S = { W, H, dur: M.dur, fps: M.fps, fmt: M.fmt, tall: H > W, u: Math.min(W, H) / 1080, words, cues: [], data: window.DATA || {}, _f: [] };
 gsap.registerPlugin(...["MorphSVGPlugin", "DrawSVGPlugin", "MotionPathPlugin", "SplitText", "CustomEase"].map(k => window[k]).filter(Boolean)); gsap.ticker.sleep && gsap.ticker.sleep();
 S.tl = gsap.timeline({ paused: true });
@@ -101,11 +101,13 @@ S.axo = (s = 60, yaw = 24, pitch = 26) => { const Y = yaw * Math.PI / 180, P = p
 /** Split a line into words for staggered entrances: returns the word elements. */
 S.split = (sel, by = "words") => { const e = typeof sel === "string" ? document.querySelector(sel) : sel, s = new SplitText(e, { type: by === "chars" ? "words,chars" : "words" }); return s[by]; };
 /** Subtitles. The film styles #subs p and .now itself; most = words in a line. */
-S.subtitles = ({ most = S.tall ? 4 : 8, z = 80, skip = [] } = {}) => { const box = document.createElement("div"); box.id = "subs"; box.style.zIndex = z; document.body.append(box); let g = [], all = []; words.forEach((w, i) => { g.push({ ...w, i }); const n = words[i + 1], gap = n ? n.s - w.e : 9; if (/[.!?]$/.test(w.w) || gap > .4 || g.length >= most || (g.length >= 3 && /,$/.test(w.w))) { all.push(g); g = []; } }); if (g.length) all.push(g);
-  for (let i = 1; i < all.length; i++) { const a = all[i - 1], b = all[i]; if (b.length === 1 && a.length > 2 && !/[.!?]$/.test(a[a.length - 1].w) && b[0].s - a[a.length - 1].e < .4) b.unshift(a.pop()); }                                   // no word stands alone
+S.subtitles = ({ most = S.tall ? 4 : 8, z = 80, skip = [] } = {}) => { const box = document.createElement("div"); box.id = "subs"; if (M.lang === "ur") box.dir = "rtl"; box.style.zIndex = z; document.body.append(box); let g = [], all = []; words.forEach((w, i) => { g.push({ ...w, i }); const n = words[i + 1], gap = n ? n.s - w.e : 9; if (/[.!?۔؟]$/.test(w.w) || gap > .4 || g.length >= most || (g.length >= 3 && /[,،؛]$/.test(w.w))) { all.push(g); g = []; } }); if (g.length) all.push(g);
+  for (let i = 1; i < all.length; i++) { const a = all[i - 1], b = all[i]; if (b.length === 1 && a.length > 2 && !/[.!?۔؟]$/.test(a[a.length - 1].w) && b[0].s - a[a.length - 1].e < .4) b.unshift(a.pop()); }                                   // no word stands alone
   const L = all.map(q => { const p = document.createElement("p"); q.forEach((w, i) => { const s = document.createElement("span"); s.textContent = w.w; w.el = s; i && p.append(" "); p.append(s); }); box.append(p); return { p, q }; });
   S.frame(t => L.forEach(({ p, q }, i) => { const a = q[0].s + M.lead - .08, nx = L[i + 1] ? L[i + 1].q[0].s + M.lead - .08 : S.dur, b = Math.min(nx, q[q.length - 1].e + M.lead + .5), flows = nx <= b, now = q.filter(w => t >= w.s + M.lead - .03).pop(), on = t >= a && t < b && !skip.some(([x, y]) => t >= S.at(x) && t < S.at(y)); p.style.visibility = on ? "visible" : "hidden"; if (on) { p.style.opacity = Math.min(1, (t - a) / .12, flows ? 1 : (b - t) / .1 + .1); q.forEach(w => w.el.className = w === now && t < w.e + M.lead + .12 ? "now" : t >= w.s + M.lead ? "said" : ""); } })); return box; };
 /** Text on a canvas with tracking, returns its width. */
-S.text = (c, s, x, y, { font, size = 40, weight = 500, col = "#000", align = "left", track = 0, stretch, a = 1 } = {}) => { c.save(); c.font = `${weight} ${size}px ${font}`; if (stretch) c.fontStretch = stretch; c.letterSpacing = `${track * size}px`; c.textAlign = align; c.fillStyle = col; c.globalAlpha *= a; c.fillText(s, x, y); const w = c.measureText(s).width; c.restore(); return w; };
+S.text = (c, s, x, y, { font, size = 40, weight = 500, col = "#000", align = "left", track = 0, stretch, a = 1 } = {}) => { c.save(); c.font = `${weight} ${size}px ${font}`; if (stretch) c.fontStretch = stretch; if (RTL.test(s)) c.direction = "rtl"; else c.letterSpacing = `${track * size}px`; c.textAlign = align; c.fillStyle = col; c.globalAlpha *= a; c.fillText(s, x, y); const w = c.measureText(s).width; c.restore(); return w; };
+/** Is this text written from right to left? Anything that lays out words or letters one by one must ask. */
+S.rtl = s => RTL.test(s);
 S.fmt_n = (v, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 })();

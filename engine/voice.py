@@ -3,7 +3,8 @@ spoken in that same voice by say(). Runs on this computer with Qwen3-TTS (Apache
 
 usage: voice.py say <sample.wav> <sample text file> <script text file> <out.wav> [seed] [slot of]
        voice.py design <script text file> <description text file> <out.wav> [seed]"""
-import pathlib, re, sys
+import os, pathlib, re, sys
+os.environ.update(GOMP_SPINCOUNT="0", OMP_WAIT_POLICY="PASSIVE", KMP_BLOCKTIME="0")          # before torch: threads that wait must sleep, or two jobs at once crawl
 import numpy as np, soundfile as sf, torch
 ROOT = pathlib.Path(__file__).resolve().parents[1]; M = ROOT / ".studio/voice-models"
 def load(kind): from qwen_tts import Qwen3TTSModel; return Qwen3TTSModel.from_pretrained(str(M / kind), device_map="cpu", dtype=torch.bfloat16)

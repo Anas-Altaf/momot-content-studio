@@ -1,21 +1,22 @@
 """Voice, word timings and lip-sync cues for one episode. usage: speak.py <episode_dir>
 Reads the text from episode.json and the voice from the persona in characters/ (voice.wav is the sample, voice.txt its words). Writes voice.wav and speech.json into the episode folder."""
-import difflib, json, pathlib, re, subprocess, sys
+import difflib, json, pathlib, re, subprocess, sys, unicodedata
 import numpy as np, soundfile as sf
 from faster_whisper import WhisperModel
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ep = pathlib.Path(sys.argv[1]).resolve(); E = json.loads((ep / "episode.json").read_text()); theme = ROOT / "themes" / E["theme"]
 who = ROOT / "characters" / E["character"] if "character" in E else next(q for q in (ROOT / "narrators" / E["narrator"], ROOT / "characters" / E["narrator"]) if q.exists())       # a persona, or only a voice: a narrator's, or one borrowed from a persona
-V = {"speed": 1, "seed": 7, **json.loads(next(who.glob("*.json")).read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
-for word, say in json.loads((theme / "pronunciation.json").read_text()).items():
+V = {"speed": 1, "seed": 7, **json.loads(next(who.glob("*.json")).read_text())["voice"], **E.get("voice", {})}; text = E["text"]; UR = E.get("language") == "ur"; spoken = E["say"] if UR else text          # Urdu: "text" is what is read on screen, "say" is its sound in Hindi letters, word for word
+if UR and len(text.split()) != len(spoken.split()): sys.exit(f"text has {len(text.split())} words, say has {len(spoken.split())}: they must match one to one")
+for word, say in json.loads((theme / "pronunciation.json").read_text()).items() if not UR else []:
     spoken = re.sub(rf"\b{re.escape(word)}\b", say, spoken)
 for ref, _ in E.get("pauses", []):                         # before the long recording, not after it
     w, _, nth = ref.partition("#"); n = text.split().count(w)
     if n < int(nth or 1): sys.exit(f"pauses: '{w}' is in the text {n} times, not {nth or 1}. Write the word with its full stop or comma, as in the text")
 (ep / "_say.txt").write_text(spoken)
-run = lambda *more: subprocess.Popen([ROOT / ".studio/voice/bin/python", ROOT / "engine/voice.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"]), *more], stderr=subprocess.DEVNULL)
-if any([q.wait() for q in [run("0", "2"), run("1", "2")]]): sys.exit("the voice could not be recorded")
+run = lambda *more: subprocess.Popen([ROOT / f".studio/voice{'-ur' * UR}/bin/python", ROOT / f"engine/voice{'_ur' * UR}.py", "say", who / "voice.wav", who / "voice.txt", ep / "_say.txt", ep / "_raw.wav", str(V["seed"]), *more], stderr=subprocess.DEVNULL)
+if any([q.wait() for q in ([run("0", "1")] if UR else [run("0", "2"), run("1", "2")])]): sys.exit("the voice could not be recorded")
 def tighten(w, sr, most=V.get("breath")):                      # "breath": 0.34 shortens every silence longer than that, for fast films
     if not most: return w
     q = np.convolve(np.abs(w), np.ones(int(.03 * sr)) / int(.03 * sr), "same") < .006; out = []; j = 0
@@ -30,11 +31,20 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "_raw.wav", "-af", f"a
 pcm = ep / "_a.pcm"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
 a16 = np.fromfile(pcm, np.int16).astype(np.float32) / 32768
-segs, _ = WhisperModel("base.en", compute_type="int8").transcribe(a16, word_timestamps=True, initial_prompt=text)
+segs, _ = WhisperModel("small" if UR else "base.en", compute_type="int8").transcribe(a16, word_timestamps=True, **({"language": "hi"} if UR else {"initial_prompt": text}))
 heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 # keep the script's own spelling; take only the timing from what was heard
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower()); words = text.split(); times = [None] * len(words)
-for a, b, n in difflib.SequenceMatcher(None, [norm(w) for w in words], [norm(h[0]) for h in heard], False).get_matching_blocks():
+if UR:                                                     # Hindi spelling varies, so pair the words that sound most alike, in order
+    plain = lambda v: re.sub(r"[^\u0904-\u0939\u093e-\u094c]", "", unicodedata.normalize("NFD", v)); A = [plain(w) for w in spoken.split()]; B = [plain(h[0]) for h in heard]; G = np.zeros((len(A) + 1, len(B) + 1)); K = np.array([[difflib.SequenceMatcher(None, a, b, False).ratio() for b in B] for a in A])
+    for i in range(len(A)):
+        for j in range(len(B)): G[i + 1, j + 1] = max(G[i, j + 1], G[i + 1, j], G[i, j] + (K[i, j] if K[i, j] >= .5 else 0))
+    i, j = len(A), len(B)
+    while i and j:
+        if K[i - 1, j - 1] >= .5 and abs(G[i, j] - G[i - 1, j - 1] - K[i - 1, j - 1]) < 1e-9: i -= 1; j -= 1; times[i] = heard[j][1:]
+        elif G[i, j] == G[i - 1, j]: i -= 1
+        else: j -= 1
+for a, b, n in [] if UR else difflib.SequenceMatcher(None, [norm(w) for w in words], [norm(h[0]) for h in heard], False).get_matching_blocks():
     for i in range(n): times[a + i] = heard[b + i][1:]
 matched = sum(t is not None for t in times); end = len(audio) / sr; i = 0
 while i < len(words):                                    # spread unmatched words over the gap around them

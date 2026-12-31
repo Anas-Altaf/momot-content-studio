@@ -28,4 +28,13 @@ get Base
 # only needed to design the voice of a new persona: tools/setup.sh voice-design
 [ "${1:-}" = voice-design ] && get VoiceDesign
 wait $P1; wait $P2; wait $P3
+# only needed for videos in Urdu: tools/setup.sh urdu
+if [ "${1:-}" = urdu ]; then
+  [ -x .studio/voice-ur/bin/python ] || "$PY" -m venv .studio/voice-ur
+  .studio/voice-ur/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && .studio/voice-ur/bin/pip install -q -r tools/requirements-voice-ur.txt && .studio/voice-ur/bin/pip install -q --no-deps git+https://github.com/resemble-ai/chatterbox.git@cc812d31d4a9b05452a1b906b086f5417a4cbd4a
+  D=.studio/voice-models/chatterbox; mkdir -p $D
+  for f in chatterbox/ve.safetensors Chatterbox-Multilingual-hi/{t3_hi.safetensors,s3gen_v3.safetensors,grapheme_mtl_merged_expanded_v1.json}; do
+    [ -s "$D/${f##*/}" ] || { curl -fsSL -C - --retry 8 --retry-delay 10 --retry-all-errors "https://huggingface.co/ResembleAI/${f%%/*}/resolve/main/${f##*/}" -o "$D/${f##*/}.part" && mv "$D/${f##*/}.part" "$D/${f##*/}"; }
+  done
+fi
 echo "Studio stack ready in .studio/"
