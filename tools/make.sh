@@ -19,7 +19,9 @@ deliver() { # join picture and sound, then report length and loudness
 LOOK="$("$PY" -c "import json,sys;E=json.load(open(sys.argv[2]+'/episode.json'));print(json.load(open(sys.argv[1]+'/themes/'+E['theme']+'/theme.json')).get('look',''))" "$ROOT" "$EP")"
 if [ "$LOOK" = motion ]; then
   [ "$STEP" = voice ] && exit 0
-  "$PY" "$ROOT/engine/motion/build.py" "$EP" "$F"; node "$ROOT/engine/motion/render.mjs" "$EP" "$F" --cues; { "$PY" "$ROOT/engine/score.py" "$EP" "$F" || { echo "SOUND FAILED: see the lines above" >&2; exit 1; }; } & SOUND=$!
+  "$PY" "$ROOT/engine/motion/build.py" "$EP" "$F"
+  if [ "$STEP" = render ] || [ "$STEP" = all ]; then "$PY" -P "$ROOT/engine/motion/review.py" "$EP" "$F" || { echo "NOT RENDERED: fix the lines above, or say in episode.json, under accept, why one is on purpose" >&2; exit 1; }; fi
+  node "$ROOT/engine/motion/render.mjs" "$EP" "$F" --cues; { "$PY" "$ROOT/engine/score.py" "$EP" "$F" || { echo "SOUND FAILED: see the lines above" >&2; exit 1; }; } & SOUND=$!
   if [ "$STEP" != finish ]; then rm -rf "$EP/frames-$F$D"; fi
   node "$ROOT/engine/motion/render.mjs" "$EP" "$F" $FLAG; wait $SOUND || exit 1
   read -r W H FPS LUFS TP LEADMS DUR < <("$PY" -c "

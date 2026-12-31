@@ -30,6 +30,7 @@ cast, a voice and a standard. They never hold the video. Read, in this order:
 - Look at check frames before a full render, and at the **whole** finished file before anyone else sees it.
 - **Start here for a new film in night-board:** `themes/signal/subthemes/night-board/LOOK.md`, from the facts to the finished file, with a checklist to pass before every render. Model film: `episodes/bank-hacks-on-the-board`.
 - **Assets first.** What a film shows is chosen for that film, written in `assets.json` with what each thing says, made and looked at on one sheet, before any scene is drawn. Never reuse a thing only because it exists.
+- **Learn, do not memorise.** Read `docs/LESSONS.md` before planning a film and before a render: the questions there fit every film. When something new goes wrong, find the thinking behind it, add one row, and if a machine can see it teach `engine/motion/review.py`.
 - Commit and push as the work goes on.
 - Default language is English. Urdu is ready too, alone or paired with an English screen: see `docs/LANGUAGES.md`.
   Put every word on the screen through `tr("...")`, so any film can get another language later.
