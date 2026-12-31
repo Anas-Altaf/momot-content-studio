@@ -22,6 +22,8 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 | A ship sailing through the scene before its own | It waited just outside the picture, and the view travelled over it | Where is each thing before its moment? If it can be seen, it is not waiting |
 | Two scenes in the same place, with a journey between them | Every sentence got its own scene | Is this still the same place? Then let it stay, and change only what the sentence changes |
 | A repair for English that broke Urdu, seen only on the finished sheet | It was tested on the film that showed the fault, not on the others | Who else uses this? Let a script compare every film before and after, in every language |
+| Drops floating over the cup, only in the wide Urdu version | The cup was mirrored for right-to-left, the drops around it were not | What stands near it? Mirror things that belong together, or none of them |
+| Urdu labels touching the subtitles in square, and the check said "nothing to see" | The reviewer hid the subtitles before it measured the words | What does the check NOT look at? Show it a known mistake and see it fail; then run it over the films already made |
 | A cheerful "done" about something that had not started | The step was assumed, not checked | What have I seen with my own eyes? |
 
 **The habit behind all of them:** make, then step back and look as a stranger who owes us nothing. Then change the weakest thing and look again. A film is finished when the weakest thing is good.
