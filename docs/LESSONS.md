@@ -21,6 +21,7 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 | Background music, tried three times, disturbed every time | It was added because films usually have it, by somebody who cannot hear it | Does this film need it, or do I only expect it? What is not there cannot disturb |
 | A ship sailing through the scene before its own | It waited just outside the picture, and the view travelled over it | Where is each thing before its moment? If it can be seen, it is not waiting |
 | Two scenes in the same place, with a journey between them | Every sentence got its own scene | Is this still the same place? Then let it stay, and change only what the sentence changes |
+| A repair for English that broke Urdu, seen only on the finished sheet | It was tested on the film that showed the fault, not on the others | Who else uses this? Let a script compare every film before and after, in every language |
 | A cheerful "done" about something that had not started | The step was assumed, not checked | What have I seen with my own eyes? |
 
 **The habit behind all of them:** make, then step back and look as a stranger who owes us nothing. Then change the weakest thing and look again. A film is finished when the weakest thing is good.
