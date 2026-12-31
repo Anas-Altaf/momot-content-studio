@@ -12,4 +12,4 @@
 | Momo, Tano, Pip, Orbi, and all hair, hoodies, places and props | Made by Momot | Ours | No |
 | Voices: designed with Qwen3-TTS; no real person was copied | Alibaba Qwen | Apache 2.0 | No |
 | Urdu speech: Chatterbox Multilingual, Hindi model | Resemble AI | MIT | No |
-| Urdu letters: Noto Nastaliq Urdu | Google | OFL 1.1 | No |
+| Urdu letters: Gulzar | Borna Izadpanah and others | OFL 1.1 | No |

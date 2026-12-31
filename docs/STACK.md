@@ -12,7 +12,8 @@ Python 3.13, Node 22 and ffmpeg.
 | Maps | `d3-geo`, `topojson-client`, `world-atlas` (Natural Earth) | ISC; map data is public domain |
 | Voices | Qwen3-TTS 1.7B, on this machine | Apache 2.0 |
 | Urdu voice | Chatterbox Multilingual, Hindi model, on this machine. It puts an inaudible mark in the sound that says it was made by a machine | MIT |
-| Urdu letters | Noto Nastaliq Urdu, from Fontsource | OFL 1.1 |
+| Urdu letters | Gulzar, from Fontsource | OFL 1.1 |
+| Solid objects | Blender (bpy) with Cycles, on the processor; svgelements reads the paths | GPL (the pictures are ours), MIT |
 | Faces and bodies of the children | Ellie and Snow rigs, Blender Studio | CC-BY: [credit required](../CREDITS.md) |
 | Real places, light, fabrics | Poly Haven photographs and scans | CC0 |
 | Compositing | OpenCV | Apache 2.0 |

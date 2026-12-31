@@ -53,7 +53,7 @@ Everything else works as in English: `S.at("بینک")` finds a word, `pauses` t
 
 **The picture**
 
-- Every font of a sub-theme gets the letters of Noto Nastaliq Urdu, bold, by itself. Name no other font.
+- Every font of a sub-theme gets the letters of **Gulzar** by itself: round, upright and easy to read, close to the Jameel style, and open source. Name no other font.
 - Nastaliq is tall and slants. Leave more room above and below than for English, use larger sizes, never letter-spacing, and never build a word letter by letter: Urdu letters join.
 - Code that lays out words one by one asks `S.rtl(text)`. In `night-board`, titles and panels turn round by themselves. **`pop-theatre` and `soft-craft` build their titles from single English letters and cannot write Urdu titles yet.**
 - Let a story run from right to left where it is a row of steps.

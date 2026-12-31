@@ -28,6 +28,9 @@ cast, a voice and a standard. They never hold the video. Read, in this order:
   nothing else, so that all its videos look like one hand. With `auto-subtheme`, or when none is named, invent a new look and write the
   reasons in `direction.md`. See `themes/signal/subthemes/README.md`.
 - Look at check frames before a full render, and at the **whole** finished file before anyone else sees it.
+- **Start here for a new film in night-board:** `themes/signal/subthemes/night-board/LOOK.md`, from the facts to the finished file, with a checklist to pass before every render. Model film: `episodes/bank-hacks-on-the-board`.
+- **Assets first.** What a film shows is chosen for that film, written in `assets.json` with what each thing says, made and looked at on one sheet, before any scene is drawn. Never reuse a thing only because it exists.
+- Commit and push as the work goes on.
 - Default language is English. Urdu is ready too, alone or paired with an English screen: see `docs/LANGUAGES.md`.
   Put every word on the screen through `tr("...")`, so any film can get another language later.
 - Check the licence of anything added and record it in `docs/STACK.md`. Videos with Kai, Lila, Milo or Ivy must carry the

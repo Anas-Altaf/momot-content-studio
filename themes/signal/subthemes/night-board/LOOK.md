@@ -13,9 +13,13 @@ This page is everything a new session needs. Read it once, then work down **How 
 2. **Script**, by the rules of [CRAFT](../../../../docs/CRAFT.md) (the adult voice): somebody telling a friend what happened. English about 145 to 155 words a minute, Urdu as Pakistanis talk ([LANGUAGES](../../../../docs/LANGUAGES.md)).
    If the film will be shown in two languages, write both scripts now: same order of ideas, same named moments.
 3. **Table**: every sentence, the one object that says it, how it moves. Cover the words: does the picture still say the sentence? If not, find another object. Do this before any code.
-4. **Record**, then write `film.html` with named moments: `S.marks({ plug: .1 })`, and in `episode.json` `"marks": { "plug": "pull" }`. Every word on the screen through `tr("...")`.
-5. **Look**: `tools/look.sh` (or `tools/pair.sh ... look`) at two moments of every scene. Go through **Before a render** below.
-6. **Render**, look at the whole file one frame a second, listen, send.
+4. **Assets, before any scene.** From the table, write `assets.json`: every object the film shows, its colour, and **what it says** without words. Choose them for this film; do not start from what is already in `objects/`.
+   Then `tools/assets.sh episodes/<film>` makes them and lays them on one sheet, `assets.jpg`. **Look at every one**: is it clear in one second what it is? Is it of today? Does it look like the others? Is a colour misleading?
+   Change what is not right (`--again <name>`), and only then draw scenes. A page that shows a thing not in the list does not build.
+   Few and clear: usually one object in a scene, never a crowd of icons the viewer has to sort.
+5. **Record**, then write `film.html` with named moments: `S.marks({ plug: .1 })`, and in `episode.json` `"marks": { "plug": "pull" }`. Every word on the screen through `tr("...")`.
+6. **Look**: `tools/look.sh` (or `tools/pair.sh ... look`) at two moments of every scene. Go through **Before a render** below.
+7. **Render**, look at the whole file one frame a second, listen, send.
 
 ## The picture
 
@@ -32,8 +36,8 @@ This page is everything a new session needs. Read it once, then work down **How 
 
 ## The finish
 
-`"finish": "solid"` is the default. Every icon becomes a real object by itself: dark metal with a lit edge, made once by `engine/motion/forge.py` in Cycles on this computer and kept in `objects/`. The film page asks for what it
-needs; you only write `L.icon("bank", x, y, size, { col: C.cyan })`.
+`"finish": "solid"` is the default. Every icon becomes a real object by itself: dark metal with a lit edge, made once by `engine/motion/forge.py` in Cycles on this computer and kept in `objects/`. In a scene
+you only write `L.icon("bank", x, y, size, { col: C.cyan })`.
 
 - **Needs a new object?** Best: add its paths to [`icons.js`](../icons.js), and every sub-theme has it. Only for one film: `L.define("name", [["m", "M..."], ...])`. Worth real detail: model it by hand in `MODELS` of `forge.py`
   (`bank`, `atm`, `pillars` and `gold` are examples: about ten lines each).
@@ -64,6 +68,7 @@ needs; you only write `L.icon("bank", x, y, size, { col: C.cyan })`.
 
 Every line must be true. If one is not, fix it; do not explain it.
 
+- [ ] Every object is in `assets.json` with what it says, and was looked at on the sheet.
 - [ ] With the words covered, each picture says its sentence.
 - [ ] No scene leaves half of the frame empty. The hero is large and in the middle.
 - [ ] Each thing named by the voice appears on its word. No picture stands still for more than 3 seconds.
