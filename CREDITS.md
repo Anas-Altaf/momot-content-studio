@@ -14,12 +14,6 @@
 | Urdu speech: Chatterbox Multilingual, Hindi model | Resemble AI | MIT | No |
 | Urdu letters: Gulzar | Borna Izadpanah and others | OFL 1.1 | No |
 
-## Music
-
-| Track | By | Licence | From |
-|---|---|---|---|
-| Moon Unit, Ghost Town, Fractured, Calm Currents, Still Life (`assets/music/`) | HoliznaCC0 | CC0 1.0, free for any use, no credit required | [Free Music Archive](https://freemusicarchive.org/music/holiznacc0/public-domain-lofi) |
-
 ## Real logos, app icons and app screens
 
 They belong to their owners and are shown only to say who is meant. They are not kept in this repository: `real.json` of a film says where each one is published, and `./studio real <film>` fetches it.

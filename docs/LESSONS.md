@@ -18,7 +18,7 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 | Every scene cut off and built from nothing | Scenes were planned one by one, from a table | What from this picture does the next sentence still talk about? Can it stay and change? |
 | One big red cross over five apps, for "no confirmed link" | The mark was put in the middle because there was room | What exactly is denied? Put the mark on that, and on nothing else |
 | A cross that was still being drawn when its scene left, only in Urdu | The timing was tuned on one language; the other speaks faster | Does it still fit when somebody says this in half the time? Tie things to moments, never to seconds that happened to work |
-| Music that was too loud and hissed under the voice | A track was chosen by its name and mood by somebody who cannot hear, and boosted to be noticed | What did I measure, and against what the client already liked? Music is felt, the voice is heard |
+| Background music, tried three times, disturbed every time | It was added because films usually have it, by somebody who cannot hear it | Does this film need it, or do I only expect it? What is not there cannot disturb |
 | A cheerful "done" about something that had not started | The step was assumed, not checked | What have I seen with my own eyes? |
 
 **The habit behind all of them:** make, then step back and look as a stranger who owes us nothing. Then change the weakest thing and look again. A film is finished when the weakest thing is good.

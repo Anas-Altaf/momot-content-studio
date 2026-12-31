@@ -1,0 +1,141 @@
+{
+ "title": "چائے دماغ کے ساتھ کیا کرتی ہے",
+ "text": "باہر سے پاکستان جتنی چائے دنیا کا کوئی ملک نہیں خریدتا۔ ایک سال میں تریسٹھ کروڑ ڈالر۔ تو چائے ہمارے ساتھ کرتی کیا ہے؟ پہلے عجیب بات سنو۔ چائے انرجی نہیں دیتی۔ چینی دیتی ہے، چائے نہیں۔ سارا دن آپ کا دماغ ایک چیز بناتا ہے، ایڈینوسین۔ وہ چھوٹے چھوٹے تالوں میں جا کے لگتی ہے، اور جتنے تالے بھرتے ہیں، اتنی نیند آتی ہے۔ اب آپ نے چائے پی۔ اس میں جو کیفین ہے، وہ ایڈینوسین سے اتنی ملتی ہے کہ انہی تالوں میں فٹ ہو جاتی ہے۔ لیکن تالا کھلتا نہیں۔ بس پھنس جاتی ہے۔ تو تھکن وہیں ہے، بس دماغ کو سنائی نہیں دے رہی۔ اس میں تقریباً پینتالیس منٹ لگتے ہیں۔ اور اس کے بعد؟ پانچ گھنٹے بعد بھی آدھی کیفین خون میں ہوتی ہے۔ یعنی چھ بجے والی چائے گیارہ بجے بھی آدھی جاگ رہی ہے۔ پھر جب وہ نکلتی ہے، تو باہر کھڑی ساری ایڈینوسین ایک ساتھ اندر آتی ہے۔ یہ ہے وہ کریش۔ اور ہم کیا کرتے ہیں؟ ایک اور چائے۔ روز پیو تو دماغ نئے تالے بنا لیتا ہے۔ اسی لیے ایک کپ مس ہو، تو سر میں درد۔ تو چائے نہ چھوڑو۔ بس آخری کپ سونے سے کم از کم چھ گھنٹے پہلے۔ اور وہ جو رات گیارہ بجے کزن کی شادی پہ پی تھی؟ اس میں چائے کا کوئی قصور نہیں۔",
+ "say": "बाहर से पाकिस्तान जितनी चाय दुनिया का कोई मुल्क नहीं ख़रीदता। एक साल में तिरसठ करोड़ डॉलर। तो चाय हमारे साथ करती क्या है? पहले अजीब बात सुनो। चाय एनर्जी नहीं देती। चीनी देती है, चाय नहीं। सारा दिन आप का दिमाग़ एक चीज़ बनाता है, एडिनोसीन। वो छोटे छोटे तालों में जा के लगती है, और जितने ताले भरते हैं, उतनी नींद आती है। अब आप ने चाय पी। इस में जो कैफ़ीन है, वो एडिनोसीन से इतनी मिलती है कि इन्ही तालों में फ़िट हो जाती है। लेकिन ताला खुलता नहीं। बस फँस जाती है। तो थकन वहीं है, बस दिमाग़ को सुनाई नहीं दे रही। इस में तक़रीबन पैंतालीस मिनट लगते हैं। और उस के बाद? पाँच घंटे बाद भी आधी कैफ़ीन ख़ून में होती है। यानी छह बजे वाली चाय ग्यारह बजे भी आधी जाग रही है। फिर जब वो निकलती है, तो बाहर खड़ी सारी एडिनोसीन एक साथ अंदर आती है। ये है वो क्रैश। और हम क्या करते हैं? एक और चाय। रोज़ पियो तो दिमाग़ नए ताले बना लेता है। इसी लिए एक कप मिस हो, तो सर में दर्द। तो चाय न छोड़ो। बस आख़िरी कप सोने से कम अज़ कम छह घंटे पहले। और वो जो रात ग्यारह बजे कज़िन की शादी पे पी थी? इस में चाय का कोई क़सूर नहीं।",
+ "pauses": [
+  [
+   "ڈالر۔",
+   0.25
+  ],
+  [
+   "ہے؟",
+   0.3
+  ],
+  [
+   "نہیں۔",
+   0.25
+  ],
+  [
+   "ہے۔#1",
+   0.25
+  ],
+  [
+   "ہے۔#3",
+   0.35
+  ],
+  [
+   "رہی۔",
+   0.25
+  ],
+  [
+   "ہے۔#5",
+   0.3
+  ],
+  [
+   "کریش۔",
+   0.4
+  ],
+  [
+   "چائے۔",
+   0.4
+  ],
+  [
+   "درد۔",
+   0.3
+  ],
+  [
+   "پہلے۔",
+   0.35
+  ],
+  [
+   "تھی؟",
+   0.3
+  ]
+ ],
+ "marks": {
+  "tea": "چائے",
+  "money": "تریسٹھ",
+  "do": "کرتی",
+  "strange": "عجیب",
+  "energy": "انرجی",
+  "sugar": "چینی",
+  "chai0": "چائے#5",
+  "brain": "دماغ",
+  "aden": "ایڈینوسین",
+  "locks": "تالوں",
+  "sleepy": "نیند",
+  "drink": "پی",
+  "caf": "کیفین",
+  "fits": "فٹ",
+  "turn": "تالا",
+  "sits": "پھنس",
+  "tired": "تھکن",
+  "hear": "سنائی",
+  "min": "پینتالیس",
+  "five": "پانچ",
+  "half": "آدھی",
+  "six": "چھ",
+  "eleven": "گیارہ",
+  "lets": "نکلتی",
+  "rush": "ساتھ#2",
+  "crash": "کریش",
+  "another": "اور#4",
+  "every": "روز",
+  "more": "نئے",
+  "head": "درد",
+  "keep": "چھوڑو",
+  "last": "آخری",
+  "bed": "سونے",
+  "wed": "رات",
+  "fault": "قصور"
+ },
+ "screen": {
+  "$630 million": "63 کروڑ ڈالر",
+  "tea bought in one year": "ایک سال کی چائے",
+  "energy": "انرجی",
+  "sugar": "چینی",
+  "adenosine": "ایڈینوسین",
+  "caffeine": "کیفین",
+  "your brain": "آپ کا دماغ",
+  "45 minutes": "45 منٹ",
+  "half is left": "آدھی باقی",
+  "6 o'clock": "6 بجے",
+  "11 o'clock": "11 بجے",
+  "the crash": "کریش",
+  "another chai": "ایک اور چائے",
+  "more locks": "نئے تالے",
+  "headache": "سر درد",
+  "6 hours before bed": "سونے سے 6 گھنٹے پہلے"
+ },
+ "captions": {
+  "en": [
+   "No country in the world buys as much tea from abroad as Pakistan.",
+   "630 million dollars in one year.",
+   "So what does chai do to us?",
+   "First, the strange part.",
+   "Chai doesn't give you energy.",
+   "The sugar does. The chai doesn't.",
+   "All day long, your brain makes something: adenosine.",
+   "It drops into tiny locks, and the more locks are full, the sleepier you get.",
+   "Now you drink your chai.",
+   "The caffeine in it is so much like adenosine that it fits into the same locks.",
+   "But the lock doesn't open.",
+   "It just gets stuck there.",
+   "So you're still tired. Your brain just can't hear it.",
+   "That takes about 45 minutes.",
+   "And after that?",
+   "Five hours later, half of it is still in your blood.",
+   "So your six o'clock chai is still half awake at eleven.",
+   "And when it lets go, all the adenosine waiting outside rushes in at once.",
+   "That's the crash.",
+   "And what do we do?",
+   "Another chai.",
+   "Drink it every day, and your brain builds more locks.",
+   "That's why one missed cup gives you a headache.",
+   "So keep your chai.",
+   "Just have the last cup at least six hours before bed.",
+   "And the one at eleven at night, at your cousin's wedding?",
+   "That one's not the chai's fault."
+  ]
+ }
+}

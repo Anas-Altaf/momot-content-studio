@@ -68,18 +68,7 @@ def chord(s):
 
 LK = ROOT / "themes" / E["theme"] / "subthemes" / E.get("subtheme", "auto-subtheme") / "look.json"; MU = E.get("music") or {}; MU = {**json.loads(LK.read_text()).get("music", {}), **MU} if LK.exists() else MU          # a sub-theme brings its own band; the film brings the energy
 M = Bus(); W = Bus()
-import music as library
-if (TR := MU.get("track") or ("want" in MU and library.best(MU["want"]))):
-    """A recorded track in place of the played one: {"file": "assets/music/x.mp3", "from": 12, "bpm": 80}. The film's energy leads it: calm means far away and dull, full means close and open, 0 means silence. It comes back on a beat."""
-    import subprocess; raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(TR.get("from", 0)), "-i", ROOT / TR["file"], "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); beat = 60 / TR["bpm"]; bar = int(4 * beat * SR); f = int(.05 * SR)
-    if len(x) < N: n = len(x) // bar * bar; y = x[:n]; y = np.concatenate([y] * (N // n + 2)); [y.__setitem__(slice(k * n - f, k * n), y[k * n - f:k * n] * np.linspace(1, .6, f)[:, None]) for k in range(1, N // n + 2)]; x = y          # goes round on a whole bar
-    ks = sorted((when(a), b) for a, b in MU.get("energy", [[0, 1]])); K = [[k, v] for k, v in ks]; tm = np.arange(N) / SR; en = np.interp(tm, [k for k, _ in K], [v for _, v in K]); out = np.zeros((N, 2)); at = 0; pos = 0          # after a silence the track starts again on the first beat of a bar
-    quiet = [(a, next((q[0] for q in K if q[0] > a and q[1] > .001), D)) for (z, v), (a, w) in zip(K, K[1:]) if v > .001 >= w]
-    for a, b in quiet + [(D, D)]: i, j = int(at * SR), min(N, int(a * SR)); out[i:j] = x[pos:pos + j - i]; pos = min(len(x) - N, -(-(pos + j - i) // bar) * bar) if len(x) > N else 0; at = b
-    out = filt(out, "high", 38, 1); out = out - .30 * filt(out, "band", (900, 3200), 1); out = filt(filt(out, "low", 5200, 1), "low", 8500, 1); far = filt(out, "low", 1100, 1); near = np.clip((en - .25) / .4, 0, 1)[:, None] ** .5          # a step back where the voice lives; nothing is ever boosted, a boost brings up noise
-    x = far * (1 - near) + out * near; w = np.convolve(np.minimum(1, .45 + .55 * en) * (en > .001), np.ones(f) / f, "same"); x = x * w[:, None]
-    x = x / (np.sqrt((x[w > .01] ** 2).mean()) + 1e-9) * .12; x = x * min(1, .95 / (abs(x).max() + 1e-9)); n = int(1.2 * SR); x[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.5; sf.write(ep / "music.wav", x, SR); MU = {**MU, "layers": [1]}          # only made even, never squeezed: how loud it is in the film is measured later, in engine/music.py
-elif MU:
+if MU:
     beat = 60 / MU["bpm"]; bar = 4 * beat * MU.get("bars", 1); C = [chord(x) for x in MU["chords"]]; ks = sorted((when(a), b) for a, b in MU.get("energy", [[0, 1]])); energy = lambda t: float(np.interp(t, [k[0] for k in ks], [k[1] for k in ks])); off = when(MU.get("start", 0)); duck = np.ones(N + SR * 6)
     for L in MU["layers"]:
         p = L["play"]; f = PLAY.get(p) or sys.exit(f"unknown instrument '{p}'. Use one of: {', '.join(PLAY)}"); lo, hi = L.get("from", 0), L.get("to", 9); g = L.get("level", .5); wet = L.get("wet", .1 if p in DRUM or p == "bass" else 1); pan = L.get("pan", 0); octv = L.get("octave", {"bass": 2, "pad": 4, "strings": 4}.get(p, 5)); a, b = when(L.get("start", 0)), when(L.get("stop", "end")); bus = Bus(); lvl = lambda t: 0 if (e := energy(t)) <= .001 or e < lo or e > hi or not a - .01 <= t < b else min(1, .35 + .65 * e)

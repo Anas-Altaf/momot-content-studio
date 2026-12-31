@@ -24,3 +24,4 @@ episodes/*/real/
 episodes/*/real.jpg
 # a film in a pair of languages is put together by engine/pair.py
 episodes/*/langs/*-*/
+*-sheet.jpg

@@ -1,0 +1,106 @@
+{
+ "theme": "signal",
+ "subtheme": "night-board",
+ "title": "The internet is not in the sky",
+ "text": "On the eighteenth of November, the internet in Pakistan got slow. Videos buffering. Calls dropping. And everybody restarted the router. But it wasn't the router. The problem was eleven kilometres off the coast, at the bottom of the sea. Because the internet isn't up in the sky. It's a cable. About five hundred of them, one point eight million kilometres. That's forty-five times around the Earth. And most of the way, each one is only as wide as a garden hose. Inside are glass threads, thin as a hair, and your messages go through them as light. Pakistan hangs on seven of these. The one that broke runs from Singapore to France, twenty thousand kilometres. So who breaks them? People say sharks. It's not the sharks. Seven or eight times out of ten, it's us. Fishing boats, and anchors. Somebody drops one in the wrong place, and a whole country starts buffering. What broke this one? Nobody has said. So how do you fix a cable at the bottom of the sea? You send a ship. It pulls up the broken ends, joins the glass again, thread by thread, and lets it back down. This time, it took ten days. And it happens a hundred and fifty to two hundred times a year. So right now, somewhere out there, a ship is probably fixing one. And somebody at home is restarting the router.",
+ "marks": {
+  "buf": "buffering",
+  "drop": "dropping",
+  "router": "restarted",
+  "not": "wasn't",
+  "coast": "eleven",
+  "bottom": "bottom",
+  "sky": "Because",
+  "no": "sky",
+  "cable": "cable",
+  "five": "five",
+  "km": "point",
+  "earth": "forty-five",
+  "hose": "most",
+  "width": "garden",
+  "glass": "Inside",
+  "light": "light",
+  "seven": "seven",
+  "runs": "broke",
+  "to": "France",
+  "who": "who",
+  "shark": "People",
+  "noshark": "not",
+  "us": "Seven#2",
+  "boat": "Fishing",
+  "anchor": "anchors",
+  "drops": "drops",
+  "country": "country",
+  "what": "What",
+  "said": "Nobody",
+  "fix": "how",
+  "ship": "ship",
+  "pull": "pulls",
+  "join": "joins",
+  "down": "lets",
+  "ten": "ten#2",
+  "year": "fifty",
+  "now": "now",
+  "home": "somebody#2"
+ },
+ "pauses": [
+  [
+   "dropping.",
+   0.25
+  ],
+  [
+   "router.",
+   0.35
+  ],
+  [
+   "cable.",
+   0.5
+  ],
+  [
+   "Earth.",
+   0.35
+  ],
+  [
+   "kilometres.#2",
+   0.35
+  ],
+  [
+   "sharks.#2",
+   0.4
+  ],
+  [
+   "buffering.#2",
+   0.5
+  ],
+  [
+   "said.",
+   0.45
+  ],
+  [
+   "ship.",
+   0.25
+  ],
+  [
+   "down.",
+   0.4
+  ],
+  [
+   "days.",
+   0.35
+  ],
+  [
+   "one.",
+   0.35
+  ]
+ ],
+ "lead": 0.3,
+ "tail": 2.2,
+ "data": {
+  "land": "world-atlas/land-110m.json"
+ },
+ "libs": [
+  "d3-array",
+  "d3-geo",
+  "topojson-client"
+ ]
+}

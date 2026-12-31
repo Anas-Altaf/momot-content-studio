@@ -1,0 +1,99 @@
+{
+ "theme": "signal",
+ "subtheme": "night-board",
+ "title": "What chai does to your brain",
+ "text": "No country on Earth buys more tea from abroad than Pakistan. Six hundred and thirty million dollars, in one year. So what does chai actually do to us? First, the strange part. It doesn't give you energy. Well, the sugar does. The chai doesn't. All day long, your brain makes something called adenosine. It drops into tiny locks, and the more locks are full, the sleepier you get. Now you drink your chai. And the caffeine in it looks so much like adenosine that it fits into the same locks. But it doesn't turn them. It just sits there. So you're still tired. Your brain just can't hear it. That takes about forty-five minutes. And after that? Five hours later, half of it is still in your blood. So the cup you had at six is still half awake at eleven. And when it finally lets go, all the adenosine that was waiting outside rushes in at once. That's the crash. And what do we do about it? Another chai. Drink it every day, and your brain simply builds more locks. That's why one missed cup gives you a headache. So keep your chai. Just have the last one at least six hours before bed. And the one at eleven at night, at your cousin's wedding? That one's not the chai's fault.",
+ "marks": {
+  "tea": "tea",
+  "money": "Six",
+  "do": "what",
+  "strange": "strange",
+  "energy": "energy",
+  "sugar": "sugar",
+  "chai0": "chai#2",
+  "brain": "brain",
+  "aden": "adenosine",
+  "locks": "locks",
+  "sleepy": "sleepier",
+  "drink": "drink",
+  "caf": "caffeine",
+  "fits": "fits",
+  "turn": "turn",
+  "sits": "sits",
+  "tired": "tired",
+  "hear": "hear",
+  "min": "forty-five",
+  "five": "Five",
+  "half": "half",
+  "six": "six",
+  "eleven": "eleven",
+  "lets": "lets",
+  "rush": "rushes",
+  "crash": "crash",
+  "another": "Another",
+  "every": "every",
+  "more": "more#3",
+  "head": "headache",
+  "keep": "keep",
+  "last": "last",
+  "bed": "bed",
+  "wed": "night",
+  "fault": "fault"
+ },
+ "pauses": [
+  [
+   "year.",
+   0.3
+  ],
+  [
+   "us?",
+   0.4
+  ],
+  [
+   "doesn't.",
+   0.35
+  ],
+  [
+   "get.",
+   0.35
+  ],
+  [
+   "there.",
+   0.4
+  ],
+  [
+   "it.",
+   0.3
+  ],
+  [
+   "blood.",
+   0.25
+  ],
+  [
+   "eleven.",
+   0.35
+  ],
+  [
+   "crash.",
+   0.45
+  ],
+  [
+   "chai.#2",
+   0.45
+  ],
+  [
+   "headache.",
+   0.35
+  ],
+  [
+   "bed.",
+   0.4
+  ],
+  [
+   "wedding?",
+   0.35
+  ]
+ ],
+ "lead": 0.3,
+ "tail": 2.0
+}

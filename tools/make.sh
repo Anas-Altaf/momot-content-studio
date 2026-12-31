@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Make an episode from its script. usage: make.sh <episode_dir> [format] [voice|render|finish|draft]
+# Make an episode from its script. usage: make.sh <episode_dir> [format] [voice|render|finish|sound|draft]
 # "draft" makes a small, rough version quickly, to test a video before the long render.
 # With no step it does all three. "finish" alone is quick: use it after changing captions, graphics or music.
 set -euo pipefail
@@ -23,15 +23,18 @@ deliver() { # join picture and sound, then report length and loudness
 LOOK="$("$PY" -c "import json,sys;E=json.load(open(sys.argv[2]+'/episode.json'));print(json.load(open(sys.argv[1]+'/themes/'+E['theme']+'/theme.json')).get('look',''))" "$ROOT" "$EP")"
 if [ "$LOOK" = motion ]; then
   [ "$STEP" = voice ] && exit 0
+  exec 9>"$EP/_lock"; flock 9          # two jobs on one film would write over each other: the second waits
   "$PY" "$ROOT/engine/motion/build.py" "$EP" "$F"
   if [ "$STEP" = render ] || [ "$STEP" = all ]; then "$PY" -P "$ROOT/engine/motion/review.py" "$EP" "$F" || { echo "NOT RENDERED: fix the lines above, or say in episode.json, under accept, why one is on purpose" >&2; exit 1; }; fi
   node "$ROOT/engine/motion/render.mjs" "$EP" "$F" --cues; { "$PY" "$ROOT/engine/score.py" "$EP" "$F" || { echo "SOUND FAILED: see the lines above" >&2; exit 1; }; } & SOUND=$!
+  if [ "$STEP" = sound ]; then wait $SOUND || exit 1; else
   if [ "$STEP" != finish ]; then rm -rf "$EP/frames-$F$D"; fi
-  node "$ROOT/engine/motion/render.mjs" "$EP" "$F" $FLAG; wait $SOUND || exit 1
+  node "$ROOT/engine/motion/render.mjs" "$EP" "$F" $FLAG; wait $SOUND || exit 1; fi
   read -r W H FPS LUFS TP LEADMS DUR < <("$PY" -c "
 import json,sys; r,e,f=sys.argv[1:]; E=json.load(open(e+'/episode.json')); T=json.load(open(f\"{r}/themes/{E['theme']}/theme.json\")); w,h=T['formats'][f]['size']; print(w,h,T['motion']['fps'],T['audio']['loudnessLUFS'],T['audio']['truePeakDB'],round(E.get('lead',.5)*1000),json.load(open(f'{e}/cues-{f}.json'))['dur'])" "$ROOT" "$EP" "$F"); [ -n "$D" ] && FPS=15
-  ffmpeg -v error -y -framerate "$FPS" -i "$EP/frames-$F$D/f%05d.jpg" -vf "scale=$W:$H:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 17 -maxrate 20M -bufsize 40M -color_range tv "$EP/_v.mp4"
-  mix "$DUR" "$LUFS" "$TP" "$LEADMS"; deliver; exit 0
+  O="$EP/$(basename "$EP")-$F"; if [ "$STEP" = sound ]; then ffmpeg -v error -y -i "$O.mp4" -map 0:v -c copy "$EP/_v.mp4"; else ffmpeg -v error -y -framerate "$FPS" -i "$EP/frames-$F$D/f%05d.jpg" -vf "scale=$W:$H:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 17 -maxrate 20M -bufsize 40M -color_range tv "$EP/_v.mp4"; fi
+  mix "$DUR" "$LUFS" "$TP" "$LEADMS"; deliver
+  if [ "$STEP" = sound ] && [ -f "$O-share.mp4" ]; then ffmpeg -v error -y -i "$O-share.mp4" -i "$O.mp4" -map 0:v -map 1:a -c copy -movflags +faststart "$O-s.mp4" && mv "$O-s.mp4" "$O-share.mp4"; fi; exit 0
 fi
 
 # ---------- themes with characters

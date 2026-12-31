@@ -41,6 +41,7 @@ if spoken != screen:                                          # captions: each s
         t, e = q[0]["s"], q[-1]["e"]; ws = line.split(); one = (e - t) / sum(len(w) + 2 for w in ws)
         for w in ws: d = one * (len(w) + 2); E["captions"].append({"w": w, "s": round(t, 3), "e": round(t + d, 3)}); t += d
 out = ep / "langs" / f"{ep.name}-{pair}"; out.mkdir(parents=True, exist_ok=True); (out / "episode.json").write_text(json.dumps(E, ensure_ascii=False, indent=1))
+if (ep / "assets.json").exists(): shutil.copy(ep / "assets.json", out / "assets.json")
 for f, d in (("film.html", ep), ("speech.json", src), ("voice.wav", src)): shutil.copy(d / f, out / f)
 for d in ("assets", "objects", "real"):
     if (ep / d).exists(): shutil.copytree(ep / d, out / d, dirs_exist_ok=True)
