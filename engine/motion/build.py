@@ -31,9 +31,23 @@ if UR:                                                           # every font of
     for b in [b for q in (M / "fonts").glob("*/*.css") for b in re.findall(r"@font-face\s*{.*?}", q.read_text(), re.S)]:          # with the weights of the font itself, or the browser takes one of the two for everything
         d = dict(re.findall(r"(font-(?:family|weight|stretch|style)):\s*([^;}]+)", b)); faces.add(";".join(f"{k}:{v.strip()}" for k, v in sorted(d.items())))
     head.append("<style>" + "".join(f"@font-face{{{q};src:url(fonts/urdu.woff2) format('woff2');size-adjust:88%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}}" for q in sorted(faces)) + "</style>")
-data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(view=E.get("view"), lang=SCR, tr=E.get("words", {}), marks=E.get("marks", {}), caps=E.get("captions"), w=w, h=h, fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
+STORES = [SUBS / SUB / "objects", ep / "objects"]
+def objects():
+    """Solid things already made, for a kit whose finish is solid."""
+    out = {}
+    if E.get("finish", LK.get("finish")) != "solid": return out
+    (M / "objects").mkdir(exist_ok=True)
+    for d in STORES:
+        for k, box in (json.loads((d / "index.json").read_text()) if (d / "index.json").exists() else {}).items(): shutil.copy(d / f"{k}.webp", M / "objects" / f"{k}.webp"); out[k] = box
+    return out
+data = {k: json.loads((NM / v if (NM / v).exists() else ep / v).read_text()) for k, v in E.get("data", {}).items()}; (M / "lib/data.js").write_text("window.DATA=" + json.dumps(data) + ";window.META=" + json.dumps(dict(view=E.get("view"), lang=SCR, tr=E.get("words", {}), marks=E.get("marks", {}), caps=E.get("captions"), finish=E.get("finish", LK.get("finish", "line")), objects=objects(), w=w, h=h, fps=T["motion"]["fps"], fmt=fmt, lead=lead, dur=dur, words=S["words"])) + ";"); head.append('<script src="lib/data.js"></script>'); script(ROOT / "engine/motion/kit.js", "kit.js")
 body = ""
 if LK: shutil.copy(SUBS / SUB / "look.css", M / "lib/look.css"); head.append('<link rel="stylesheet" href="lib/look.css">'); [shutil.copy(a, M / "lib" / b) for a, b in ((SUBS / "icons.js", "icons.js"), (SUBS / "base.js", "base.js"), (SUBS / SUB / "look.js", "look.js"))]; body = "".join(f'<script src="lib/{q}.js"></script>' for q in ("icons", "base", "look"))
 if (ep / "assets").exists(): shutil.copytree(ep / "assets", M / "assets")
 (M / "index.html").write_text(f'<!doctype html><html lang="{SCR}"><head><meta charset="utf-8">{"".join(head)}<style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;position:relative}}#subs{{position:absolute;inset:0;pointer-events:none}}#subs p{{position:absolute;visibility:hidden}}</style></head><body class="{fmt}">{body}{(ep / "film.html").read_text()}</body></html>')
+if E.get("finish", LK.get("finish")) == "solid" and "--again" not in sys.argv:          # what does this film show that nobody has made yet?
+    q = subprocess.run(["node", ROOT / "engine/motion/render.mjs", ep, fmt, "--needs"], capture_output=True, text=True); miss = json.loads(q.stdout.strip().split("\n")[-1]) if q.returncode == 0 else sys.exit(q.stderr[-600:])
+    for own, d in ((False, STORES[0]), (True, STORES[1])):
+        if J := [j for j in miss if j["own"] == own]: print("making", *[f"{j['name']} {j['col']}" for j in J]); (M / "jobs.json").write_text(json.dumps(J)); subprocess.run([ROOT / ".studio/py/bin/python", "-P", ROOT / "engine/motion/forge.py", M / "jobs.json", d], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if miss: subprocess.run([sys.executable, "-P", *sys.argv, "--again"], check=True); sys.exit()
 print(f"film page ready: {dur}s, {w}x{h}")

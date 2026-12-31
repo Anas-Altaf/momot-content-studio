@@ -9,6 +9,10 @@ const M = window.META, W = M.w, H = M.h, words = M.words, norm = w => w.toLowerC
 const S = window.S = { W, H, dur: M.dur, fps: M.fps, fmt: M.fmt, tall: H > W, u: Math.min(W, H) / 1080, words, cues: [], data: window.DATA || {}, _f: [] };
 gsap.registerPlugin(...["MorphSVGPlugin", "DrawSVGPlugin", "MotionPathPlugin", "SplitText", "CustomEase"].map(k => window[k]).filter(Boolean)); gsap.ticker.sleep && gsap.ticker.sleep();
 S.tl = gsap.timeline({ paused: true });
+/** Solid things, made once by forge.py from the icons. S.object("bank", "#3FB8DC") gives the picture, or asks for it to be made. */
+S.solid = M.finish === "solid"; S.needs = new Map(); const OBJ = {}; S.ready = Promise.all(Object.entries(M.objects || {}).map(([k, box]) => { const im = new Image(); im.src = `objects/${k}.webp`; return im.decode().then(() => OBJ[k] = { im, box }); }));
+S.object = (name, col) => { const v = lab2hex(col), k = `${name}-${v.slice(1)}`; if (!OBJ[k] && !S.needs.has(k)) S.needs.set(k, { name, col: v, own: !!S.own?.has(name), px: 640, parts: (S.ICON?.[name] || []).map(q => [q.q, q.d, q.w]) }); return OBJ[k]; };
+const lab2hex = v => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = v; return x.fillStyle.toUpperCase(); };
 
 // ---------- time
 /** Seconds of a moment: 2.5, "word", "word#2" (second use), "word+0.3", "end-1". Capitals count unless #n is given. */
