@@ -19,6 +19,17 @@ def cuts(a, sr=16000, most=11):
         if not fit: break
         out.append(fit[-1])
     return list(zip(out, out[1:] + [end]))
+def snap(a, T, sr=16000):
+    """A recogniser counts the silence before a word as part of it. Start each word where the sound starts."""
+    n = int(.02 * sr); e = np.sqrt(np.convolve(a ** 2, np.ones(n) / n, "same"))[::n]; quiet = e < max(.008, .06 * np.percentile(e, 95)); out = []
+    for s, t in T:
+        i, j = int(s / .02), min(int(t / .02), len(quiet)); gap = [k for k in range(i, j - 7) if quiet[k:k + 8].all()]          # a real pause inside the word: 0.16 s or more
+        if gap:
+            k = gap[0]
+            while k < j and quiet[k]: k += 1
+            if k * .02 - s > .1 and (gap[0] - i) * .02 < .15 and t - k * .02 > .05: s = k * .02 - .02
+        out.append((s, t))
+    return out
 def times(a, words, lang="hi", size="small"):
     """a: mono, 16 kHz. words: the script in the letters the recogniser writes. Returns [(start, end)] and how many were heard."""
     m = WhisperModel(size, compute_type="int8"); H = []
@@ -46,7 +57,7 @@ def times(a, words, lang="hi", size="small"):
             for k in range(i, j): d = (e - s) * L[k - i] / sum(L); T[k] = (t, t + d); t += d
             i = j
         else: i += 1
-    return T, heard
+    return snap(a, T), heard
 def sound(f): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], check=True, capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 if __name__ == "__main__":
     d = pathlib.Path(sys.argv[1]); E, a = json.loads((d / "episode.json").read_text()), sound(d / "voice.wav"); T, n = times(a, E["say"].split()); W = E["text"].split()

@@ -7,7 +7,7 @@ const T = { masks: at("masks") - .12, car: at("car") - .3, target: at("target") 
 /** On a screen read from the right, the place of a thing inside q and the side its words start from turn round. */
 const RT = S.mirror, turn = (q, x) => RT ? 2 * q.x - x : x, near = RT ? "right" : "left", far = RT ? "left" : "right", way = a => RT ? [...a].reverse() : a;
 /** One scene: from its first word to the first word of the next. */
-const scene = (t, a, b, draw) => { if (t < a - .05 || t > b) return; c.save(); c.globalAlpha = 1 - smooth((t - b + .16) / .16);          // it is gone before the next one comes
+const scene = (t, a, b, draw) => { if (t < a || t > b) return; c.save(); c.globalAlpha = 1 - smooth((t - b + .16) / .16);          // it is gone before the next one comes
   draw(); c.restore(); };
 const mid = (w, h, dy = 0) => ({ x: A.x, y: A.y + dy, w: Math.min(w, A.w), h: Math.min(h, A.h) }), cross = (x, y, s, k) => { if (k < .01) return; c.strokeStyle = C.red; c.lineWidth = s * .055; c.lineCap = "round"; for (const [d, u] of [[1, clamp(k * 2)], [-1, clamp(k * 2 - 1)]]) if (u > 0) { c.beginPath(); c.moveTo(x - d * s / 2, y - s / 2); c.lineTo(x - d * s / 2 + d * s * u, y - s / 2 + s * u); c.stroke(); } };
 const block = (x, y, s, col = C.yellow) => L.packet(x, y, { size: s, col }), name = (text, x, y, size, col = C.white, a = 1) => S.text(c, text, x, y, { font: '"Permanent Marker"', size, weight: 400, col, align: "center", a });
