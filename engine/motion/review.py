@@ -1,5 +1,6 @@
 """Looks at a film once a second and reports the mistakes a machine can see. usage: review.py <episode_dir> <format>   (after build.py). Ends with 1 if something is found that episode.json does not accept."""
-import json, pathlib, shutil, subprocess, sys
+import json, pathlib, shutil, subprocess, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import soundfile as sf, breath
 import numpy as np
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]; ep, fmt = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]; E, S = (json.loads((ep / f).read_text()) for f in ("episode.json", "speech.json")); lead = E.get("lead", .5); dur = lead + S["duration"]
@@ -23,6 +24,8 @@ runs([(f[int(H * sub):int(H * (sub + .06))] > 120).mean() > .004 for f in F], 2,
 for t, s, px, kind in small: found.append((t, t, f"too small to read: \"{s}\" is {px:.0f} px" if kind == "small" else f"words run into each other: \"{s}\""))
 n = len(S["words"]); fast = {"en": 162, "ur": 185}.get(E.get("language", "en"), 165); wpm = n / S["duration"] * 60
 if wpm > fast: found.append((0, dur, f"speech is too fast: {wpm:.0f} words a minute, {fast} at most"))
+v, sr = sf.read(ep / "voice.wav")
+for a, n, p, q in breath.stops(v if v.ndim == 1 else v.mean(1), sr, S["words"]): found.append((round(lead + a, 1), round(lead + a, 1), f"the voice stops {n:.2f} s inside a sentence, between \"{p}\" and \"{q}\": python engine/breath.py <folder of the recording>"))
 ok = E.get("accept", []); left = [q for q in sorted(found) if not any(q[0] - 1 <= a["at"] <= q[1] + 1 and a.get("why") for a in ok)]
 for a, b, w in left: print(f"  {a:6.1f} s{'' if a == b else f' to {b:.1f} s'}  {w}")
 print(f"review: {len(left)} to fix" if left else f"review: nothing a machine can see ({wpm:.0f} words a minute). Now look at it yourself: docs/LESSONS.md"); sys.exit(1 if left else 0)

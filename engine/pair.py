@@ -12,6 +12,10 @@ spoken, _, screen = pair.partition("-"); screen = screen or spoken
 for q in {spoken, screen}:
     if not (ROOT / f"languages/{q}.json").exists(): stop(f"no language '{q}'. Ready: {', '.join(sorted(f.stem for f in (ROOT / 'languages').glob('*.json')))}")
     if q != "en" and not (ep / f"langs/{q}.json").exists(): stop(f"this film has no {ep.name}/langs/{q}.json yet")
+look = ROOT / "themes" / E["theme"] / "subthemes" / E.get("subtheme", "-") / "look.json"
+if look.exists() and read(look).get("real") and len(sys.argv) < 4:          # whoever the script names is shown as they really look, or a reason is written down
+    sys.path.insert(0, str(ROOT / "engine/motion")); import real
+    if bad := real.check(ep): stop("real things\n  " + "\n  ".join(bad))
 own = lambda q: {} if q == "en" else read(ep / f"langs/{q}.json"); V, W = own(spoken), own(screen); P = read(ROOT / f"languages/{spoken}.json"); marks = V.get("marks", {}) if spoken != "en" else E.get("marks", {})
 if spoken != "en":
     E.update({k: V[k] for k in ("text", "say", "title") if k in V}, pauses=V.get("pauses", []), narrator=V.get("narrator", P["narrator"]), voice={**P["voice"], **V.get("voice", {})})
@@ -38,6 +42,6 @@ if spoken != screen:                                          # captions: each s
         for w in ws: d = one * (len(w) + 2); E["captions"].append({"w": w, "s": round(t, 3), "e": round(t + d, 3)}); t += d
 out = ep / "langs" / f"{ep.name}-{pair}"; out.mkdir(parents=True, exist_ok=True); (out / "episode.json").write_text(json.dumps(E, ensure_ascii=False, indent=1))
 for f, d in (("film.html", ep), ("speech.json", src), ("voice.wav", src)): shutil.copy(d / f, out / f)
-for d in ("assets", "objects"):
+for d in ("assets", "objects", "real"):
     if (ep / d).exists(): shutil.copytree(ep / d, out / d, dirs_exist_ok=True)
 print(out)

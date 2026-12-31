@@ -48,6 +48,9 @@ while i < len(words):                                    # spread unmatched word
         for k in range(i, j): times[k] = (s + (e - s) * (k - i) / (j - i), s + (e - s) * (k - i + 1) / (j - i))
         i = j
     else: i += 1
+import breath
+audio, W, gone = breath.smooth(audio if audio.ndim == 1 else audio.mean(1), sr, [{"w": w, "s": float(t[0]), "e": float(t[1])} for w, t in zip(words, times)]); times = [(w["s"], w["e"]) for w in W]; end = len(audio) / sr          # a person does not stop for breath after one small word
+if gone: sf.write(ep / "voice.wav", audio, sr); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ep / "voice.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", pcm], check=True)
 for ref, sec in E.get("pauses", []):                       # silence after a word, so a picture can speak: [["this.", 1.2]], or [["name.#2", 1.2]] for the second "name."
     ref, _, nth = ref.partition("#"); hits = [k for k, w in enumerate(words) if w == ref]; n = int(nth or 1)
     if len(hits) < n: sys.exit(f"pauses: '{ref}' is spoken {len(hits)} times, not {n}. Write the word with its full stop or comma, as in the text")

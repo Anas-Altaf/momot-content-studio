@@ -13,3 +13,13 @@
 | Voices: designed with Qwen3-TTS; no real person was copied | Alibaba Qwen | Apache 2.0 | No |
 | Urdu speech: Chatterbox Multilingual, Hindi model | Resemble AI | MIT | No |
 | Urdu letters: Gulzar | Borna Izadpanah and others | OFL 1.1 | No |
+
+## Music
+
+| Track | By | Licence | From |
+|---|---|---|---|
+| Someones In The Attic (`assets/music/someones-in-the-attic.mp3`) | HoliznaCC0 | CC0 1.0, free for any use, no credit required | [Free Music Archive](https://freemusicarchive.org/music/holiznacc0/beats-from-the-crypt) |
+
+## Real logos, app icons and app screens
+
+They belong to their owners and are shown only to say who is meant. They are not kept in this repository: `real.json` of a film says where each one is published, and `./studio real <film>` fetches it.

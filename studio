@@ -7,6 +7,7 @@ help() { cat <<'T'
 
   Make a film, in this order
     new <film> [sub-theme]              a folder with everything a film needs, ready to fill in (default: night-board)
+    real <film>                         fetch the real logos, app icons and screens of everybody the script names
     assets <film>                       make the things it shows and lay them on one sheet: look at every one
     voice <film> [language]             record the script: en (default) or ur
     look <film> <3,9.5,20> [pair] [fmt] draw some moments, in seconds
@@ -31,6 +32,7 @@ c="${1:-help}"; shift || true
 case "$c" in
   new) n="${1:?a name in small letters, such as why-the-sky-is-blue}"; s="${2:-night-board}"; [[ "$n" =~ ^[a-z0-9-]+$ ]] || { echo "Only small letters, numbers and dashes" >&2; exit 1; }; [ -e "episodes/$n" ] && { echo "episodes/$n is already there" >&2; exit 1; }; [ -d "themes/signal/subthemes/$s" ] || { echo "No sub-theme '$s'. There are: $(cd themes/signal/subthemes && ls -d */ | tr -d / | tr '\n' ' ')" >&2; exit 1; }
      mkdir -p "episodes/$n"; for f in tools/template/*; do sed "s/{{film}}/$n/g; s/{{look}}/$s/g" "$f" > "episodes/$n/$(basename "$f")"; done; echo "episodes/$n is ready. Start with direction.md, and read themes/signal/subthemes/$s/LOOK.md beside it" ;;
+  real) ready; f="$(film "$@")"; exec "$PY" -P engine/motion/real.py "$f" "${@:2}" ;;
   assets) ready; f="$(film "$@")"; exec tools/assets.sh "$f" "${@:2}" ;;
   voice) ready; f="$(film "$@")"; l="${2:-en}"; if [ "$l" = en ]; then exec "$PY" engine/speak.py "$f"; else exec tools/pair.sh "$f" "$l-$l" vertical voice; fi ;;
   look) ready; f="$(film "$@")"; exec tools/pair.sh "$f" "${3:-en-en}" "${4:-vertical}" look "${2:?which seconds? such as 3,9.5,20}" ;;

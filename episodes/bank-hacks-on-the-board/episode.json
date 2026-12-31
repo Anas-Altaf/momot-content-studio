@@ -51,8 +51,13 @@
   ]
  ],
  "lead": 0.3,
- "tail": 1.8,
+ "tail": 2.5,
  "music": {
+  "track": {
+   "file": "assets/music/someones-in-the-attic.mp3",
+   "from": 0,
+   "bpm": 80
+  },
   "energy": [
    [
     0,
@@ -223,6 +228,9 @@
   "alerts": "alerts",
   "mnt": "maintenance#4",
   "chk": "check",
-  "bal": "balance"
+  "bal": "balance",
+  "sb1": "State",
+  "sb2": "State#2",
+  "sb3": "State#3"
  }
 }

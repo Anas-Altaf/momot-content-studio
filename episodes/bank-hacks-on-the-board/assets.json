@@ -13,6 +13,7 @@
  {"name": "bank", "col": "white", "scene": "where it went", "says": "another bank"},
  {"name": "wallet", "col": "white", "scene": "where it went", "says": "a digital wallet"},
  {"name": "atm", "col": "cyan", "scene": "Multan", "says": "a cash machine, notes in the slot"},
+ {"name": "clocktower", "col": "#7C86A3", "scene": "Multan", "says": "Multan: its clock tower, Ghanta Ghar, at night behind the cash machine", "px": 900, "parts": [["s", "M4 62h92v30H4z"], ["m", "M2 88h96v6H2z"], ["m", "M3 58h94v5H3z"], ["m", "M38 34h24v56H38z"], ["m", "M34 31l16-4 16 4v4H34z"], ["m", "M41 19h18v9H41z"], ["m", "M37 16h26v3.4H37z"], ["m", "M42 16c-3-9 4-11 8-14 4 3 11 5 8 14z"], ["m", "M49 -4h2v6h-2z"], ["m", "M6 46h12v13H6zM82 46h12v13H82z"], ["m", "M4 43h16v3H4zM80 43h16v3H80z"], ["m", "M7 43c-2-7 3-9 5-11 2 2 7 4 5 11zM83 43c-2-7 3-9 5-11 2 2 7 4 5 11z"], ["a", "M50 38a6 6 0 1 0 .1 0z"], ["a", "M10 72a3 3 0 0 1 6 0v11h-6zM21 72a3 3 0 0 1 6 0v11h-6zM73 72a3 3 0 0 1 6 0v11h-6zM84 72a3 3 0 0 1 6 0v11h-6z"], ["a", "M46.500 62a3.500 3.500 0 0 1 7 0v7h-7z"]]},
  {"name": "cuffs", "col": "red", "scene": "Multan", "says": "arrested, and no more than that"},
  {"name": "user", "col": "white", "scene": "paid back, the shop", "says": "a customer"},
  {"name": "search", "col": "purple", "scene": "how did they get in", "says": "investigators are looking"},

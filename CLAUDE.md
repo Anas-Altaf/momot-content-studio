@@ -28,7 +28,7 @@ cast, a voice and a standard. They never hold the video. Read, in this order:
   nothing else, so that all its videos look like one hand. With `auto-subtheme`, or when none is named, invent a new look and write the
   reasons in `direction.md`. See `themes/signal/subthemes/README.md`.
 - Look at check frames before a full render, and at the **whole** finished file before anyone else sees it.
-- **One command for everything:** `./studio` (new, assets, voice, look, review, render, all, films, setup, doctor). Start a film with `./studio new <film>`; do not copy an old one.
+- **One command for everything:** `./studio` (new, real, assets, voice, look, review, render, all, films, setup, doctor). Start a film with `./studio new <film>`; do not copy an old one.
 - **Start here for a new film in night-board:** `themes/signal/subthemes/night-board/LOOK.md`, from the facts to the finished file, with a checklist to pass before every render. Model film: `episodes/bank-hacks-on-the-board`.
 - **Assets first.** What a film shows is chosen for that film, written in `assets.json` with what each thing says, made and looked at on one sheet, before any scene is drawn. Never reuse a thing only because it exists.
 - **Learn, do not memorise.** Read `docs/LESSONS.md` before planning a film and before a render: the questions there fit every film. When something new goes wrong, find the thinking behind it, add one row, and if a machine can see it teach `engine/motion/review.py`.

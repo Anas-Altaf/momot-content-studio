@@ -13,6 +13,10 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 | Urdu to show off Urdu | The language was treated as a subject, not as how people talk | Who says it like this, and when did I last hear it? |
 | A suspect behind bars | The strongest picture was taken, not the true one | Does the picture claim more than the source? |
 | Pictures ahead of the voice, or a black gap at the best joke | Timing was trusted because it was computed | Have I looked at the moments around every pause? |
+| Urdu that stopped for breath after one small word | Long pauses were only made shorter; nobody asked whether a pause belongs there | Would a person breathe here? Breath belongs to the end of a thought |
+| Well-known apps shown as our own blank phones | The kit could draw a phone, so nobody asked how the real one looks | Who is named here, and what do their own users see every day? |
+| Every scene cut off and built from nothing | Scenes were planned one by one, from a table | What from this picture does the next sentence still talk about? Can it stay and change? |
+| One big red cross over five apps, for "no confirmed link" | The mark was put in the middle because there was room | What exactly is denied? Put the mark on that, and on nothing else |
 | A cheerful "done" about something that had not started | The step was assumed, not checked | What have I seen with my own eyes? |
 
 **The habit behind all of them:** make, then step back and look as a stranger who owes us nothing. Then change the weakest thing and look again. A film is finished when the weakest thing is good.
@@ -27,5 +31,5 @@ Not rules to copy: ways of thinking that went wrong, and the question that would
 ## What the machine watches
 
 `tools/review.sh <episode>` looks at a film once a second, and `render` runs it first. It reports, with the second it happens: half of the stage empty · a picture that stands still · something in the place of the
-subtitles · words too small to read · words that run into each other · speech too fast. It stops the render. If a finding is on purpose, say why in `episode.json`: `"accept": [{"at": 21, "why": "the joke needs a second of black"}]`.
+subtitles · words too small to read · words that run into each other · speech too fast · a voice that stops inside a sentence. It stops the render. If a finding is on purpose, say why in `episode.json`: `"accept": [{"at": 21, "why": "the joke needs a second of black"}]`.
 It cannot see meaning, truth or beauty. That stays with you.

@@ -18,6 +18,7 @@ delivers. A person approves.
 The new folder already holds a tiny film that works. Take it from there:
 
 ```bash
+./studio real my-first-film           # whom does the script name? their real logos, icons and screens
 ./studio assets my-first-film         # the things it shows, on one sheet
 ./studio voice my-first-film
 ./studio look my-first-film 1,3,5     # some moments, in seconds

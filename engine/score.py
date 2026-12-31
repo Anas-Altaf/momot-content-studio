@@ -68,7 +68,16 @@ def chord(s):
 
 LK = ROOT / "themes" / E["theme"] / "subthemes" / E.get("subtheme", "auto-subtheme") / "look.json"; MU = E.get("music") or {}; MU = {**json.loads(LK.read_text()).get("music", {}), **MU} if LK.exists() else MU          # a sub-theme brings its own band; the film brings the energy
 M = Bus(); W = Bus()
-if MU:
+if (TR := MU.get("track")):
+    """A recorded track in place of the played one: {"file": "assets/music/x.mp3", "from": 12, "bpm": 80}. The film's energy leads it: calm means far away and dull, full means close and open, 0 means silence. It comes back on a beat."""
+    import subprocess; raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(TR.get("from", 0)), "-i", ROOT / TR["file"], "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout; x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); beat = 60 / TR["bpm"]; bar = int(4 * beat * SR); f = int(.05 * SR)
+    if len(x) < N: n = len(x) // bar * bar; y = x[:n]; y = np.concatenate([y] * (N // n + 2)); [y.__setitem__(slice(k * n - f, k * n), y[k * n - f:k * n] * np.linspace(1, .6, f)[:, None]) for k in range(1, N // n + 2)]; x = y          # goes round on a whole bar
+    ks = sorted((when(a), b) for a, b in MU.get("energy", [[0, 1]])); K = [[k, v] for k, v in ks]; tm = np.arange(N) / SR; en = np.interp(tm, [k for k, _ in K], [v for _, v in K]); out = np.zeros((N, 2)); at = 0; pos = 0          # after a silence the track starts again on the first beat of a bar
+    quiet = [(a, next((q[0] for q in K if q[0] > a and q[1] > .001), D)) for (z, v), (a, w) in zip(K, K[1:]) if v > .001 >= w]
+    for a, b in quiet + [(D, D)]: i, j = int(at * SR), min(N, int(a * SR)); out[i:j] = x[pos:pos + j - i]; pos = min(len(x) - N, -(-(pos + j - i) // bar) * bar) if len(x) > N else 0; at = b
+    out = filt(out, "high", 38, 1); far = filt(out, "low", 1100, 1); near = np.clip((en - .25) / .4, 0, 1)[:, None]; near = np.sqrt(near); x = far * (1 - near) + out * near + filt(out, "band", (900, 5200), 1) * .35 * near; w = np.convolve(np.minimum(1, .45 + .55 * en) * (en > .001), np.ones(f) / f, "same"); x = x * w[:, None]          # the presence band keeps it alive on a phone's small speaker
+    peak = np.percentile(abs(x), 99.7) + 1e-9; x = np.tanh(x / peak * .85) * .72 * TR.get("level", 1); n = int(1.2 * SR); x[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.5; sf.write(ep / "music.wav", x, SR); MU = {**MU, "layers": [1]}
+elif MU:
     beat = 60 / MU["bpm"]; bar = 4 * beat * MU.get("bars", 1); C = [chord(x) for x in MU["chords"]]; ks = sorted((when(a), b) for a, b in MU.get("energy", [[0, 1]])); energy = lambda t: float(np.interp(t, [k[0] for k in ks], [k[1] for k in ks])); off = when(MU.get("start", 0)); duck = np.ones(N + SR * 6)
     for L in MU["layers"]:
         p = L["play"]; f = PLAY.get(p) or sys.exit(f"unknown instrument '{p}'. Use one of: {', '.join(PLAY)}"); lo, hi = L.get("from", 0), L.get("to", 9); g = L.get("level", .5); wet = L.get("wet", .1 if p in DRUM or p == "bass" else 1); pan = L.get("pan", 0); octv = L.get("octave", {"bass": 2, "pad": 4, "strings": 4}.get(p, 5)); a, b = when(L.get("start", 0)), when(L.get("stop", "end")); bus = Bus(); lvl = lambda t: 0 if (e := energy(t)) <= .001 or e < lo or e > hi or not a - .01 <= t < b else min(1, .35 + .65 * e)
@@ -118,6 +127,9 @@ def s_ping(d, p, k): t = tt(1.1); return np.sin(2 * np.pi * 1320 * p * t) * ad(t
 def s_chime(d, p, k): x = np.zeros(int(SR * 2.8)); [x.__setitem__(slice(int(i * .075 * SR), int(i * .075 * SR) + len(b)), x[int(i * .075 * SR):int(i * .075 * SR) + len(b)] + b * .5) for i, m in enumerate((72, 76, 79, 84)) for b in [bell(hz(m) * p, 1, .8)[:int(2.4 * SR)]]]; return x
 def s_paper(d, p, k): d = d or .35; x = filt(noise(d), "band", (1800 * p, 8500), 1) * np.repeat(rng.uniform(.2, 1, int(d * 70) + 1), int(SR / 70) + 1)[:int(SR * d)]; return edges(x * .5, .02, d * .5)
 def s_scribble(d, p, k): d = d or .8; t = tt(d); return edges(filt(noise(d), "band", (1400 * p, 5200), 1) * (.35 + .65 * np.abs(np.sin(2 * np.pi * (4.5 * t + .5 * np.sin(5 * t))))) * .42, .02, .08)
+def s_pen(d, p, k):
+    """A marker on a board: a tap, then the felt running, faster in the middle of the stroke, with a little squeak."""
+    d = max(.08, d or .25); t = tt(d); u = t / d; run = np.sin(np.pi * np.minimum(1, u * 1.02)) ** .55; n = filt(noise(d), "band", (700 * p, 3600 * p), 1) * run * (.75 + .25 * np.sin(2 * np.pi * 37 * t + 3 * np.sin(9 * t))); q = np.sin(2 * np.pi * np.cumsum(1500 * p + 700 * p * run) / SR) * run ** 3 * .07 * (.4 + k); x = np.zeros(len(t) + int(.03 * SR)); x[:len(t)] += edges(n * .6 + q, .004, .03); b = s_click(0, .55 * p, k)[:len(x)] * .5; x[:len(b)] += b; return x
 def s_type(d, p, k):
     d = d or .5; x = np.zeros(int(SR * (d + .1))); t = 0.0
     while t < d: c = s_tick(0, p * rng.uniform(.55, .75), k) * rng.uniform(.5, 1); i = int(t * SR); x[i:i + len(c)] += c; t += rng.uniform(.035, .06)

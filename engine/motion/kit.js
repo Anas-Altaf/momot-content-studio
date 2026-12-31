@@ -11,6 +11,9 @@ gsap.registerPlugin(...["MorphSVGPlugin", "DrawSVGPlugin", "MotionPathPlugin", "
 S.tl = gsap.timeline({ paused: true });
 /** Solid things, made once by forge.py from the icons. S.object("bank", "#3FB8DC") gives the picture, or asks for it to be made. */
 S.solid = M.finish === "solid"; S.needs = new Map(); const OBJ = {}; S.ready = Promise.all(Object.entries(M.objects || {}).map(([k, box]) => { const im = new Image(); im.src = `objects/${k}.webp`; return im.decode().then(() => OBJ[k] = { im, box }); }));
+/** Real things of real.json: a logo, an app icon, an app's own screen ("easypaisa", "easypaisa-screen"). */
+const REAL = {}; S.ready = Promise.all([S.ready, ...(M.real || []).map(k => { const im = new Image(); im.src = `real/${k}.webp`; return im.decode().then(() => REAL[k] = im); })]);
+S.real = name => { if (REAL[name]) return REAL[name]; throw Error(`no real thing "${name}": add it to real.json and run ./studio real`); };
 S.object = (name, col) => { const v = lab2hex(col), k = `${name}-${v.slice(1)}`; if (!OBJ[k] && !S.needs.has(k)) S.needs.set(k, { name, col: v, own: !!S.own?.has(name), px: 640, parts: (S.ICON?.[name] || []).map(q => [q.q, q.d, q.w]) }); return OBJ[k]; };
 const lab2hex = v => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = v; return x.fillStyle.toUpperCase(); };
 

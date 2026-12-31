@@ -19,5 +19,8 @@ episodes/*/*.mp4
 work/
 cues-*.json
 look-*.jpg
+# logos, app icons and screens belong to their owners: ./studio real fetches them again
+episodes/*/real/
+episodes/*/real.jpg
 # a film in a pair of languages is put together by engine/pair.py
 episodes/*/langs/*-*/
