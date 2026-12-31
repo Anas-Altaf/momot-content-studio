@@ -14,7 +14,7 @@ made with the kit is [What happens when you type a web address?](../../../../epi
 | Icons | Paper glyph with a mint detail, on a slate tile that stands on the floor. One tile per idea. `state: "on"` for the one that matters |
 | Type | Anybody, wide and heavy, painted on the floor. Schibsted Grotesk on cards. Martian Mono for code |
 | Light | Soft glow around what is active. One light from the upper left. No glow on everything |
-| Movement | Things rise out of the floor. The camera travels over one world with `L.go`; no cuts except for a shock. Many small things flow at an even pace |
+| Movement | Things rise out of the floor. The camera travels over one world with `L.go`; when the next island is more than two islands away, cut to it (`jump` in *Pakistan's bank hacks*), never fly through empty dark. Many small things flow at an even pace |
 | Sound | Relays, blips, low hums, a pulse with bass. Narrator Mara unless asked otherwise |
 
 **Coordinates are floor units**, not pixels: x runs right, y comes towards you, z goes up, a server is 2 wide. `L.go(x, y, z, zoom, when)`

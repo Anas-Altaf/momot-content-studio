@@ -89,7 +89,8 @@ For real events and anything for a grown-up audience, do not teach and do not te
 
 - **Name things.** Which bank, which date, how much, who says so. The viewer came for what happened, how and why.
 - **Every sentence is a fact, or a joke about a fact.** No metaphors that need explaining, no "imagine", no morals, no life lessons.
-- **About 3 words a second:** `"voice": {"speed": 1.12}`, pauses of 0.3 to 0.6 s, a new picture every two to three seconds.
+- **Voice:** Momot chose **Tano** for this style (`"narrator": "tano"`, `"voice": {"speed": 1.2}`); any persona's voice can narrate this way.
+- **About 3 words a second,** pauses of 0.3 to 0.6 s, a new picture every two to three seconds.
 - **Say what is not known.** "No exploit has been named" is news. Attribute claims, show figures that disagree side by side, never link events no source links.
 - **Joke about institutions and bugs,** never about victims. End on one useful line.
 

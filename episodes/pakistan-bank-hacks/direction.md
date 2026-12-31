@@ -3,7 +3,7 @@
 **Promise:** which bank, how much, how, why, in two minutes. **One idea:** one bank was robbed; the rest are changing the locks while the shop is open. **Tone:** fast tech news for adults.
 Dry, exact, a little sarcastic about institutions, never about victims. No lesson voice, no metaphors that need explaining. **Viewer:** knows what an app deploy is.
 
-**Sub-theme:** `tech-world`. Light is the variable: lit is running, dark is down. **Smile:** the getaway truck that nobody needed; the notice that changes its mind.
+**Voice:** Tano, chosen by Momot, at speed 1.2; silences over 0.4 s shortened. **Sub-theme:** `tech-world`, front view. Light is the variable: lit is running, dark is down. **Smile:** the getaway truck that nobody needed; the notice that changes its mind.
 **Rule for this kind of film:** every sentence is a fact or a joke about a fact. Names, numbers, dates. Say who claims it. Say what is not known.
 
 ## Facts, checked on 31 December 2026. The story is moving: check again before publishing later

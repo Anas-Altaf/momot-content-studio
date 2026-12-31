@@ -6,7 +6,7 @@ from faster_whisper import WhisperModel
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ep = pathlib.Path(sys.argv[1]).resolve(); E = json.loads((ep / "episode.json").read_text()); theme = ROOT / "themes" / E["theme"]
-who = ROOT / "characters" / E["character"] if "character" in E else ROOT / "narrators" / E["narrator"]       # a persona, or only a voice
+who = ROOT / "characters" / E["character"] if "character" in E else next(q for q in (ROOT / "narrators" / E["narrator"], ROOT / "characters" / E["narrator"]) if q.exists())       # a persona, or only a voice: a narrator's, or one borrowed from a persona
 V = {"speed": 1, "seed": 7, **json.loads(next(who.glob("*.json")).read_text())["voice"], **E.get("voice", {})}; text = E["text"]; spoken = text
 for word, say in json.loads((theme / "pronunciation.json").read_text()).items():
     spoken = re.sub(rf"\b{re.escape(word)}\b", say, spoken)
