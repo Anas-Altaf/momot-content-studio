@@ -1,1 +1,1 @@
-{ "name": "English", "direction": "ltr", "narrator": "tano", "voice": { "speed": 1.2 } }
+{ "name": "English", "direction": "ltr", "narrator": "tano", "voice": { "speed": 0.94, "breath": 0.42 } }

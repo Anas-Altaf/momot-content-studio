@@ -9,16 +9,17 @@ This page is everything a new session needs. Read it once, then work down **How 
 
 ## How a film is made
 
+0. `./studio new <film>`: a folder with a small film that works. Fill it in; do not copy an old film.
 1. **Facts** first, each with its source, in `direction.md`.
 2. **Script**, by the rules of [CRAFT](../../../../docs/CRAFT.md) (the adult voice): somebody telling a friend what happened. English about 145 to 155 words a minute, Urdu as Pakistanis talk ([LANGUAGES](../../../../docs/LANGUAGES.md)).
    If the film will be shown in two languages, write both scripts now: same order of ideas, same named moments.
 3. **Table**: every sentence, the one object that says it, how it moves. Cover the words: does the picture still say the sentence? If not, find another object. Do this before any code.
 4. **Assets, before any scene.** From the table, write `assets.json`: every object the film shows, its colour, and **what it says** without words. Choose them for this film; do not start from what is already in `objects/`.
-   Then `tools/assets.sh episodes/<film>` makes them and lays them on one sheet, `assets.jpg`. **Look at every one**: is it clear in one second what it is? Is it of today? Does it look like the others? Is a colour misleading?
+   Then `./studio assets <film>` makes them and lays them on one sheet, `assets.jpg`. **Look at every one**: is it clear in one second what it is? Is it of today? Does it look like the others? Is a colour misleading?
    Change what is not right (`--again <name>`), and only then draw scenes. A page that shows a thing not in the list does not build.
    Few and clear: usually one object in a scene, never a crowd of icons the viewer has to sort.
 5. **Record**, then write `film.html` with named moments: `S.marks({ plug: .1 })`, and in `episode.json` `"marks": { "plug": "pull" }`. Every word on the screen through `tr("...")`.
-6. **Look**: `tools/look.sh` (or `tools/pair.sh ... look`) at two moments of every scene. Go through **Before a render** below.
+6. **Look**: `./studio look <film> <seconds>` at two moments of every scene. Go through **Before a render** below.
 7. **Render**, look at the whole file one frame a second, listen, send.
 
 ## The picture

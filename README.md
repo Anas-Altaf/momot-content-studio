@@ -4,8 +4,27 @@ A complete guideline, cast and workshop that lets a model like Claude craft a pr
 Everything is made with code, on one ordinary computer, with free tools: no paid services and no image or video generation
 models.
 
-**How it is used:** give the model a title, for example *"Why your coffee goes cold, for Instagram"*. It chooses the theme and the
-persona, writes the story, draws the objects, directs, renders, checks and delivers. A person approves.
+**How it is used:** give the model a title, for example *"Pakistan's bank hacks, for YouTube Shorts"*. It checks the facts, writes the story, chooses and makes the objects, records the voice, directs, renders, checks and
+delivers. A person approves.
+
+## Start
+
+```bash
+./studio setup      # once; ./studio setup urdu adds the Urdu voice
+./studio doctor     # is everything there?
+./studio new my-first-film
+```
+
+The new folder already holds a tiny film that works. Take it from there:
+
+```bash
+./studio assets my-first-film         # the things it shows, on one sheet
+./studio voice my-first-film
+./studio look my-first-film 1,3,5     # some moments, in seconds
+./studio render my-first-film         # reviewed first, then finished
+```
+
+`./studio` alone lists every command. With Claude Code, open this folder and say what you want; `CLAUDE.md` tells it how the studio works.
 
 ![Everyday cast](themes/everyday/previews/cast.jpg)
 

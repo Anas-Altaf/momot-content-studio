@@ -5,7 +5,8 @@ import numpy as np, soundfile as sf
 from faster_whisper import WhisperModel
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ep = pathlib.Path(sys.argv[1]).resolve(); E = json.loads((ep / "episode.json").read_text()); theme = ROOT / "themes" / E["theme"]
+ep = pathlib.Path(sys.argv[1]).resolve(); E = json.loads((ep / "episode.json").read_text()); theme = ROOT / "themes" / E["theme"]; LG = json.loads((ROOT / f"languages/{E.get('language', 'en')}.json").read_text())
+if "character" not in E and "narrator" not in E: E["narrator"] = LG["narrator"]; E["voice"] = {**LG["voice"], **E.get("voice", {})}          # a film that names nobody gets the voice of its language
 who = ROOT / "characters" / E["character"] if "character" in E else next(q for q in (ROOT / "narrators" / E["narrator"], ROOT / "characters" / E["narrator"]) if q.exists())       # a persona, or only a voice: a narrator's, or one borrowed from a persona
 V = {"speed": 1, "seed": 7, **json.loads(next(who.glob("*.json")).read_text())["voice"], **E.get("voice", {})}; text = E["text"]; UR = E.get("language") == "ur"; spoken = E["say"] if UR else text          # Urdu: "text" is what is read on screen, "say" is its sound in Hindi letters, word for word
 if UR and len(text.split()) != len(spoken.split()): sys.exit(f"text has {len(text.split())} words, say has {len(spoken.split())}: they must match one to one")

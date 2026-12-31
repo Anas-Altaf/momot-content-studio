@@ -19,7 +19,7 @@ E.update(language=spoken, screen=screen, marks=marks); home = ep / "langs" / spo
 if len(sys.argv) > 3:
     home.mkdir(parents=True, exist_ok=True); (home / "episode.json").write_text(json.dumps(E, ensure_ascii=False, indent=1)); print(home); sys.exit()
 src = ep if spoken == "en" else home
-if not (src / "speech.json").exists(): stop(f"{spoken} is not recorded yet: tools/pair.sh {sys.argv[1]} {pair} <format> voice")
+if not (src / "speech.json").exists(): stop(f"This film has no voice in '{spoken}' yet. Record it: ./studio voice {ep.name} {spoken}")
 film = (ep / "film.html").read_text(); used = set(re.findall(r'\btr\("((?:[^"\\]|\\.)*)"', film))
 if screen != "en":
     if miss := sorted(used - set(W["screen"])): stop(f"langs/{screen}.json: screen has no words for {miss}")

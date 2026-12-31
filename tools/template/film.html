@@ -1,0 +1,17 @@
+<!-- {{film}}. One sentence, one idea: one large hero in the middle of the stage. Moments have names (episode.json "marks"), words go through tr(). -->
+<script>
+(() => {
+const L = S.look, C = L.color, c = L.ctx, { clamp, spring } = S, A = L.area, tall = S.tall;
+const T = S.marks({ server: -.2, asks: -.2, answers: -.2 }), up = (t, a) => clamp(spring(t - a, .45, .1), 0, 1.04);
+
+L.frame(t => {
+  // it waits
+  L.scene(t, 0, T.asks, () => { L.pool(A.x, A.y + 330, 800, C.cyan); L.icon("server", A.x, A.y - 20 + L.float(t), 700, { k: up(t, T.server), col: C.cyan }); });
+  // it is asked, and answers
+  L.scene(t, T.asks, 1e9, () => { const [a, b] = L.flow({ ...A, h: Math.min(A.h, 1200) }, [1, 1], 40), s = tall ? 500 : 460; L.pool(a.x, a.y + s * .47, s * 1.2, C.white, .3); L.icon("user", a.x, a.y, s, { k: up(t, T.asks) }); L.pool(b.x, b.y + s * .47, s * 1.2, C.cyan); L.icon("server", b.x, b.y, s, { col: C.cyan });
+    L.flowing(t, [a.x, a.y], [b.x, b.y], { t0: T.asks + .2, bow: 160, col: C.white, n: 3 }); L.flowing(t, [b.x, b.y], [a.x, a.y], { t0: T.answers, bow: 160, col: C.green, n: 4 }); });
+});
+S.subtitles();
+L.say("appear", T.server); L.say("send", T.asks); L.say("yes", T.answers);
+})();
+</script>

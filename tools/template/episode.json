@@ -1,0 +1,11 @@
+{
+ "theme": "signal",
+ "subtheme": "{{look}}",
+ "title": "",
+ "text": "A server is a computer that waits. Somebody asks, and it answers.",
+ "marks": { "server": "server", "asks": "asks", "answers": "answers" },
+ "pauses": [["waits.", 0.4]],
+ "lead": 0.3,
+ "tail": 1.5,
+ "music": { "energy": [[0, 0.4], ["asks", 0.7], ["end", 0]] }
+}

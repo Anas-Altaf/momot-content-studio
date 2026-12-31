@@ -1,0 +1,4 @@
+[
+ {"name": "server", "col": "cyan", "scene": "it waits", "says": "a computer that is on, day and night"},
+ {"name": "user", "col": "white", "scene": "it is asked", "says": "somebody who wants something"}
+]

@@ -14,9 +14,10 @@ A film is drawn once. What is **spoken** and what is **read** are chosen apart, 
 | `en-ur` | English | Urdu | Possible the same way; needs `captions` in Urdu |
 
 ```
-tools/pair.sh episodes/<film> ur-en vertical voice      # record Urdu once; every pair that speaks it shares the recording
-tools/pair.sh episodes/<film> ur-en vertical look 3,9,20 # look at some moments
-tools/pair.sh episodes/<film> ur-ur vertical render     # the film
+./studio voice <film> ur                     # record Urdu once; every pair that speaks it shares the recording
+./studio look <film> 3,9,20 ur-en            # look at some moments
+./studio render <film> ur-ur                 # the film
+./studio all <film> vertical en-en ur-en ur-ur   # all three, one after another
 ```
 
 **What a film needs**

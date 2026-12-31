@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Momot Content Studio: one command for everything.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$ROOT"; PY="$ROOT/.studio/py/bin/python"
+help() { cat <<'T'
+./studio <command>
+
+  Make a film, in this order
+    new <film> [sub-theme]              a folder with everything a film needs, ready to fill in (default: night-board)
+    assets <film>                       make the things it shows and lay them on one sheet: look at every one
+    voice <film> [language]             record the script: en (default) or ur
+    look <film> <3,9.5,20> [pair] [fmt] draw some moments, in seconds
+    review <film> [pair] [fmt]          let the machine look for known mistakes
+    render <film> [pair] [fmt]          the finished film. It is reviewed first, and stops if something is wrong
+    all <film> [fmt] [pairs...]         render several language pairs one after another
+
+  pair    <spoken>-<screen>: en-en (default), ur-en, ur-ur          fmt    vertical (default) or landscape
+
+  The studio
+    films                               what has been made
+    setup [urdu]                        install the tools into .studio/
+    doctor                              is everything there?
+
+  First time here? README.md, then themes/signal/subthemes/night-board/LOOK.md
+T
+}
+film() { local n="${1:?which film? ./studio films lists them}"; n="${n#episodes/}"; n="${n%/}"; [ -f "episodes/$n/episode.json" ] || { echo "There is no film '$n'. Start it with: ./studio new $n" >&2; exit 1; }; echo "episodes/$n"; }
+place() { "$PY" engine/pair.py "$1" "$2"; }
+ready() { [ -x "$PY" ] || { echo "The tools are not installed yet: ./studio setup" >&2; exit 1; }; }
+c="${1:-help}"; shift || true
+case "$c" in
+  new) n="${1:?a name in small letters, such as why-the-sky-is-blue}"; s="${2:-night-board}"; [[ "$n" =~ ^[a-z0-9-]+$ ]] || { echo "Only small letters, numbers and dashes" >&2; exit 1; }; [ -e "episodes/$n" ] && { echo "episodes/$n is already there" >&2; exit 1; }; [ -d "themes/signal/subthemes/$s" ] || { echo "No sub-theme '$s'. There are: $(cd themes/signal/subthemes && ls -d */ | tr -d / | tr '\n' ' ')" >&2; exit 1; }
+     mkdir -p "episodes/$n"; for f in tools/template/*; do sed "s/{{film}}/$n/g; s/{{look}}/$s/g" "$f" > "episodes/$n/$(basename "$f")"; done; echo "episodes/$n is ready. Start with direction.md, and read themes/signal/subthemes/$s/LOOK.md beside it" ;;
+  assets) ready; f="$(film "$@")"; exec tools/assets.sh "$f" "${@:2}" ;;
+  voice) ready; f="$(film "$@")"; l="${2:-en}"; if [ "$l" = en ]; then exec "$PY" engine/speak.py "$f"; else exec tools/pair.sh "$f" "$l-$l" vertical voice; fi ;;
+  look) ready; f="$(film "$@")"; exec tools/pair.sh "$f" "${3:-en-en}" "${4:-vertical}" look "${2:?which seconds? such as 3,9.5,20}" ;;
+  review) ready; f="$(film "$@")"; d="$(place "$f" "${2:-en-en}")"; exec tools/review.sh "$d" "${3:-vertical}" ;;
+  render) ready; f="$(film "$@")"; exec tools/pair.sh "$f" "${2:-en-en}" "${3:-vertical}" render ;;
+  all) ready; f="$(film "$@")"; F="${2:-vertical}"; shift; shift || true; for p in "${@:-en-en}"; do tools/pair.sh "$f" "$p" "$F" render; done ;;
+  films) for d in episodes/*/; do n="$(basename "$d")"; [ -f "$d/episode.json" ] || continue; printf '  %-34s %s\n' "$n" "$(python3 -c "import json,sys;E=json.load(open(sys.argv[1]));print(E.get('subtheme') or E['theme'], '·', E.get('title') or '')" "$d/episode.json")"; done ;;
+  setup) exec tools/setup.sh "$@" ;;
+  doctor) bad=0; ok() { if eval "$2" >/dev/null 2>&1; then echo "  ok       $1"; else echo "  missing  $1   → $3"; bad=1; fi; }
+     ok "ffmpeg" "command -v ffmpeg" "docs/SETUP.md"; ok "Node 22 or newer" "[ \$(node -p 'parseInt(process.versions.node)') -ge 22 ]" "docs/SETUP.md"; ok "Python tools" "$PY -c 'import bpy,faster_whisper,svgelements,soundfile'" "./studio setup"; ok "film page tools" "ls .studio/node/node_modules/gsap .studio/node/node_modules/puppeteer-core" "./studio setup"; ok "English voice" "ls .studio/voice/bin/python .studio/voice-models/Base/model.safetensors" "./studio setup"; ok "Urdu voice" "ls .studio/voice-ur/bin/python .studio/voice-models/chatterbox/t3_hi.safetensors" "./studio setup urdu"; [ $bad = 0 ] && echo "Everything is there." ;;
+  help|-h|--help) help ;;
+  *) echo "There is no command '$c'." >&2; help; exit 1 ;;
+esac
