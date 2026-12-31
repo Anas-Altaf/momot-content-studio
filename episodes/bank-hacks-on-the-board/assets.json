@@ -19,12 +19,11 @@
  {"name": "scanner", "col": "purple", "scene": "the software", "says": "a gate that should notice strange payments"},
  {"name": "users", "col": "white", "scene": "the staff", "says": "the bank's own people"},
  {"name": "users", "col": "cyan", "scene": "the staff", "says": "they noticed"},
- {"name": "phone", "col": "cyan", "scene": "five apps", "says": "a bank's app, running"},
+ {"name": "phone", "col": "cyan", "scene": "five apps", "says": "a bank's app, running; at the end your own phone with the code on it"},
  {"name": "plate", "col": "cyan", "scene": "patching", "says": "the bank's guard, without a mark on it, so that cracks can show", "parts": [["m", "M50 6l36 13v27c0 25-15 40-36 48C29 86 14 71 14 46V19z"]]},
  {"name": "store", "col": "yellow", "scene": "the shop", "says": "a shop that is open"},
  {"name": "lock", "col": "red", "scene": "the shop", "says": "the old lock"},
  {"name": "lock", "col": "green", "scene": "the shop", "says": "the new lock"},
- {"name": "phone", "col": "yellow", "scene": "your move", "says": "your phone, with the code on it"},
  {"name": "bell", "col": "cyan", "scene": "your move", "says": "an alert"},
  {"name": "wallet", "col": "red", "scene": "your move", "says": "your balance, in doubt"},
  {"name": "wallet", "col": "green", "scene": "your move", "says": "your balance, checked"}
